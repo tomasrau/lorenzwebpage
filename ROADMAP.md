@@ -323,7 +323,7 @@ E0 ──► E1 ──► E2 ──► E3 ──► E4 ──┐
 | Etapa | Fecha | Tag / commit | Evidencia | Aprobación |
 |---|---|---|---|---|
 | Diagnóstico (AUDIT, REDESIGN, ROADMAP) | 15/12/2026 | — | Estos tres documentos | Aprobado el 15/12/2026 |
-| E0 | 15/12/2026 | ver `git log` | Línea base en AUDIT §10. Se eliminaron `favicon.svg` y `favicon.ico` (de Astro), `twitter:*` pasa a `name`, se corrigió el typo y se ignoran los paquetes de marca. `npm run build` OK | Pendiente |
+| E0 | 15/12/2026 | ver `git log` | Línea base en AUDIT §10. Se eliminaron `favicon.svg` y `favicon.ico` (de Astro), `twitter:*` pasa a `name` y se ignoran los paquetes de marca. El typo ya estaba corregido en `origin/main` (`6682acc`), así que se integró por rebase. `npm run build` OK | Aprobado el 15/12/2026 |
 | E1 | | | | |
 | E2 | | | | |
 | E3 | | | | |

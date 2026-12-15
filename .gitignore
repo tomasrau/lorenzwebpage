@@ -22,3 +22,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# brand source packages: kept locally, not versioned
+Lorenz_*.zip
+Lorenz_Manual_de_Marca_v1.pdf

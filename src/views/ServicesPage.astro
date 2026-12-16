@@ -1,0 +1,51 @@
+---
+/** Índice de servicios, compartido por /servicios/ y /en/services/ (REDESIGN §3.1 · D6–D10). Un capítulo por línea. */
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Section from '../components/ui/Section.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Button from '../components/ui/Button.astro';
+import ServiceRow from '../components/ui/ServiceRow.astro';
+import MethodTimeline from '../components/ui/MethodTimeline.astro';
+import CtaCard from '../components/ui/CtaCard.astro';
+import { useI18n, localizedPath, routes } from '../i18n';
+import { getLocalizedEntries, getServices } from '../i18n/content';
+
+const { locale, t } = useI18n(Astro);
+const [services, steps] = await Promise.all([getServices(locale), getLocalizedEntries('method', locale)]);
+---
+
+<SiteLayout title={t.meta.services.title} description={t.meta.services.description} paths={routes.services} current="services">
+  <PageHero eyebrow={t.services.eyebrow} title={t.services.title} lead={t.services.lead} titleId="servicios-titulo">
+    <Button href={localizedPath('contact', locale)} icon="arrow-right">{t.nav.cta}</Button>
+    <Button href="#metodo" variant="glass">{t.nav.method}</Button>
+  </PageHero>
+
+  <Section>
+    <ul class="border-b border-line">
+      {
+        services.map((service, index) => (
+          <li data-reveal>
+            <ServiceRow service={service} index={index} level={2} detailed />
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section id="metodo" tone="surface" labelledby="metodo-titulo">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-5">
+        <div class="lg:sticky lg:top-32">
+          <SectionHeader label={t.method.eyebrow} title={t.method.title} intro={t.method.lead} titleId="metodo-titulo" />
+        </div>
+      </div>
+      <div class="lg:col-span-7">
+        <MethodTimeline steps={steps} />
+      </div>
+    </div>
+  </Section>
+
+  <div class="h-16 bg-lz-papel lg:h-24"></div>
+  <CtaCard />
+</SiteLayout>

@@ -1,0 +1,7 @@
+order: 5
+service: "quantitative-research"
+tab: "Agribusiness"
+segment: "Treasuries of agricultural exporters"
+title: "Hedging rules tested against data"
+context: "The treasury of an agricultural exporter decides when to hedge grain prices and the exchange rate based on its read of the moment, without knowing how its own rules would have performed in other market conditions."
+solution: "Formalize the hedging rules the team already considers, test them with backtests on historical data and deliver a report with documented assumptions and a tool to track them. The decision stays with the treasury."

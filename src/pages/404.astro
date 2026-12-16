@@ -1,0 +1,49 @@
+---
+/**
+ * Página 404 (REDESIGN §3.1 · A-44 · D6–D9): una sola para todo el sitio (GitHub Pages sirve
+ * /404.html), así que muestra el mensaje en los dos idiomas, sobre la banda Tinta, con el atractor en su propia columna (D10).
+ * No se indexa.
+ */
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Label from '../components/ui/Label.astro';
+import Button from '../components/ui/Button.astro';
+import Backdrop from '../components/ui/Backdrop.astro';
+import Attractor from '../components/ui/Attractor.astro';
+import { locales, localizedPath, routes } from '../i18n';
+import es from '../i18n/es';
+import en from '../i18n/en';
+
+const dictionaries = { es, en };
+---
+
+<SiteLayout title={es.meta.notFound.title} description={es.meta.notFound.description} paths={routes.home} noindex standalone>
+  <section data-theme="dark" class="relative isolate flex min-h-svh items-center overflow-hidden bg-lz-tinta text-fg">
+    <Backdrop glows={['bottom-left']} />
+    <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 hidden w-5/12 lg:block">
+      <div class="absolute -right-1/4 top-1/2 w-[135%] -translate-y-1/2">
+        <Attractor tone="grafito" animate />
+      </div>
+    </div>
+    <div class="lz-container relative py-32">
+      <p aria-hidden="true" class="mb-12 text-hero text-lz-violeta-claro">404</p>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:w-7/12">
+        {
+          locales.map((l, index) => {
+            const copy = dictionaries[l].notFound;
+            const Heading = index === 0 ? 'h1' : 'h2';
+            return (
+              <div lang={l} class="lz-glass lz-edge flex flex-col gap-5 rounded-panel p-8">
+                <Label>{copy.eyebrow}</Label>
+                <Heading class="text-h2 text-fg">{copy.title}</Heading>
+                <p class="text-body-lg text-fg-2">{copy.text}</p>
+                <div>
+                  <Button href={localizedPath('home', l)} variant={index === 0 ? 'primary' : 'glass'} icon="arrow-right">{copy.homeLink}</Button>
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+</SiteLayout>

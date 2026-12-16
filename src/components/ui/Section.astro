@@ -1,0 +1,51 @@
+---
+/**
+ * Sección de página (REDESIGN §5.3 y §6 · A-06, A-52).
+ *
+ * - Tono: `paper` (Papel, por defecto), `surface` (Blanco) o `ink` (banda Tinta). En `ink` se activa
+ *   el modo oscuro del paquete (`data-theme="dark"`), así que los roles semánticos (text-fg,
+ *   text-fg-2, text-accent, border-line) cambian solos a Papel, Arena y Violeta claro.
+ * - Ritmo vertical: 64 px en móvil y 128 px desde 1024 px (supuesto S2).
+ * - Contenedor de página con los márgenes del manual (utilidad `lz-container`).
+ * - Slot `backdrop`: fondo decorativo (Backdrop) fuera del contenedor, a todo el ancho.
+ * - En `ink` los brillos se recortan con `overflow: clip` y no con `hidden`: `hidden` vuelve a la
+ *   sección contenedor de desplazamiento y rompe los `sticky` de adentro (foto de Enfoque y de Nosotros).
+ */
+interface Props {
+  id?: string;
+  tone?: 'paper' | 'surface' | 'ink';
+  /** `default`: 64 / 128 px arriba y abajo. `compact`: 48 / 64 px. `none`: sin relleno. */
+  spacing?: 'default' | 'compact' | 'none';
+  /** Id del título que nombra la sección (se usa en `aria-labelledby`). */
+  labelledby?: string;
+  as?: 'section' | 'div' | 'aside';
+  class?: string;
+  /** Clases del contenedor interno. */
+  containerClass?: string;
+}
+
+const { id, tone = 'paper', spacing = 'default', labelledby, as: Tag = 'section', class: className, containerClass } = Astro.props;
+
+const tones = {
+  paper: 'bg-lz-papel text-fg',
+  surface: 'bg-lz-blanco text-fg',
+  ink: 'bg-lz-tinta text-fg'
+};
+const spacings = {
+  default: 'py-16 lg:py-32',
+  compact: 'py-12 lg:py-16',
+  none: ''
+};
+---
+
+<Tag
+  id={id}
+  aria-labelledby={labelledby}
+  data-theme={tone === 'ink' ? 'dark' : undefined}
+  class:list={['relative scroll-mt-16 lg:scroll-mt-20', tone === 'ink' && 'overflow-clip', tones[tone], spacings[spacing], className]}
+>
+  <slot name="backdrop" />
+  <div class:list={['lz-container relative', containerClass]}>
+    <slot />
+  </div>
+</Tag>

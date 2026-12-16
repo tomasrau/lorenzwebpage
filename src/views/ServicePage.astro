@@ -1,0 +1,111 @@
+---
+/**
+ * Plantilla de servicio, compartida por /servicios/<slug>/ y /en/services/<enSlug>/ (REDESIGN §3.1
+ * · A-15, A-16, A-43 · D6–D9). Todo sale de la colección `services`: agregar una línea = agregar
+ * un YAML. Si la línea espera una decisión (P1, P2) la página lo dice en lugar de inventar contenido.
+ */
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Section from '../components/ui/Section.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Icon from '../components/ui/Icon.astro';
+import Label from '../components/ui/Label.astro';
+import Button from '../components/ui/Button.astro';
+import ServiceRow from '../components/ui/ServiceRow.astro';
+import MethodTimeline from '../components/ui/MethodTimeline.astro';
+import CtaCard from '../components/ui/CtaCard.astro';
+import type { IconName } from '../components/ui/icons';
+import { useI18n, localizedPath } from '../i18n';
+import { getLocalizedEntries, getServices } from '../i18n/content';
+
+interface Props {
+  /** Slug de la entrada en español (nombre del archivo YAML). */
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const { locale, t } = useI18n(Astro);
+const [services, steps] = await Promise.all([getServices(locale), getLocalizedEntries('method', locale)]);
+const index = services.findIndex((entry) => entry.slug === slug);
+const service = services[index];
+if (!service) throw new Error(`Servicio inexistente: ${slug}`);
+const others = services.filter((entry) => entry.slug !== slug);
+const description = service.summary ?? service.description[0] ?? t.meta.services.description;
+const number = String(index + 1).padStart(2, '0');
+---
+
+<SiteLayout title={`${service.title} | Lorenz`} description={description} paths={service.paths} current="services">
+  <PageHero eyebrow={`${t.services.eyebrow} · ${number}`} title={service.title} lead={service.summary} titleId="servicio-titulo">
+    <a
+      slot="top"
+      href={localizedPath('services', locale)}
+      class="lz-glass inline-flex items-center gap-2 self-start rounded-pill px-4 py-2 text-small font-medium text-fg-2 transition-colors hover:text-fg"
+    >
+      <Icon name="arrow-left" size={16} />
+      {t.services.backLink}
+    </a>
+    <Button href={localizedPath('contact', locale)} icon="arrow-right">{t.nav.cta}</Button>
+
+    <div slot="aside" class="lz-glass lz-edge relative flex flex-col gap-6 overflow-hidden rounded-panel p-6 md:p-8">
+      <div class="flex items-center gap-4">
+        <span class="inline-flex size-14 items-center justify-center rounded-card bg-lz-violeta text-lz-blanco shadow-glow">
+          <Icon name={service.icon as IconName} size={28} />
+        </span>
+        <h2 class="text-label uppercase text-fg-2">{t.services.featuresTitle}</h2>
+      </div>
+      {
+        service.features.length > 0 && (
+          <ul class="flex flex-col">
+            {service.features.map((feature) => (
+              <li class="flex items-start gap-3 border-t border-line py-3.5 text-body text-fg">
+                <Icon name="check" size={20} class="mt-1 text-accent" />
+                {feature}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </PageHero>
+
+  <Section>
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
+      <div class="flex flex-col gap-6 lg:col-span-7">
+        {
+          service.description.map((paragraph, i) => (
+            <p data-reveal style={`--reveal-order:${i}`} class:list={[i === 0 ? 'text-h3 font-normal text-fg' : 'text-body-lg text-fg-2']}>{paragraph}</p>
+          ))
+        }
+      </div>
+      <aside aria-labelledby="servicio-metodo" class="lg:col-span-5">
+        <div data-reveal class="flex flex-col gap-6 rounded-panel border border-line bg-lz-blanco p-6 shadow-card md:p-8 lg:sticky lg:top-32">
+          <div class="flex flex-col gap-2">
+            <Label>{t.method.eyebrow}</Label>
+            <h2 id="servicio-metodo" class="text-h3 text-fg">{t.method.title}</h2>
+          </div>
+          <MethodTimeline steps={steps} compact />
+        </div>
+      </aside>
+    </div>
+  </Section>
+
+  <Section tone="surface" labelledby="otros-servicios">
+    <div class="flex flex-col gap-10">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <h2 id="otros-servicios" data-reveal class="text-h1 text-fg">{t.services.othersTitle}</h2>
+        <Button href={localizedPath('services', locale)} variant="secondary" size="sm" icon="arrow-right" class="self-start">{t.services.backLink}</Button>
+      </div>
+      <ul class="border-b border-line">
+        {
+          others.map((other, i) => (
+            <li data-reveal style={`--reveal-order:${i % 4}`}>
+              <ServiceRow service={other} index={services.indexOf(other)} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </Section>
+
+  <div class="h-16 bg-lz-papel lg:h-24"></div>
+  <CtaCard />
+</SiteLayout>

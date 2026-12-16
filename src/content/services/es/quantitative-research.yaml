@@ -1,0 +1,19 @@
+# Línea de servicio de la decisión D1. Alcance definido con P1 (16/12/2026): público (fondos, mesas,
+# tesorerías corporativas, family offices) y entregables (modelos, backtests, informes, señales,
+# herramientas). Sin métodos por ahora. Lorenz no gestiona carteras ni da recomendaciones de inversión.
+order: 5
+icon: "sigma"
+enSlug: "quantitative-research"
+title: "Quantitative Research"
+summary: "Modelos, backtests e informes para fondos, mesas y tesorerías."
+description:
+  - "Desarrollamos modelos, backtests, informes, señales y herramientas a medida para fondos, mesas de trading, tesorerías corporativas y family offices."
+  - "Cada trabajo se entrega con los supuestos documentados, para que tu equipo pueda revisarlo, cuestionarlo e incorporarlo a su propio proceso de decisión."
+  - "Lorenz no gestiona carteras ni da recomendaciones de inversión. Nuestro trabajo es el research cuantitativo, y las decisiones de inversión quedan siempre en manos de tu equipo."
+features:
+  - "Modelos cuantitativos a medida"
+  - "Backtests de estrategias"
+  - "Informes de research"
+  - "Señales para el proceso de decisión"
+  - "Herramientas de análisis para el equipo"
+formValue: "quantitative-research"

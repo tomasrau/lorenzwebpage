@@ -1,0 +1,31 @@
+---
+/**
+ * Luz de fondo de las bandas (decisión D6): uno o dos resplandores Violeta muy difusos.
+ * Sin retícula ni atractor: el atractor se usa como ilustración en su propia columna, nunca
+ * detrás de un texto (D10). Se coloca como primer hijo de un contenedor `relative overflow-hidden`.
+ * Decorativo: oculto para lectores de pantalla y sin eventos de puntero.
+ */
+type GlowPosition = 'top-right' | 'top-left' | 'center' | 'bottom-right' | 'bottom-left' | 'bottom';
+
+interface Props {
+  /** Fondo sobre el que va: en claro el resplandor es más tenue. */
+  tone?: 'dark' | 'light';
+  glows?: GlowPosition[];
+}
+
+const { tone = 'dark', glows = ['top-right'] } = Astro.props;
+// Desplazamientos verticales en medidas fijas, no en % del alto: si el alto de la sección cambia al
+// cargar la tipografía, un % movería el brillo y contaría como salto de diseño (CLS, E6).
+const glowPlacement: Record<GlowPosition, string> = {
+  'top-right': '-top-56 -right-1/5 size-168',
+  'top-left': '-top-48 -left-1/5 size-144',
+  center: 'top-32 left-1/2 -translate-x-1/2 size-160',
+  'bottom-right': '-bottom-48 -right-1/5 size-144',
+  'bottom-left': '-bottom-52 -left-1/5 size-152',
+  bottom: '-bottom-96 left-1/2 -translate-x-1/2 size-192'
+};
+---
+
+<div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+  {glows.map((position) => <div class:list={['absolute rounded-full', tone === 'dark' ? 'lz-glow opacity-30' : 'lz-glow-soft', glowPlacement[position]]} />)}
+</div>

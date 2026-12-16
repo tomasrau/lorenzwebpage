@@ -1,0 +1,16 @@
+# Scope defined with P1 (December 16, 2026). Same structure as the Spanish version.
+order: 5
+icon: "sigma"
+title: "Quantitative Research"
+summary: "Models, backtests and reports for funds, trading desks and treasuries."
+description:
+  - "We build custom models, backtests, reports, signals and tools for funds, trading desks, corporate treasuries and family offices."
+  - "Every piece of work comes with its assumptions documented, so your team can review it, challenge it and bring it into its own decision process."
+  - "Lorenz does not manage portfolios or provide investment advice or recommendations. Our work is quantitative research, and investment decisions always stay with your team."
+features:
+  - "Custom quantitative models"
+  - "Strategy backtests"
+  - "Research reports"
+  - "Signals for the decision process"
+  - "Analysis tools for the team"
+formValue: "quantitative-research"

@@ -1,0 +1,88 @@
+---
+/**
+ * Fila de servicio (REDESIGN §3.3 sección 3 · A-15, A-16, A-24 · D10). Lectura de informe:
+ * número, nombre en grande, una frase y la flecha, separados por filetes. Toda la fila es el
+ * enlace. Al pasar el puntero, el filete superior se completa en Violeta, el nombre se desplaza y
+ * la flecha se rellena. Si la línea espera una decisión (P1, P2), lo indica.
+ *
+ * - Compacta (portada): número · nombre · frase · flecha, en una línea desde 1024 px.
+ * - `detailed` (índice de servicios): a la izquierda nombre, frase y enlace; a la derecha, las
+ *   capacidades de la línea en lista.
+ */
+import Icon from './Icon.astro';
+import { useI18n } from '../../i18n';
+import type { ServiceEntry } from '../../i18n/content';
+
+interface Props {
+  service: ServiceEntry;
+  index: number;
+  detailed?: boolean;
+  /** Nivel del título: 3 dentro de una sección (portada), 2 en el índice de servicios. */
+  level?: 2 | 3;
+}
+
+const { service, index, detailed = false, level = 3 } = Astro.props;
+const { t } = useI18n(Astro);
+const Heading = `h${level}` as 'h2' | 'h3';
+const number = String(index + 1).padStart(2, '0');
+---
+
+{
+  detailed ? (
+    <a href={service.href} class="row group relative grid grid-cols-12 gap-x-6 gap-y-8 border-t border-line py-12 lg:py-16">
+      <span class="col-span-12 text-small text-fg-2 tabular-nums lg:col-span-1 lg:pt-3">{number}</span>
+      <div class="col-span-12 flex flex-col items-start gap-5 lg:col-span-5">
+        <Heading class="text-h1 text-balance text-fg transition-colors duration-500 group-hover:text-lz-violeta">{service.title}</Heading>
+        {service.summary && <p class="max-w-md text-body-lg text-fg-2">{service.summary}</p>}
+        <span class="mt-2 inline-flex items-center gap-3 text-body font-medium text-fg">
+          <span class="inline-flex size-11 items-center justify-center rounded-full border border-line transition-[background-color,border-color,color] duration-500 group-hover:border-lz-violeta group-hover:bg-lz-violeta group-hover:text-lz-blanco">
+            <Icon name="arrow-up-right" size={20} />
+          </span>
+          {t.services.cardLink}
+        </span>
+      </div>
+      {
+        service.features.length > 0 && (
+          <ul class="col-span-12 self-start lg:col-span-5 lg:col-start-8">
+            {service.features.map((feature) => (
+              <li class="flex items-start gap-3 border-t border-line py-4 text-body text-fg-2 first:border-t-0 first:pt-0 lg:first:pt-3">
+                <Icon name="check" size={20} class="mt-0.5 shrink-0 text-lz-violeta" />
+                {feature}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </a>
+  ) : (
+    <a href={service.href} class="row group relative grid grid-cols-12 items-start gap-x-4 gap-y-3 border-t border-line py-8 lg:items-center lg:gap-x-6 lg:py-10">
+      <span class="col-span-2 pt-2 text-small text-fg-2 tabular-nums lg:col-span-1 lg:row-start-1 lg:pt-0">{number}</span>
+      <Heading class="col-span-8 text-h2 text-fg transition-[color,translate] duration-500 group-hover:translate-x-2 group-hover:text-lz-violeta lg:col-span-5 lg:row-start-1">{service.title}</Heading>
+      <span class="col-span-2 flex justify-end lg:col-span-1 lg:col-start-12 lg:row-start-1">
+        <span class="inline-flex size-12 items-center justify-center rounded-full border border-line text-fg transition-[background-color,border-color,color] duration-500 group-hover:border-lz-violeta group-hover:bg-lz-violeta group-hover:text-lz-blanco">
+          <Icon name="arrow-up-right" size={20} />
+        </span>
+      </span>
+      {service.summary && <p class="col-span-10 col-start-3 text-body text-fg-2 lg:col-span-5 lg:col-start-7 lg:row-start-1">{service.summary}</p>}
+    </a>
+  )
+}
+
+<style>
+  .row::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--lz-color-violeta);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .row:hover::before,
+  .row:focus-visible::before {
+    transform: scaleX(1);
+  }
+</style>

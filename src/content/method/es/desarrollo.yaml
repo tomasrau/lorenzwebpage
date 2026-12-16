@@ -1,0 +1,4 @@
+order: 4
+title: "Desarrollo de tableros, automatizaciones y modelos"
+description: "Configuramos las integraciones en la nube, estructuramos las bases de datos (BigQuery) y desarrollamos los tableros interactivos. Construimos la sincronización automática y las alertas."
+deliverable: "Tableros, aplicaciones internas y automatizaciones en funcionamiento"

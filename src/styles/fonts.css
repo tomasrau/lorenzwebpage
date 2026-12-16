@@ -1,0 +1,26 @@
+/*
+ * Host Grotesk (SIL OFL 1.1, ver public/fonts/OFL.txt), autoalojada.
+ * Origen: Lorenz_Design_System/03_Tipografia/web/. Solo los pesos que usa la web (REDESIGN §5.2):
+ * 400 texto, 500 etiquetas y cifras, 600 títulos.
+ */
+@font-face {
+  font-family: 'Host Grotesk';
+  src: url('/fonts/HostGrotesk-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Host Grotesk';
+  src: url('/fonts/HostGrotesk-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Host Grotesk';
+  src: url('/fonts/HostGrotesk-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}

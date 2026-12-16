@@ -1,0 +1,55 @@
+---
+/**
+ * Logo de Lorenz (manual §2 · REDESIGN §5.4 · A-01, A-03, A-49).
+ *
+ * Inserta el archivo maestro del paquete; nunca se recompone con texto vivo (A-03). Usa los PNG
+ * maestros y no los SVG, que pesan ~100 KB (A-49, ver src/assets/brand/ORIGEN.md).
+ * Hace cumplir los tamaños mínimos del manual (§2.4): si se pide un ancho menor, el build falla.
+ */
+import { site } from '../../i18n';
+
+type Variant = 'horizontal' | 'isotipo';
+type Tone = 'tinta' | 'papel';
+
+interface Props {
+  variant?: Variant;
+  /** Solo versión horizontal. El slogan exige al menos 200 px de ancho. */
+  slogan?: boolean;
+  /** Tinta sobre fondos claros; Papel sobre Tinta. */
+  tone?: Tone;
+  /** Ancho de uso en px (el más chico, si es responsive). Se valida contra el mínimo del manual. */
+  width: number;
+  /** Clases de ancho responsive (escala de Tailwind), por ejemplo `w-30 lg:w-36`. */
+  class?: string;
+  /** Texto alternativo; vacío si el logo está dentro de un enlace con su propio nombre. */
+  alt?: string;
+}
+
+const { variant = 'horizontal', slogan = false, tone = 'tinta', width, class: className, alt = site.name } = Astro.props;
+
+// Archivos copiados del paquete (public/brand/logos). Ancho y alto en px del archivo.
+const files = {
+  'horizontal-sin-slogan-tinta': { src: 'lorenz_horizontal_sin-slogan_tinta_600px.png', w: 600, h: 143 },
+  'horizontal-sin-slogan-papel': { src: 'lorenz_horizontal_sin-slogan_papel_600px.png', w: 600, h: 143 },
+  'horizontal-con-slogan-papel': { src: 'lorenz_horizontal_con-slogan_papel_600px.png', w: 600, h: 178 },
+  'isotipo-tinta': { src: 'lorenz_isotipo_tinta_256px.png', w: 256, h: 177 },
+  'isotipo-papel': { src: 'lorenz_isotipo_papel_256px.png', w: 256, h: 177 }
+} as const;
+
+// Mínimos del manual §2.4 (pantalla).
+const minimum = variant === 'isotipo' ? 16 : slogan ? 200 : 110;
+const key = variant === 'isotipo' ? `isotipo-${tone}` : `horizontal-${slogan ? 'con' : 'sin'}-slogan-${tone}`;
+const file = files[key as keyof typeof files];
+
+if (!file) {
+  throw new Error(`Logo: la versión "${key}" no está copiada en public/brand/logos. Copiala del paquete y sumala a ORIGEN.md.`);
+}
+if (width < minimum) {
+  throw new Error(`Logo: ${key} a ${width} px está por debajo del mínimo del manual (${minimum} px, §2.4).`);
+}
+
+const src = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/brand/logos/${file.src}`;
+const height = Math.round((width * file.h) / file.w);
+---
+
+<img src={src} width={width} height={height} alt={alt} class:list={['block h-auto', className]} decoding="async" />

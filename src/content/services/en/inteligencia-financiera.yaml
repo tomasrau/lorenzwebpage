@@ -1,0 +1,15 @@
+order: 2
+icon: "wallet"
+title: "Financial intelligence and management control"
+summary: "Management control, budgeting and variance analysis."
+description:
+  - "We design and implement management control, budgeting and variance analysis systems, so you can forecast the business with explicit assumptions."
+  - "We analyze profitability by business unit and pricing policy with mathematical and statistical models."
+features:
+  - "Management control and budgeting"
+  - "Profitability by business unit"
+  - "Cash flow forecasts"
+  - "Pricing models"
+  - "Elasticity and demand analysis"
+  - "Cost inefficiency detection"
+formValue: "inteligencia-financiera"

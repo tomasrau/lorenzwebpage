@@ -1,0 +1,56 @@
+---
+/**
+ * Contacto, compartida por /contacto/ y /en/contact/ (REDESIGN §4 · A-28, A-29 · D6–D9).
+ * Banda Tinta con el titular; el formulario y los canales suben sobre ella en tarjetas blancas.
+ * Canales (P5): formulario, WhatsApp y email; sin promesas de duración ni gratuidad.
+ */
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Icon from '../components/ui/Icon.astro';
+import ContactForm from '../components/ui/ContactForm.astro';
+import { useI18n, routes, site } from '../i18n';
+import type { IconName } from '../components/ui/icons';
+
+const { t } = useI18n(Astro);
+const { details, form } = t.contact;
+const channels: { icon: IconName; title: string; text: string; href?: string }[] = [
+  { icon: 'message-circle', title: details.whatsapp.title, text: details.whatsapp.text, href: site.whatsappUrl },
+  { icon: 'mail', title: details.email.title, text: site.email, href: `mailto:${site.email}` },
+  { icon: 'calendar', title: details.meeting.title, text: details.meeting.text }
+];
+---
+
+<SiteLayout title={t.meta.contact.title} description={t.meta.contact.description} paths={routes.contact} current="contact">
+  <PageHero eyebrow={t.contact.eyebrow} title={t.contact.title} lead={t.contact.lead} titleId="contacto-titulo" overlap />
+
+  <section aria-labelledby="formulario-titulo" class="relative flow-root bg-lz-papel pb-16 lg:pb-24">
+    <div class="lz-container relative -mt-28 lg:-mt-36">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+        <div data-reveal class="rounded-panel border border-line bg-lz-blanco p-6 shadow-float md:p-10 lg:order-2 lg:col-span-7 lg:p-12">
+          <h2 id="formulario-titulo" class="mb-8 text-h2 text-fg">{form.title}</h2>
+          <ContactForm />
+        </div>
+
+        <ul class="flex flex-col gap-4 lg:order-1 lg:col-span-5">
+          {
+            channels.map((channel, index) => (
+              <li data-reveal style={`--reveal-order:${index + 1}`} class="flex items-start gap-5 rounded-card border border-line bg-lz-blanco p-6 shadow-card">
+                <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-control bg-lz-violeta-50 text-lz-violeta">
+                  <Icon name={channel.icon} size={22} />
+                </span>
+                <div class="flex flex-col gap-1">
+                  <p class="text-label uppercase text-fg-2">{channel.title}</p>
+                  {channel.href ? (
+                    <a href={channel.href} target={channel.href.startsWith('http') ? '_blank' : undefined} rel={channel.href.startsWith('http') ? 'noopener' : undefined} class="text-body-lg font-medium text-fg underline-offset-4 hover:text-lz-violeta hover:underline">{channel.text}</a>
+                  ) : (
+                    <p class="text-body-lg text-fg">{channel.text}</p>
+                  )}
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

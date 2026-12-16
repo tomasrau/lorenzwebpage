@@ -1,0 +1,4 @@
+order: 3
+title: "Metric and architecture design"
+description: "We define your key business metrics (LTV, CAC, EBITDA, cash burn, margins) and the architecture of the data warehouse that will keep your history in order."
+deliverable: "Metric matrix and relational model"

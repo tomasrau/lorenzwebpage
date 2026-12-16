@@ -1,0 +1,333 @@
+---
+/**
+ * Tablero ilustrativo del hero (decisiones D7 y D8 · REDESIGN §2.3).
+ *
+ * Una interfaz de "Resumen ejecutivo" dibujada con HTML y SVG (sin imágenes): barra lateral,
+ * indicadores, gráfico de ingresos vs gastos, flujo de caja y rentabilidad por línea. Rótulos y
+ * cifras de la versión anterior del sitio (`t.dashboard`), formateados por idioma (manual §4.3).
+ * Es una muestra de interfaz, no un resultado de clientes: lleva el rótulo "Tablero ilustrativo"
+ * para lectores de pantalla y en la barra superior.
+ *
+ * Movimiento: los gráficos se dibujan al cargar; la posición, la inclinación y el zoom los maneja
+ * la portada (HeroSequence). Con movimiento reducido queda quieto y completo.
+ * Escala con el ancho del contenedor (unidades `cqi`), así los textos mantienen la proporción.
+ */
+import Logo from './Logo.astro';
+import { useI18n } from '../../i18n';
+
+interface Props {
+  class?: string;
+  /** Chips flotantes de vidrio a los costados (solo desde 1024 px). */
+  chips?: boolean;
+}
+
+const { class: className, chips = false } = Astro.props;
+const { locale, t } = useI18n(Astro);
+const d = t.dashboard;
+
+const tag = locale === 'en' ? 'en-US' : 'es-AR';
+const number = (value: number) => new Intl.NumberFormat(tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(value);
+// Manual §4.3: "$ 24,8 M" y "33,8 %" en español; "$24.8M" y "33.8%" en inglés. Variaciones con signo.
+const space = locale === 'en' ? '' : ' ';
+const formatValue = (value: number, unit: string) => (unit === '%' ? `${number(value)}${space}%` : `$${space}${number(value)}${space}${unit}`);
+const formatDelta = (value: number, unit: string) => `+${number(value)}${unit === '%' ? `${space}pp` : `${space}%`}`;
+
+// Series de muestra para los gráficos (ilustrativas, D7).
+const income = [42, 47, 45, 53, 57, 62, 60, 68, 73, 77, 82, 88];
+const costs = [31, 33, 35, 36, 39, 41, 43, 44, 47, 49, 51, 53];
+const cash = [38, 52, 44, 61, 57, 70, 66, 74, 69, 82, 78, 91];
+
+const W = 400;
+const H = 150;
+const x = (i: number) => (i / (income.length - 1)) * W;
+const y = (v: number) => H - (v / 100) * H;
+// Curva suave (Catmull-Rom → Bézier) para las series.
+const smooth = (values: number[]) =>
+  values
+    .map((v, i) => {
+      if (i === 0) return `M${x(0).toFixed(1)},${y(v).toFixed(1)}`;
+      const p0 = values[Math.max(i - 2, 0)];
+      const p1 = values[i - 1];
+      const p3 = values[Math.min(i + 1, values.length - 1)];
+      const c1x = x(i - 1) + (x(i) - x(Math.max(i - 2, 0))) / 6;
+      const c1y = y(p1) + (y(v) - y(p0)) / 6;
+      const c2x = x(i) - (x(Math.min(i + 1, values.length - 1)) - x(i - 1)) / 6;
+      const c2y = y(v) - (y(p3) - y(p1)) / 6;
+      return `C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${x(i).toFixed(1)},${y(v).toFixed(1)}`;
+    })
+    .join(' ');
+const incomePath = smooth(income);
+const costsPath = smooth(costs);
+const areaPath = `${incomePath} L${W},${H} L0,${H} Z`;
+const maxMix = Math.max(...d.mix.map((item) => item.value));
+const gradientId = `dash-area-${locale}`;
+---
+
+<div class:list={['dash-stage relative', className]}>
+  <div class="dash" role="img" aria-label={`${d.label}: ${d.title}`}>
+    <div class="dash-window" aria-hidden="true">
+      <aside class="dash-side">
+        <Logo variant="isotipo" tone="papel" width={16} class="dash-mark" alt="" />
+        <ul>
+          {d.nav.map((item, index) => <li class:list={[index === 0 && 'is-active']}><i></i>{item}</li>)}
+        </ul>
+      </aside>
+
+      <div class="dash-main">
+        <header class="dash-top">
+          <div>
+            <small>{d.eyebrow}</small>
+            <strong>{d.title}</strong>
+          </div>
+          <div class="dash-chips">
+            <span class="dash-badge">{d.label}</span>
+            <span>{d.period}</span>
+            <span>{d.comparison}</span>
+          </div>
+        </header>
+
+        <div class="dash-kpis">
+          {
+            d.kpis.map((kpi, index) => (
+              <article style={`--i:${index}`}>
+                <span>{kpi.label}</span>
+                <strong>{formatValue(kpi.value, kpi.unit)}</strong>
+                <em>
+                  {formatDelta(kpi.delta, kpi.unit)} {d.deltaSuffix}
+                </em>
+              </article>
+            ))
+          }
+        </div>
+
+        <div class="dash-panels">
+          <section class="dash-panel dash-trend">
+            <div class="dash-panel-title">
+              <strong>{d.trendTitle}</strong>
+              <span><i class="dot dot-a"></i>{d.trendSeries[0]} <i class="dot dot-b"></i>{d.trendSeries[1]}</span>
+            </div>
+            <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" class="dash-chart">
+              <defs>
+                <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" class="stop-a" />
+                  <stop offset="100%" class="stop-b" />
+                </linearGradient>
+              </defs>
+              {[0.25, 0.5, 0.75].map((f) => <line x1="0" x2={W} y1={H * f} y2={H * f} class="grid-line" />)}
+              <path d={areaPath} fill={`url(#${gradientId})`} class="area" />
+              <path d={costsPath} class="line line-b" />
+              <path d={incomePath} class="line line-a" />
+              <circle cx={x(income.length - 1)} cy={y(income[income.length - 1])} r="4" class="end-dot" />
+            </svg>
+          </section>
+
+          <section class="dash-panel dash-cash">
+            <div class="dash-panel-title"><strong>{d.cashTitle}</strong></div>
+            <div class="bars">
+              {cash.map((v, index) => <i style={`--h:${v}%;--i:${index}`} class:list={[index === cash.length - 1 && 'is-last']}></i>)}
+            </div>
+          </section>
+
+          <section class="dash-panel dash-mix">
+            <div class="dash-panel-title"><strong>{d.mixTitle}</strong></div>
+            {
+              d.mix.map((item, index) => (
+                <div class="mix-row">
+                  <span>{item.label}</span>
+                  <i style={`--w:${((item.value / maxMix) * 100).toFixed(1)}%;--i:${index}`}></i>
+                  <b>{formatValue(item.value, '%')}</b>
+                </div>
+              ))
+            }
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {
+    chips && (
+      <div aria-hidden="true" class="hidden lg:block">
+        <div class="dash-float dash-float-a lz-glass lz-edge">
+          <span>{d.kpis[3].label}</span>
+          <strong>{formatValue(d.kpis[3].value, d.kpis[3].unit)}</strong>
+          <em>{formatDelta(d.kpis[3].delta, d.kpis[3].unit)}</em>
+        </div>
+        <div class="dash-float dash-float-b lz-glass lz-edge">
+          <span>{d.kpis[2].label}</span>
+          <strong>{formatValue(d.kpis[2].value, d.kpis[2].unit)}</strong>
+          <svg viewBox="0 0 80 24" class="spark">
+            <path d="M0,20 C10,18 14,14 22,15 S36,9 44,10 S60,4 80,3" pathLength="1" />
+          </svg>
+        </div>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .dash-stage {
+    perspective: 2000px;
+    container-type: inline-size;
+  }
+
+  .dash-window {
+    display: grid;
+    grid-template-columns: 17% 1fr;
+    aspect-ratio: 16 / 10.5;
+    overflow: hidden;
+    border-radius: 2.2cqi;
+    background: var(--lz-color-noche);
+    border: 1px solid color-mix(in srgb, var(--lz-color-papel) 12%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--lz-color-papel) 10%, transparent),
+      0 50px 120px -30px color-mix(in srgb, var(--lz-color-violeta) 45%, transparent),
+      0 30px 60px -20px color-mix(in srgb, black 60%, transparent);
+    color: var(--lz-color-papel);
+    font-size: 1.45cqi;
+    line-height: 1.3;
+  }
+
+  .dash-side {
+    display: flex;
+    flex-direction: column;
+    gap: 4cqi;
+    padding: 2.6cqi 1.8cqi;
+    border-right: 1px solid color-mix(in srgb, var(--lz-color-papel) 8%, transparent);
+    background: color-mix(in srgb, var(--lz-color-papel) 2%, transparent);
+  }
+  .dash-side :global(.dash-mark) { width: 3.4cqi; min-width: 0; height: auto; }
+  .dash-side ul { display: grid; gap: 0.6cqi; }
+  .dash-side li {
+    display: flex;
+    align-items: center;
+    gap: 0.9cqi;
+    padding: 0.9cqi 1cqi;
+    border-radius: 0.8cqi;
+    /* Textos secundarios del tablero al 62 % de Papel como mínimo: 4,5:1 sobre sus fondos (axe, E6). */
+    color: color-mix(in srgb, var(--lz-color-papel) 62%, transparent);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dash-side li i { width: 0.9cqi; height: 0.9cqi; flex: none; border-radius: 0.25cqi; border: 1px solid currentColor; }
+  .dash-side li.is-active { background: color-mix(in srgb, var(--lz-color-violeta) 22%, transparent); color: var(--lz-color-papel); }
+  .dash-side li.is-active i { background: var(--lz-color-violeta_oscuro); border-color: var(--lz-color-violeta_oscuro); }
+
+  .dash-main { display: flex; flex-direction: column; gap: 1.6cqi; padding: 2.4cqi; min-width: 0; }
+  .dash-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 2cqi; }
+  .dash-top small { display: block; font-size: 0.8em; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--lz-color-papel) 62%, transparent); }
+  .dash-top strong { font-size: 1.6em; font-weight: 600; letter-spacing: -0.01em; }
+  .dash-chips { display: flex; gap: 0.6cqi; }
+  .dash-chips span {
+    padding: 0.5cqi 1cqi;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--lz-color-papel) 12%, transparent);
+    color: color-mix(in srgb, var(--lz-color-papel) 62%, transparent);
+    font-size: 0.85em;
+    white-space: nowrap;
+  }
+  .dash-chips .dash-badge { border-color: color-mix(in srgb, var(--lz-color-violeta_oscuro) 60%, transparent); color: var(--lz-color-violeta_oscuro); }
+
+  .dash-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2cqi; }
+  .dash-kpis article {
+    display: grid;
+    gap: 0.4cqi;
+    padding: 1.4cqi;
+    border-radius: 1.2cqi;
+    background: color-mix(in srgb, var(--lz-color-papel) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--lz-color-papel) 8%, transparent);
+    animation: dash-in 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(400ms + var(--i) * 90ms);
+  }
+  .dash-kpis span { color: color-mix(in srgb, var(--lz-color-papel) 62%, transparent); font-size: 0.85em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dash-kpis strong { font-size: 2em; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .dash-kpis em { font-style: normal; font-size: 0.75em; color: var(--lz-color-violeta_oscuro); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .dash-panels { flex: 1; display: grid; grid-template-columns: 1.55fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.2cqi; min-height: 0; }
+  .dash-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1cqi;
+    padding: 1.4cqi;
+    border-radius: 1.2cqi;
+    background: color-mix(in srgb, var(--lz-color-papel) 3%, transparent);
+    border: 1px solid color-mix(in srgb, var(--lz-color-papel) 7%, transparent);
+    min-height: 0;
+  }
+  .dash-trend { grid-row: span 2; }
+  .dash-panel-title { display: flex; justify-content: space-between; align-items: center; gap: 1cqi; }
+  .dash-panel-title strong { font-weight: 500; }
+  .dash-panel-title span { display: flex; align-items: center; gap: 0.5cqi; font-size: 0.8em; color: color-mix(in srgb, var(--lz-color-papel) 62%, transparent); }
+  .dot { display: inline-block; width: 0.8cqi; height: 0.8cqi; border-radius: 50%; }
+  .dot-a { background: var(--lz-color-violeta_oscuro); }
+  .dot-b { background: var(--lz-color-arena); margin-left: 0.6cqi; }
+
+  /* Barrido de izquierda a derecha al cargar. Con clip-path y no con stroke-dasharray: en
+     perspectiva 3D, Chrome dibuja mal los guiones de un trazo que no escala. */
+  .dash-chart { flex: 1; width: 100%; min-height: 0; overflow: visible; animation: dash-wipe 1800ms cubic-bezier(0.65, 0, 0.35, 1) both 600ms; }
+  .grid-line { stroke: color-mix(in srgb, var(--lz-color-papel) 7%, transparent); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .stop-a { stop-color: var(--lz-color-violeta); stop-opacity: 0.45; }
+  .stop-b { stop-color: var(--lz-color-violeta); stop-opacity: 0; }
+  .line { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+  .line-a { stroke: var(--lz-color-violeta_oscuro); }
+  .line-b { stroke: var(--lz-color-arena); opacity: 0.55; }
+  .end-dot { fill: var(--lz-color-violeta_oscuro); stroke: var(--lz-color-noche); stroke-width: 2; vector-effect: non-scaling-stroke; animation: dash-fade 400ms ease both 2300ms; }
+
+  .bars { flex: 1; display: flex; align-items: flex-end; gap: 0.6cqi; min-height: 0; }
+  .bars i {
+    flex: 1;
+    height: var(--h);
+    border-radius: 0.4cqi 0.4cqi 0.15cqi 0.15cqi;
+    background: color-mix(in srgb, var(--lz-color-papel) 18%, transparent);
+    transform-origin: bottom;
+    animation: dash-grow 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(700ms + var(--i) * 45ms);
+  }
+  .bars i.is-last { background: var(--lz-color-violeta_oscuro); }
+
+  .mix-row { display: grid; grid-template-columns: 30% 1fr auto; align-items: center; gap: 1cqi; font-size: 0.85em; color: color-mix(in srgb, var(--lz-color-papel) 62%, transparent); }
+  .mix-row i { position: relative; height: 0.7cqi; border-radius: 999px; background: color-mix(in srgb, var(--lz-color-papel) 8%, transparent); overflow: hidden; }
+  .mix-row i::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--w);
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--lz-color-violeta), var(--lz-color-violeta_oscuro));
+    transform-origin: left;
+    animation: dash-grow-x 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(900ms + var(--i) * 120ms);
+  }
+  .mix-row b { font-weight: 500; color: var(--lz-color-papel); font-variant-numeric: tabular-nums; }
+
+  .dash-float {
+    position: absolute;
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 1rem;
+    color: var(--lz-color-papel);
+    font-size: 0.75rem;
+    box-shadow: 0 24px 50px -20px color-mix(in srgb, black 70%, transparent);
+    animation: lz-float 7s ease-in-out infinite;
+  }
+  .dash-float span { color: color-mix(in srgb, var(--lz-color-papel) 62%, transparent); }
+  .dash-float strong { font-size: 1.35rem; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .dash-float em { font-style: normal; color: var(--lz-color-violeta_oscuro); }
+  .dash-float-a { left: -7%; bottom: 6%; }
+  .dash-float-b { right: -4%; bottom: -12%; animation-delay: -3s; }
+  .spark { width: 5rem; height: 1.5rem; }
+  .spark path { fill: none; stroke: var(--lz-color-violeta_oscuro); stroke-width: 1.75; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: dash-draw 1400ms ease forwards 1400ms; }
+
+  @keyframes dash-in { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes dash-fade { from { opacity: 0; } }
+  @keyframes dash-draw { to { stroke-dashoffset: 0; } }
+  @keyframes dash-wipe { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -2% -10% 0); } }
+  @keyframes dash-grow { from { transform: scaleY(0); } }
+  @keyframes dash-grow-x { from { transform: scaleX(0); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spark path { stroke-dashoffset: 0; }
+  }
+</style>

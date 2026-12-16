@@ -1,0 +1,61 @@
+---
+/**
+ * Método en cinco etapas (REDESIGN §3.3 sección 4 · decisión D8).
+ * Línea de tiempo vertical: número grande, título, descripción y entregable como chip. La línea
+ * se "llena" en Violeta a medida que se hace scroll (`animation-timeline: view()`; sin soporte,
+ * queda llena). Cada etapa entra con el sistema de revelado del layout.
+ */
+import Icon from './Icon.astro';
+import type { LocalizedEntry } from '../../i18n/content';
+import { useI18n } from '../../i18n';
+
+interface Props {
+  steps: LocalizedEntry<'method'>[];
+  /** Versión compacta (sin descripción), para las páginas de servicio. */
+  compact?: boolean;
+}
+
+const { steps, compact = false } = Astro.props;
+const { t } = useI18n(Astro);
+---
+
+<ol class="timeline relative flex flex-col">
+  <span aria-hidden="true" class="rail absolute bottom-6 left-5 top-6 w-px bg-line md:left-7"></span>
+  <span aria-hidden="true" class="rail-fill absolute bottom-6 left-5 top-6 w-px origin-top bg-lz-violeta md:left-7"></span>
+  {
+    steps.map((step, index) => (
+      <li data-reveal style={`--reveal-order:${index % 3}`} class:list={['relative grid grid-cols-[2.5rem_1fr] gap-x-5 md:grid-cols-[3.5rem_1fr] md:gap-x-8', compact ? 'pb-6 last:pb-0' : 'pb-12 last:pb-0']}>
+        <span class:list={['relative z-10 inline-flex items-center justify-center rounded-full border border-line bg-lz-blanco font-medium text-fg shadow-card tabular-nums', compact ? 'size-10 text-small' : 'size-10 text-small md:size-14 md:text-body']}>
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        <div class:list={['flex flex-col gap-3', compact ? 'pt-2' : 'pt-1.5 md:pt-3']}>
+          <h3 class:list={[compact ? 'text-body-lg font-medium' : 'text-h3', 'text-fg']}>{step.title}</h3>
+          {!compact && <p class="max-w-2xl text-body text-fg-2">{step.description}</p>}
+          {!compact && (
+            <p class="inline-flex items-center gap-2 self-start rounded-pill bg-lz-violeta-50 px-3.5 py-1.5 text-small text-lz-violeta-700">
+              <Icon name="file-check" size={16} />
+              <span><span class="font-medium">{t.method.deliverableLabel}</span> {step.deliverable}</span>
+            </p>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  @supports (animation-timeline: view()) {
+    .rail-fill {
+      animation: fill linear both;
+      animation-timeline: view();
+      animation-range: entry 20% exit 60%;
+    }
+  }
+  @keyframes fill {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rail-fill { animation: none; }
+  }
+</style>

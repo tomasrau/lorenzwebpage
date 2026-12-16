@@ -1,0 +1,160 @@
+---
+/**
+ * Escenarios de aplicación (decisión D2 · REDESIGN §3.3 sección 5 · A-17, A-33, A-37).
+ *
+ * Pestañas accesibles (patrón WAI-ARIA "Tabs" con activación automática): `tablist`, `tab`,
+ * `tabpanel`, `aria-selected`, foco itinerante y flechas, Inicio y Fin. Mejora progresiva: sin
+ * JavaScript se ven todos los escenarios uno debajo del otro y la lista de pestañas no aparece.
+ * Cada escenario lleva el rótulo "Escenario ilustrativo": no son casos reales ni muestran métricas.
+ * Cada uno muestra una línea de servicio aplicada a una industria: la pestaña nombra el servicio y
+ * el panel cierra con el enlace a su página.
+ */
+import Icon from './Icon.astro';
+import { getServices, type LocalizedEntry } from '../../i18n/content';
+import { useI18n } from '../../i18n';
+
+interface Props {
+  scenarios: LocalizedEntry<'scenarios'>[];
+  id?: string;
+}
+
+const { scenarios, id = 'escenarios' } = Astro.props;
+const { locale, t } = useI18n(Astro);
+const services = await getServices(locale);
+const serviceOf = (slug: string) => {
+  const service = services.find((item) => item.slug === slug);
+  if (!service) throw new Error(`Escenario con un servicio inexistente: "${slug}"`);
+  return service;
+};
+const tabId = (index: number) => `${id}-tab-${index}`;
+const panelId = (index: number) => `${id}-panel-${index}`;
+---
+
+<div data-tabs class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+  <div
+    role="tablist"
+    aria-label={t.scenarios.eyebrow}
+    aria-orientation="vertical"
+    hidden
+    data-tablist
+    class="-mx-6 flex gap-2 overflow-x-auto px-6 pb-2 md:-mx-12 md:px-12 lg:col-span-4 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0"
+  >
+    {
+      scenarios.map((scenario, index) => (
+        <button
+          type="button"
+          role="tab"
+          id={tabId(index)}
+          aria-controls={panelId(index)}
+          aria-selected={index === 0 ? 'true' : 'false'}
+          tabindex={index === 0 ? 0 : -1}
+          class="tab group flex shrink-0 items-center justify-between gap-4 rounded-control border border-transparent px-5 py-4 text-left transition-all duration-300 lg:w-full"
+        >
+          <span class="flex flex-col gap-1">
+            <span class="text-body font-medium text-fg">{scenario.tab}</span>
+            <span class="hidden text-small text-fg-2 lg:block">{serviceOf(scenario.service).title}</span>
+          </span>
+          <Icon name="arrow-right" size={16} class="tab-arrow hidden text-lz-violeta lg:block" />
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="flex flex-col gap-6 lg:col-span-8">
+    {
+      scenarios.map((scenario, index) => (
+        <div
+          role="tabpanel"
+          id={panelId(index)}
+          aria-labelledby={tabId(index)}
+          data-panel
+          class="panel relative overflow-hidden rounded-panel border border-line bg-lz-blanco p-6 shadow-card md:p-10"
+        >
+          <div aria-hidden="true" class="lz-glow-soft pointer-events-none absolute -right-32 -top-32 size-96 rounded-full" />
+          <div class="relative flex flex-col gap-6">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded-pill bg-lz-violeta-50 px-3 py-1 text-label uppercase text-lz-violeta-700">{t.scenarios.illustrativeLabel}</span>
+              <span class="rounded-pill border border-line px-3 py-1 text-label uppercase text-fg-2">{scenario.segment}</span>
+            </div>
+            <h3 class="text-h2 text-balance text-fg">{scenario.title}</h3>
+            <p class="max-w-2xl text-body-lg text-fg-2">{scenario.context}</p>
+            <div class="flex flex-col gap-3 rounded-card bg-lz-papel p-5 md:flex-row md:gap-5 md:p-6">
+              <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-lz-tinta text-lz-papel">
+                <Icon name="zap" size={20} />
+              </span>
+              <div class="flex flex-col gap-1.5">
+                <p class="text-label uppercase text-fg-2">{t.scenarios.solutionLabel}</p>
+                <p class="text-body text-fg">{scenario.solution}</p>
+              </div>
+            </div>
+            <a
+              href={serviceOf(scenario.service).href}
+              class="group/link inline-flex items-center gap-3 self-start text-body font-medium text-fg underline-offset-4 hover:underline"
+            >
+              <span class="text-label uppercase text-fg-2">{t.scenarios.serviceLabel}</span>
+              {serviceOf(scenario.service).title}
+              <Icon name="arrow-right" size={16} class="text-lz-violeta transition-transform group-hover/link:translate-x-1" />
+            </a>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .tab[aria-selected='true'] {
+    background: var(--lz-color-blanco);
+    border-color: var(--lz-color-linea);
+    box-shadow: var(--shadow-card);
+  }
+  .tab[aria-selected='false']:hover { background: color-mix(in srgb, var(--lz-color-blanco) 55%, transparent); }
+  .tab[aria-selected='false'] .tab-arrow { opacity: 0; }
+  [data-tabs].is-enhanced .panel:not(.is-active) { display: none; }
+  [data-tabs].is-enhanced .panel.is-active { animation: panel-in 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(12px); } }
+  @media (max-width: 63.99rem) {
+    [data-tablist] { scrollbar-width: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const tablist = root.querySelector<HTMLElement>('[data-tablist]');
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-panel]'));
+    if (!tablist || !tabs.length) return;
+
+    const select = (index: number, focus: boolean) => {
+      tabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        panels[i].classList.toggle('is-active', active);
+      });
+      if (focus) tabs[index].focus();
+    };
+
+    tablist.hidden = false;
+    root.classList.add('is-enhanced');
+    panels.forEach((panel) => panel.setAttribute('tabindex', '0'));
+    select(0, false);
+
+    tabs.forEach((tab, index) => tab.addEventListener('click', () => select(index, false)));
+    tablist.addEventListener('keydown', (event) => {
+      const current = tabs.indexOf(document.activeElement as HTMLButtonElement);
+      if (current < 0) return;
+      const keys: Record<string, number> = {
+        ArrowDown: current + 1,
+        ArrowRight: current + 1,
+        ArrowUp: current - 1,
+        ArrowLeft: current - 1,
+        Home: 0,
+        End: tabs.length - 1
+      };
+      if (!(event.key in keys)) return;
+      event.preventDefault();
+      select((keys[event.key] + tabs.length) % tabs.length, true);
+    });
+  });
+</script>

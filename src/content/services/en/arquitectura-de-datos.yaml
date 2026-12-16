@@ -1,0 +1,12 @@
+order: 3
+icon: "database"
+title: "Data architecture and engineering"
+summary: "Secure cloud data warehouses, built to grow with your business."
+description:
+  - "We set up and structure data lakes and data warehouses in the cloud, ready to grow without losing performance."
+  - "Everything is built in your company’s own cloud account (Google Cloud), so data and access stay in your hands."
+features:
+  - "Google Cloud Platform and BigQuery"
+  - "Relational modeling and ETL processes"
+  - "Access security and auditing"
+formValue: "arquitectura-datos"

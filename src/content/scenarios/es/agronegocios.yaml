@@ -1,0 +1,9 @@
+# Escenario ilustrativo, no un caso real (decisión D2, S8). Muestra cómo una línea de servicio
+# resuelve un problema de una industria (16/12/2026). Sin cifras ni herramientas.
+order: 5
+service: "quantitative-research"
+tab: "Agronegocios"
+segment: "Tesorerías de empresas agroexportadoras"
+title: "Reglas de cobertura evaluadas con datos"
+context: "La tesorería de una empresa agroexportadora decide cuándo cubrir el precio de los granos y el tipo de cambio según la lectura del momento, sin saber cómo se habrían comportado sus propias reglas en otros contextos de mercado."
+solution: "Formalizar las reglas de cobertura que el equipo ya considera, evaluarlas con backtests sobre datos históricos y entregar un informe con los supuestos documentados y una herramienta para seguirlas. La decisión sigue en manos de la tesorería."

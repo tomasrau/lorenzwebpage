@@ -1,0 +1,9 @@
+# Escenario ilustrativo, no un caso real (decisión D2, S8). Muestra cómo una línea de servicio
+# resuelve un problema de una industria (16/12/2026). Sin cifras ni herramientas.
+order: 1
+service: "business-intelligence"
+tab: "Distribución"
+segment: "Distribuidoras y mayoristas"
+title: "Ventas, stock y cobranzas en un mismo tablero"
+context: "Ventas, depósito y administración llevan cada uno su propio reporte y los números no coinciden. La dirección pasa las reuniones discutiendo qué cifra es la correcta en lugar de decidir sobre precios, stock y crédito."
+solution: "Acordar una definición única para cada indicador clave, integrar las fuentes en un modelo de información común y publicar un tablero de dirección que se actualice sin carga manual."

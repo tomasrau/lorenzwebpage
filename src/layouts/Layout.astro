@@ -1,54 +1,102 @@
 ---
 import '../styles/global.css';
+import { useI18n, locales, ogLocales, otherLocale, localizedPath, withBase, defaultLocale, site, type PagePaths } from '../i18n';
 
 const baseUrl = import.meta.env.BASE_URL;
+const { locale, t } = useI18n(Astro);
 
 interface Props {
   title?: string;
   description?: string;
-  canonicalURL?: string;
+  /** URL de la página en cada idioma (sin BASE_URL): habilita canonical por idioma y hreflang. */
+  paths?: PagePaths;
   ogImage?: string;
   noindex?: boolean;
 }
 
 const {
-  title = "Lorenz — Tecnología Financiera, Business Intelligence y Automatización",
-  description = "Diseñamos sistemas de información, automatización y control financiero para convertir datos dispersos en decisiones ejecutivas claras y accionables.",
-  canonicalURL = Astro.url.href,
+  title = t.meta.home.title,
+  description = t.meta.home.description,
+  paths,
   ogImage = new URL(`${baseUrl}og-image.png`, Astro.site).href,
   noindex = false
 } = Astro.props;
 
-const faviconUrl = `${baseUrl}lorenz-favicon.png`;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const canonicalURL = paths ? absolute(withBase(paths[locale])) : Astro.url.href;
+// hreflang recíproco + x-default (R-08, A-43): cada versión lista todas, incluida ella misma.
+const alternates = paths
+  ? [
+      ...locales.map((l) => ({ hreflang: l, href: absolute(withBase(paths[l])) })),
+      { hreflang: 'x-default', href: absolute(withBase(paths[defaultLocale])) }
+    ]
+  : [];
+
+// Datos estructurados (R-07 · A-42): solo datos documentados (nombre, URL, email, logo,
+// descripción vigente del sitio). Sin dirección, teléfono, redes ni reseñas: no están documentados.
+const siteRoot = absolute(localizedPath('home', defaultLocale));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${siteRoot}#organizacion`,
+      name: site.name,
+      url: siteRoot,
+      email: site.email,
+      logo: absolute(`${baseUrl}brand/logos/lorenz_horizontal_sin-slogan_tinta_600px.png`),
+      image: ogImage,
+      description: t.meta.home.description
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteRoot}#sitio`,
+      name: site.name,
+      url: siteRoot,
+      inLanguage: [...locales],
+      publisher: { '@id': `${siteRoot}#organizacion` }
+    }
+  ]
+};
+const jsonLdText = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+
+const faviconIcoUrl = `${baseUrl}favicon.ico`;
+const icon192Url = `${baseUrl}icon-192.png`;
 const favicon32Url = `${baseUrl}favicon-32.png`;
 const appleTouchIconUrl = `${baseUrl}apple-touch-icon.png`;
-const sitemapUrl = new URL(`${baseUrl}sitemap.xml`, Astro.site).href;
+const sitemapUrl = absolute(`${baseUrl}sitemap.xml`);
 ---
 
 <!doctype html>
-<html lang="es" class="h-full">
+<html lang={locale} class="h-full">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href={faviconUrl} />
+    <link rel="icon" href={faviconIcoUrl} sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href={favicon32Url} />
+    <link rel="icon" type="image/png" sizes="192x192" href={icon192Url} />
     <link rel="apple-touch-icon" sizes="180x180" href={appleTouchIconUrl} />
     <meta name="generator" content={Astro.generator} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <!-- Primary Meta Tags -->
     <title>{title}</title>
-    <meta name="title" content={title} />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
     <link rel="sitemap" href={sitemapUrl} />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:locale" content={ogLocales[locale]} />
+    {paths && <meta property="og:locale:alternate" content={ogLocales[otherLocale(locale)]} />}
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -57,46 +105,35 @@ const sitemapUrl = new URL(`${baseUrl}sitemap.xml`, Astro.site).href;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <!-- Fonts preconnect -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Host Grotesk autoalojada: se precargan los pesos de texto (400) y títulos (600) -->
+    <link rel="preload" href={`${baseUrl}fonts/HostGrotesk-Regular.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`${baseUrl}fonts/HostGrotesk-SemiBold.woff2`} as="font" type="font/woff2" crossorigin />
+
+    <script type="application/ld+json" set:html={jsonLdText} />
+
+    <!-- Movimiento (D8): las entradas solo se activan con JavaScript y sin movimiento reducido. -->
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    </script>
   </head>
-  <body id="top" class="min-h-full flex flex-col bg-brand-bg text-brand-slate antialiased">
+  <body class="flex min-h-full flex-col bg-lz-papel text-fg antialiased">
     <slot />
     <script is:inline>
       (() => {
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const revealTargets = document.querySelectorAll(
-          'section:not(#hero):not(#enfoque) h2, section:not(#hero):not(#enfoque) h3, section:not(#hero):not(#enfoque) article, section:not(#hero):not(#enfoque) .rounded-xl, section:not(#hero):not(#enfoque) .rounded-2xl'
-        );
-
-        revealTargets.forEach((element, index) => {
-          element.setAttribute('data-reveal', '');
-          element.setAttribute('data-reveal-delay', String(index % 3));
-        });
-
-        if (!reduceMotion) {
-          document.documentElement.classList.add('motion-ready');
-          const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                revealObserver.unobserve(entry.target);
-              }
-            });
-          }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-          revealTargets.forEach((element) => revealObserver.observe(element));
+        const targets = document.querySelectorAll('[data-reveal]');
+        if (!document.documentElement.classList.contains('motion') || !('IntersectionObserver' in window)) {
+          targets.forEach((el) => el.classList.add('is-in'));
+          return;
         }
-
-        const themedSections = document.querySelectorAll('[data-scroll-theme]');
-        const themeObserver = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              document.body.style.setProperty('--page-theme', entry.target.getAttribute('data-scroll-theme'));
-            }
-          });
-        }, { threshold: 0.2, rootMargin: '-35% 0px -35% 0px' });
-        themedSections.forEach((section) => themeObserver.observe(section));
+        const observer = new IntersectionObserver(
+          (entries) => entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-in');
+            observer.unobserve(entry.target);
+          }),
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+        );
+        targets.forEach((el) => observer.observe(el));
       })();
     </script>
   </body>

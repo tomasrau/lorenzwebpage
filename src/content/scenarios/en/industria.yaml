@@ -1,0 +1,7 @@
+order: 2
+service: "inteligencia-financiera"
+tab: "Manufacturing"
+segment: "Small and midsize manufacturers"
+title: "Costs and prices that keep up with inflation"
+context: "A manufacturer updates its price list using a standard cost built months ago. With input prices changing every week, some products end up selling below cost without anyone noticing."
+solution: "Build a product cost model that recalculates with every purchase of inputs, flag the products whose margin falls below a threshold and simulate the impact of each price change before applying it."

@@ -1,0 +1,262 @@
+---
+/**
+ * Encabezado con menú móvil (REDESIGN §3.2 y §6 · A-07, A-25, A-39, A-40 · R-12).
+ *
+ * - Fijo. Toma el tono de la banda que tiene debajo (D10): sobre una banda Tinta, textos en Papel
+ *   (`data-theme="dark"`); sobre Papel o Blanco, textos en Tinta. Arriba de todo y sobre la
+ *   portada cinemática (`data-header-clear`) es transparente; al hacer scroll pasa a vidrio
+ *   esmerilado oscuro o claro según la banda (D6). Con el menú móvil abierto, claro.
+ * - Logo horizontal sin slogan (120 px en móvil, 144 px desde 1024 px; mínimo 110 px), en Papel o
+ *   Tinta según el estado.
+ * - Botón píldora Papel sobre Tinta y Tinta sobre claro: el Violeta queda para el CTA de la vista.
+ * - Enlace "Saltar al contenido" como primer elemento enfocable (A-40). Apunta a `#{mainId}`.
+ * - Menú móvil (A-39): `aria-expanded` y etiqueta que cambia (Abrir / Cerrar), cierre con Escape
+ *   que devuelve el foco al botón, foco atrapado en el encabezado mientras está abierto, bloqueo
+ *   del scroll de fondo y cierre automático al pasar a escritorio.
+ * Navegación de REDESIGN §3.2: Servicios · Método · Nosotros · Contacto, con la página actual
+ * marcada (`aria-current="page"`). El CTA ("Coordinar una reunión", P5) lleva a Contacto.
+ */
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
+import { useI18n, localizedPath, type PagePaths } from '../../i18n';
+
+type Current = 'home' | 'services' | 'about' | 'contact';
+
+interface Props {
+  /** URL de esta página en cada idioma (selector de idioma). */
+  paths: PagePaths;
+  /** Sección del menú que corresponde a la página actual. */
+  current?: Current;
+  /** Id del <main> de la página (destino del enlace de salto). */
+  mainId?: string;
+}
+
+const { locale, t } = useI18n(Astro);
+const { paths, current, mainId = 'contenido' } = Astro.props;
+const homeUrl = localizedPath('home', locale);
+const ctaHref = localizedPath('contact', locale);
+const items: { key: Current | 'method'; href: string; label: string }[] = [
+  { key: 'services', href: localizedPath('services', locale), label: t.nav.services },
+  { key: 'method', href: `${homeUrl}#metodo`, label: t.nav.method },
+  { key: 'about', href: localizedPath('about', locale), label: t.nav.about },
+  { key: 'contact', href: localizedPath('contact', locale), label: t.nav.contact }
+];
+---
+
+<a
+  href={`#${mainId}`}
+  class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-60 focus:rounded-pill focus:bg-lz-tinta focus:px-5 focus:py-2 focus:text-small focus:font-medium focus:text-lz-papel"
+>
+  {t.ui.skipLink}
+</a>
+
+<header data-header data-theme="dark" class="site-header fixed inset-x-0 top-0 z-50 border-b text-fg transition-[border-color] duration-500">
+  <div class="lz-container flex h-16 items-center justify-between gap-6 lg:h-20">
+    <a href={homeUrl} class="relative shrink-0 py-2">
+      <Logo width={120} tone="papel" class="logo-dark w-30 lg:w-36" alt={t.privacy.logoAlt} />
+      <Logo width={120} class="logo-light absolute inset-y-2 left-0 w-30 opacity-0 lg:w-36" alt="" />
+    </a>
+
+    <nav aria-label={t.ui.menu.navLabel} class="hidden lg:block">
+      <ul class="flex items-center gap-1 rounded-pill p-1 nav-pill">
+        {
+          items.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={item.key === current ? 'page' : undefined}
+                class="nav-link block rounded-pill px-4 py-2 text-small font-medium text-fg-2 transition-colors duration-300 hover:text-fg"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2 md:gap-4">
+      <LanguageSwitch paths={paths} />
+      <a href={ctaHref} class="header-cta hidden h-10 items-center gap-2 rounded-pill px-5 text-small font-medium transition-colors duration-300 md:inline-flex">
+        {t.nav.cta}
+        <Icon name="arrow-right" size={16} />
+      </a>
+      <button
+        type="button"
+        data-menu-button
+        aria-expanded="false"
+        aria-controls="menu-movil"
+        aria-label={t.ui.menu.open}
+        data-label-open={t.ui.menu.open}
+        data-label-close={t.ui.menu.close}
+        class="-mr-2 inline-flex size-11 items-center justify-center rounded-pill text-fg transition-colors lg:hidden"
+      >
+        <Icon name="menu" size={24} class="menu-icon-open" />
+        <Icon name="x" size={24} class="menu-icon-close hidden" />
+      </button>
+    </div>
+  </div>
+
+  <div id="menu-movil" data-menu-panel hidden class="fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-lz-papel lg:hidden">
+    <nav aria-label={t.ui.menu.navLabel} class="lz-container flex flex-col gap-8 py-8">
+      <ul class="flex flex-col">
+        {
+          items.map((item) => (
+            <li class="border-b border-line">
+              <a
+                href={item.href}
+                data-menu-link
+                aria-current={item.key === current ? 'page' : undefined}
+                class="flex items-center justify-between py-5 text-h2 text-fg"
+              >
+                {item.label}
+                <Icon name="arrow-up-right" size={24} class="text-lz-violeta" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <Button href={ctaHref} variant="primary" block icon="arrow-right" data-menu-link>{t.nav.cta}</Button>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-color: transparent;
+    transition: border-color 400ms ease;
+  }
+  /* El vidrio va en un pseudoelemento: un backdrop-filter en el propio <header> lo volvería el
+     bloque contenedor del panel móvil (position: fixed) y lo dejaría sin altura. */
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0;
+    background-color: color-mix(in srgb, var(--lz-color-papel) 82%, transparent);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    transition: opacity 400ms ease, background-color 400ms ease;
+  }
+  .site-header.is-solid { border-color: var(--lz-color-linea); }
+  .site-header.is-solid[data-theme] { border-color: color-mix(in srgb, var(--lz-color-papel) 8%, transparent); }
+  .site-header.is-solid::before { opacity: 1; }
+  .site-header.is-solid[data-theme]::before { background-color: color-mix(in srgb, var(--lz-color-tinta) 72%, transparent); }
+  .site-header:has([aria-expanded='true'])::before { background-color: var(--lz-color-papel); }
+  .site-header:not([data-theme]) :global(.logo-dark) { opacity: 0; }
+  .site-header:not([data-theme]) :global(.logo-light) { opacity: 1; }
+  .site-header :global(.logo-dark),
+  .site-header :global(.logo-light) { transition: opacity 400ms ease; }
+
+  .nav-pill { border: 1px solid transparent; }
+  .site-header[data-theme] .nav-pill {
+    background: color-mix(in srgb, var(--lz-color-papel) 6%, transparent);
+    border-color: color-mix(in srgb, var(--lz-color-papel) 10%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .nav-link[aria-current='page'] { color: var(--lz-text); background: color-mix(in srgb, var(--lz-text) 10%, transparent); }
+
+  .header-cta { background: var(--lz-color-papel); color: var(--lz-color-tinta); }
+  .header-cta:hover { background: var(--lz-color-blanco); }
+  .site-header:not([data-theme]) .header-cta { background: var(--lz-color-tinta); color: var(--lz-color-papel); }
+  .site-header:not([data-theme]) .header-cta:hover { background: var(--lz-color-grafito); }
+</style>
+
+<script>
+  const desktop = window.matchMedia('(min-width: 64rem)');
+
+  document.querySelectorAll<HTMLElement>('[data-header]').forEach((header) => {
+    const button = header.querySelector<HTMLButtonElement>('[data-menu-button]');
+    const panel = header.querySelector<HTMLElement>('[data-menu-panel]');
+    if (!button || !panel) return;
+
+    const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+
+    // Tono según la banda que queda debajo del encabezado (las bandas Tinta llevan data-theme="dark").
+    const bands = Array.from(document.querySelectorAll<HTMLElement>('main [data-theme="dark"]:not([data-header-skip]), footer[data-theme="dark"]'));
+    let ticking = false;
+    const syncTheme = () => {
+      ticking = false;
+      const probe = header.offsetHeight / 2;
+      const band = bands.find((el) => {
+        const rect = el.getBoundingClientRect();
+        return rect.top <= probe && rect.bottom > probe;
+      });
+      const open = isOpen();
+      const dark = !!band && !open;
+      if (dark) header.dataset.theme = 'dark';
+      else delete header.dataset.theme;
+      const clear = window.scrollY < 8 || (!!band && band.closest('[data-header-clear]') !== null);
+      header.classList.toggle('is-solid', open || !clear);
+    };
+    syncTheme();
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(syncTheme);
+      },
+      { passive: true }
+    );
+    window.addEventListener('resize', syncTheme);
+
+    const setState = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', (open ? button.dataset.labelClose : button.dataset.labelOpen) ?? '');
+      button.querySelector('.menu-icon-open')?.classList.toggle('hidden', open);
+      button.querySelector('.menu-icon-close')?.classList.toggle('hidden', !open);
+      panel.hidden = !open;
+      document.documentElement.classList.toggle('overflow-hidden', open);
+      syncTheme();
+    };
+
+    const open = () => {
+      setState(true);
+      panel.querySelector<HTMLElement>('a, button')?.focus();
+    };
+
+    const close = (returnFocus: boolean) => {
+      if (!isOpen()) return;
+      setState(false);
+      if (returnFocus) button.focus();
+    };
+
+    // Elementos enfocables y visibles del encabezado: el foco no sale de acá con el menú abierto.
+    const focusables = () =>
+      Array.from(header.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')).filter(
+        (element) => element.getClientRects().length > 0
+      );
+
+    button.addEventListener('click', () => (isOpen() ? close(true) : open()));
+    panel.querySelectorAll('[data-menu-link]').forEach((link) => link.addEventListener('click', () => close(false)));
+
+    header.addEventListener('keydown', (event) => {
+      if (!isOpen()) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        close(true);
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const items = focusables();
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    desktop.addEventListener('change', (event) => {
+      if (event.matches) close(false);
+    });
+  });
+</script>

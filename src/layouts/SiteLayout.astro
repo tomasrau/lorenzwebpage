@@ -1,0 +1,31 @@
+---
+/**
+ * Estructura común de las páginas (E4): documento (Layout), encabezado, <main> y pie.
+ * `paths` son las URL de la página en cada idioma: alimentan canonical, hreflang y el selector
+ * de idioma. `current` marca la sección del menú.
+ */
+import Layout from './Layout.astro';
+import Header from '../components/ui/Header.astro';
+import Footer from '../components/ui/Footer.astro';
+import type { PagePaths } from '../i18n';
+
+interface Props {
+  title: string;
+  description: string;
+  paths: PagePaths;
+  current?: 'home' | 'services' | 'about' | 'contact';
+  noindex?: boolean;
+  /** Sin canonical ni hreflang (la 404 no es una URL propia). */
+  standalone?: boolean;
+}
+
+const { title, description, paths, current, noindex = false, standalone = false } = Astro.props;
+---
+
+<Layout title={title} description={description} paths={standalone ? undefined : paths} noindex={noindex}>
+  <Header paths={paths} current={current} />
+  <main id="contenido" tabindex="-1" class="flex-1 focus:outline-none">
+    <slot />
+  </main>
+  <Footer paths={paths} />
+</Layout>

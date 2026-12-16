@@ -1,0 +1,45 @@
+---
+/**
+ * Selector de idioma (REDESIGN §3.2 y §6 · A-43): "ES / EN", con el idioma actual marcado y un
+ * enlace a la **página equivalente** del otro idioma (no a la portada).
+ * `paths` son las URL de la página en cada idioma (sin BASE_URL): `routes.<página>` para las
+ * páginas fijas, o las de cada servicio.
+ * Los colores salen de los roles semánticos: funciona sobre Papel y sobre Tinta.
+ * El nombre accesible del enlace empieza por el texto visible ("EN, …"): WCAG 2.5.3, etiqueta en el nombre (E6).
+ */
+import { useI18n, locales, localeNames, withBase, type PagePaths } from '../../i18n';
+
+interface Props {
+  paths: PagePaths;
+  class?: string;
+}
+
+const { paths, class: className } = Astro.props;
+const { locale, t } = useI18n(Astro);
+---
+
+<div role="group" aria-label={t.ui.languageSwitch.groupLabel} class:list={['flex items-center text-small font-medium', className]}>
+  {
+    locales.map((l, i) => (
+      <>
+        {i > 0 && <span aria-hidden="true" class="text-fg-3">/</span>}
+        {l === locale ? (
+          <span aria-current="true" class="inline-flex min-h-10 items-center px-2 text-fg">
+            <span aria-hidden="true">{l.toUpperCase()}</span>
+            <span class="sr-only" lang={l}>{localeNames[l]}</span>
+          </span>
+        ) : (
+          <a
+            href={withBase(paths[l])}
+            hreflang={l}
+            lang={l}
+            aria-label={`${l.toUpperCase()}, ${t.languageSwitch.ariaLabel}`}
+            class="inline-flex min-h-10 items-center px-2 text-fg-2 underline-offset-4 transition-colors hover:text-fg hover:underline"
+          >
+            {l.toUpperCase()}
+          </a>
+        )}
+      </>
+    ))
+  }
+</div>

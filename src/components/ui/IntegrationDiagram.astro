@@ -1,0 +1,107 @@
+---
+/**
+ * Diagrama de integración (sección "Capacidades" · decisiones D6 y D8). Recupera el diagrama de la
+ * versión anterior: ERP, Bancos, CRM y Operaciones conectados a un núcleo de gestión. Los datos
+ * "fluyen" por los trazos (guiones animados) y el núcleo late. Con movimiento reducido queda quieto.
+ * Decorativo: el texto de la tarjeta que lo contiene ya dice lo mismo.
+ */
+import Logo from './Logo.astro';
+import { useI18n } from '../../i18n';
+
+const { t } = useI18n(Astro);
+const n = t.capabilities.integration.nodes;
+// Posiciones en % del recuadro (600 × 340). El núcleo está en el centro.
+const hub = { x: 300, y: 170 };
+const nodes = [
+  { label: n.erp, x: 90, y: 70 },
+  { label: n.crm, x: 90, y: 270 },
+  { label: n.banks, x: 510, y: 70 },
+  { label: n.operations, x: 510, y: 270 }
+];
+const curve = (from: { x: number; y: number }) => {
+  const mx = (from.x + hub.x) / 2;
+  return `M${from.x},${from.y} C${mx},${from.y} ${mx},${hub.y} ${hub.x},${hub.y}`;
+};
+---
+
+<div aria-hidden="true" class="diagram relative aspect-[600/340] w-full">
+  <svg viewBox="0 0 600 340" class="absolute inset-0 size-full overflow-visible">
+    {
+      nodes.map((node) => (
+        <g>
+          <path d={curve(node)} class="track" />
+          <path d={curve(node)} class="flow" />
+        </g>
+      ))
+    }
+    <circle cx={hub.x} cy={hub.y} r="58" class="ring" />
+    <circle cx={hub.x} cy={hub.y} r="40" class="pulse" />
+  </svg>
+
+  {
+    nodes.map((node, index) => (
+      <span class="node lz-glass" style={`left:${(node.x / 600) * 100}%;top:${(node.y / 340) * 100}%;--i:${index}`}>
+        <i></i>
+        {node.label}
+      </span>
+    ))
+  }
+
+  <div class="hub" style={`left:${(hub.x / 600) * 100}%;top:${(hub.y / 340) * 100}%`}>
+    <Logo variant="isotipo" tone="papel" width={32} class="w-8" alt="" />
+    <span>{n.hub}</span>
+  </div>
+</div>
+
+<style>
+  .track { fill: none; stroke: color-mix(in srgb, var(--lz-color-papel) 12%, transparent); stroke-width: 1.5; }
+  .flow {
+    fill: none;
+    stroke: var(--lz-color-violeta_oscuro);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 6 34;
+    animation: lz-flow 1.6s linear infinite;
+  }
+  .ring { fill: none; stroke: color-mix(in srgb, var(--lz-color-violeta_oscuro) 35%, transparent); stroke-dasharray: 2 6; }
+  .pulse {
+    fill: color-mix(in srgb, var(--lz-color-violeta) 50%, transparent);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: lz-pulse 2.8s ease-out infinite;
+  }
+  .node {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transform: translate(-50%, -50%);
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--lz-color-papel);
+    white-space: nowrap;
+  }
+  .node i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--lz-color-violeta_oscuro); box-shadow: 0 0 12px var(--lz-color-violeta_oscuro); }
+  .hub {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    gap: 0.35rem;
+    width: 7.5rem;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 35%, var(--lz-color-violeta) 0%, color-mix(in srgb, var(--lz-color-violeta) 55%, var(--lz-color-noche)) 70%);
+    box-shadow: 0 0 60px -6px color-mix(in srgb, var(--lz-color-violeta) 80%, transparent), inset 0 1px 0 color-mix(in srgb, var(--lz-color-papel) 30%, transparent);
+    color: var(--lz-color-papel);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    align-content: center;
+  }
+  @media (max-width: 40rem) {
+    .hub { width: 5.5rem; }
+    .node { font-size: 0.75rem; padding: 0.4rem 0.7rem; }
+  }
+</style>

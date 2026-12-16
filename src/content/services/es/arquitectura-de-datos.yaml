@@ -1,0 +1,15 @@
+# Línea de servicio (REDESIGN §3.1). Origen: servicio "Arquitectura de Datos" y el pilar "Seguridad de datos".
+# Redacción E5: sin "garantizar" ni "propiedad absoluta".
+order: 3
+icon: "database"
+enSlug: "data-architecture"
+title: "Arquitectura e ingeniería de datos"
+summary: "Almacenes de datos en la nube, seguros y preparados para crecer."
+description:
+  - "Configuramos y estructuramos data lakes y almacenes de datos en la nube, preparados para crecer sin perder rendimiento."
+  - "La base se arma en la cuenta de nube de tu empresa (Google Cloud), así que los datos y los accesos quedan en tus manos."
+features:
+  - "Google Cloud Platform y BigQuery"
+  - "Modelado relacional y procesos ETL"
+  - "Seguridad y auditoría de accesos"
+formValue: "arquitectura-datos"

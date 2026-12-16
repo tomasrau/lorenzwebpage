@@ -1,0 +1,18 @@
+# Línea de servicio (REDESIGN §3.1). Origen: servicios "Inteligencia Financiera" y "Analytics Estratégico".
+# Redacción E5: sin "base científica" ni "maximizar"; las capacidades son las del sitio anterior.
+order: 2
+icon: "wallet"
+enSlug: "financial-intelligence"
+title: "Inteligencia financiera y control de gestión"
+summary: "Control de gestión, presupuesto y análisis de variaciones."
+description:
+  - "Diseñamos e implementamos sistemas de control de gestión, presupuesto y análisis de variaciones, para proyectar el negocio con supuestos explícitos."
+  - "Analizamos la rentabilidad por unidad de negocio y la política de precios con modelos matemáticos y estadísticos."
+features:
+  - "Control de gestión y presupuesto"
+  - "Rentabilidad por unidad de negocio"
+  - "Proyecciones de flujo de caja"
+  - "Modelos de precios"
+  - "Análisis de elasticidad y demanda"
+  - "Detección de ineficiencias de costos"
+formValue: "inteligencia-financiera"

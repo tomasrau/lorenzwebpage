@@ -1,0 +1,19 @@
+---
+/**
+ * Etiqueta (manual §4.1 · REDESIGN §6 · A-10, A-36): 13 px, peso 500, +9 %, mayúsculas.
+ * `accent` usa el acento del contexto: Violeta sobre fondos claros y Violeta claro sobre Tinta.
+ * `neutral` usa el texto secundario (Grafito / Arena): Pizarra queda para textos de 14 px o más.
+ */
+interface Props {
+  tone?: 'accent' | 'neutral';
+  as?: 'p' | 'span' | 'div';
+  class?: string;
+  [attribute: string]: unknown;
+}
+
+const { tone = 'accent', as: Tag = 'p', class: className, ...rest } = Astro.props;
+---
+
+<Tag class:list={['text-label uppercase', tone === 'accent' ? 'text-accent' : 'text-fg-2', className]} {...rest}>
+  <slot />
+</Tag>

@@ -1,0 +1,18 @@
+# Línea de servicio (REDESIGN §3.1). Origen: servicios "Automatización de Procesos" y "Consultoría Tecnológica".
+# P2 resuelta el 16/12/2026: sigue en la oferta como línea propia.
+order: 4
+icon: "workflow"
+enSlug: "process-automation"
+title: "Automatización de procesos"
+summary: "Flujos que conectan tus sistemas y reducen la carga administrativa manual."
+description:
+  - "Diseñamos flujos integrados para facturación, conciliación de pagos, alertas y traspaso de información entre sistemas."
+  - "También te asesoramos en la elección de software de gestión (ERP, CRM) y desarrollamos aplicaciones internas con herramientas low-code."
+features:
+  - "Integraciones con Make, Zapier o n8n"
+  - "Conciliación bancaria automatizada"
+  - "Alertas de desvíos por Slack o WhatsApp"
+  - "Aplicaciones low-code con AppSheet"
+  - "Revisión del software y el ERP actuales"
+  - "Capacitación de equipos administrativos"
+formValue: "automatizacion"

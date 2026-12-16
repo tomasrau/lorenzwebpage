@@ -1,0 +1,84 @@
+---
+/**
+ * Pie (REDESIGN §3.2 y §6 · A-05, A-58).
+ *
+ * Banda Tinta lisa, en modo oscuro del paquete: los roles semánticos pasan a Papel, Arena y
+ * Violeta claro. Sin atractor: el cierre de cada página ya lo muestra (D10). Sin frase ni CTA
+ * arriba: el botón para coordinar una reunión ya está en el encabezado fijo (E5, 16/12/2026).
+ * Logo horizontal **con** slogan en Papel, a 200 px o más (manual §2.4).
+ * Títulos de columna como h2 con estilo de etiqueta: orden de encabezados válido (A-58).
+ * Servicios: todas las líneas de la colección (A-24), cada una con su página (E4).
+ */
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
+import { useI18n, localizedPath, site, type PagePaths } from '../../i18n';
+import { getServices } from '../../i18n/content';
+
+interface Props {
+  /** URL de esta página en cada idioma (selector de idioma). */
+  paths: PagePaths;
+}
+
+const { paths } = Astro.props;
+const { locale, t } = useI18n(Astro);
+const homeUrl = localizedPath('home', locale);
+const privacyUrl = localizedPath('privacy', locale);
+const services = await getServices(locale);
+const navItems = [
+  { href: homeUrl, label: t.nav.home },
+  { href: localizedPath('services', locale), label: t.nav.services },
+  { href: `${homeUrl}#metodo`, label: t.nav.method },
+  { href: localizedPath('about', locale), label: t.nav.about },
+  { href: localizedPath('contact', locale), label: t.nav.contact }
+];
+const copyright = t.footer.copyright.replace('{year}', String(new Date().getFullYear()));
+
+const columnTitle = 'text-label uppercase text-fg-2';
+const linkClass = 'text-body text-fg underline-offset-4 transition-colors hover:text-lz-violeta-claro hover:underline';
+---
+
+<footer data-theme="dark" class="relative isolate overflow-hidden bg-lz-tinta text-fg">
+  <div class="lz-container relative py-16 lg:py-24">
+    <div class="grid grid-cols-1 gap-12 md:grid-cols-8 lg:grid-cols-12 lg:gap-6">
+      <div class="flex flex-col gap-6 md:col-span-8 lg:col-span-4">
+        <a href={homeUrl} class="self-start">
+          <Logo slogan tone="papel" width={200} class="w-50 lg:w-56" alt={t.privacy.logoAlt} />
+        </a>
+        <p class="max-w-sm text-small text-fg-2">{t.footer.tagline}</p>
+      </div>
+
+      <nav aria-labelledby="pie-navegacion" class="flex flex-col gap-4 md:col-span-3 lg:col-span-2 lg:col-start-6">
+        <h2 id="pie-navegacion" class={columnTitle}>{t.footer.navTitle}</h2>
+        <ul class="flex flex-col gap-3">
+          {navItems.map((item) => <li><a href={item.href} class={linkClass}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="pie-servicios" class="flex flex-col gap-4 md:col-span-5 lg:col-span-3">
+        <h2 id="pie-servicios" class={columnTitle}>{t.footer.servicesTitle}</h2>
+        <ul class="flex flex-col gap-3">
+          {services.map((service) => <li><a href={service.href} class={linkClass}>{service.title}</a></li>)}
+        </ul>
+      </nav>
+
+      <div class="flex flex-col gap-4 md:col-span-8 lg:col-span-2">
+        <h2 class={columnTitle}>{t.ui.footer.contactTitle}</h2>
+        <a href={`mailto:${site.email}`} class:list={[linkClass, 'inline-flex items-center gap-3 self-start']}>
+          <Icon name="mail" size={20} class="text-fg-2" />
+          {site.email}
+        </a>
+        <a href={site.whatsappUrl} target="_blank" rel="noopener" class:list={[linkClass, 'inline-flex items-center gap-3 self-start']}>
+          <Icon name="message-circle" size={20} class="text-fg-2" />
+          {t.contact.details.whatsapp.title}
+        </a>
+        <LanguageSwitch paths={paths} class="-ml-2" />
+      </div>
+    </div>
+
+    <div class="mt-16 flex flex-col gap-4 border-t border-line pt-8 text-small text-fg-3 sm:flex-row sm:items-center sm:justify-between">
+      <p>{copyright}</p>
+      <a href={privacyUrl} class="text-fg-2 underline-offset-4 transition-colors hover:text-fg hover:underline">{t.footer.privacy}</a>
+    </div>
+  </div>
+</footer>

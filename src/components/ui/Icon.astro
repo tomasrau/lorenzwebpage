@@ -1,0 +1,36 @@
+---
+/**
+ * Ícono de línea (manual §5.4 · REDESIGN §5.7 · A-12).
+ * Trazo 1,75 px que no escala con el tamaño, sin rellenos, en el color del texto (`currentColor`).
+ * Decorativo por defecto (`aria-hidden`). Con `label`, se anuncia como imagen.
+ */
+import { icons, type IconName } from './icons';
+
+interface Props {
+  name: IconName;
+  /** Tamaños del manual: 16, 20, 24, 32 o 48 px. */
+  size?: 16 | 20 | 24 | 32 | 48;
+  /** Texto alternativo. Solo si el ícono transmite información que no está en el texto vecino. */
+  label?: string;
+  class?: string;
+}
+
+const { name, size = 20, label, class: className } = Astro.props;
+const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' as const };
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  focusable="false"
+  class:list={['shrink-0', className]}
+  {...a11y}
+  set:html={icons[name]}
+/>

@@ -1,0 +1,351 @@
+/**
+ * Textos de interfaz en inglés de EE. UU. (ROADMAP E5, tarea 3 · decisión D3).
+ *
+ * Mismas claves que es.ts (lo garantiza el tipo). Todo lo que no está en `translated` se muestra
+ * como "[EN] " + el texto en español: así se ve lo que falta. Las listas se traducen completas.
+ * Traducción y adaptación de E5, pendiente de tu validación texto por texto (D3).
+ */
+import es, { type Dictionary } from './es';
+import { withFallback, type DeepPartial } from './untranslated';
+
+const translated: DeepPartial<Dictionary> = {
+  meta: {
+    home: {
+      title: 'Lorenz | Business Intelligence and data for financial decisions',
+      description:
+        'Business Intelligence, quantitative research and technology transformation for companies that need to make better decisions from their financial data.'
+    },
+    services: {
+      title: 'Services | Lorenz',
+      description:
+        'Business Intelligence, financial intelligence, data architecture, automation and quantitative research. Five service lines held to the same financial standard.'
+    },
+    about: {
+      title: 'About | Lorenz',
+      description: 'Business Intelligence, quantitative research and technology and digital transformation consultancy focused on the financial industry and capital markets.'
+    },
+    contact: {
+      title: 'Contact | Lorenz',
+      description: 'Fill out the form or message us on WhatsApp. We will get back to you to set up an initial meeting.'
+    },
+    privacy: {
+      title: 'Privacy policy | Lorenz',
+      description: 'Privacy policy and personal data processing for the Lorenz website.'
+    },
+    notFound: {
+      title: 'Page not found | Lorenz',
+      description: 'The page you are looking for does not exist or has moved.'
+    }
+  },
+
+  // El selector de idioma no es una traducción: en la versión inglesa ofrece volver al español.
+  languageSwitch: {
+    ariaLabel: 'Leer esta página en español'
+  },
+
+  nav: {
+    home: 'Home',
+    services: 'Services',
+    method: 'Method',
+    about: 'About',
+    contact: 'Contact',
+    cta: 'Book a meeting'
+  },
+
+  hero: {
+    eyebrow: 'Data-driven financial management',
+    title: 'Clarity to steer the future.',
+    lead: 'We bring finance, data and technology together to turn information into strategic direction.',
+    primaryCta: 'Book a meeting',
+    secondaryCta: 'See our approach',
+    toolsLabel: 'Technologies we integrate'
+  },
+
+  tools: ['Google Cloud', 'BigQuery', 'Looker Studio', 'Power BI', 'Tableau', 'Make', 'Zapier', 'n8n', 'AppSheet', 'Python', 'SQL', 'Excel / Sheets'],
+
+  dashboard: {
+    label: 'Sample dashboard',
+    nav: ['Overview', 'Revenue', 'Profitability', 'Cash flow', 'Budgets'],
+    eyebrow: 'Finance leadership',
+    title: 'Executive summary',
+    period: 'Q2 2026',
+    comparison: 'vs Q1 2026',
+    kpis: [
+      { label: 'Total revenue', value: 24.8, unit: 'M', delta: 12.5 },
+      { label: 'EBITDA', value: 8.4, unit: 'M', delta: 8.2 },
+      { label: 'EBITDA margin', value: 33.8, unit: '%', delta: 2.1 },
+      { label: 'Free cash flow', value: 5.7, unit: 'M', delta: 15.3 }
+    ],
+    deltaSuffix: 'vs prior quarter',
+    trendTitle: 'Revenue vs expenses',
+    trendSeries: ['Revenue', 'Expenses'],
+    cashTitle: 'Cash flow',
+    mixTitle: 'Profitability by line',
+    mix: [
+      { label: 'Product A', value: 38.4 },
+      { label: 'Product B', value: 29.7 },
+      { label: 'Services', value: 21.5 }
+    ]
+  },
+
+  problem: {
+    eyebrow: 'The problem',
+    title: 'Scattered information turns every decision into a bet.',
+    lead: 'When banks, spreadsheets, accounting systems and teams don’t speak the same language, leadership spends its time rebuilding the past instead of planning what comes next.'
+  },
+
+  approach: {
+    eyebrow: 'Our approach',
+    title: 'We use technology so leadership can make better decisions.',
+    lead: 'We handle the technology and data behind your financial information, so leadership can understand the business, anticipate deviations and act with judgment.',
+    note: 'Each solution is designed around the company’s tools, team and level of maturity, without tying it to a closed platform.',
+    differentiators: [
+      {
+        title: 'Financial judgment',
+        text: 'We work with EBITDA, cash flow, tax structure and product profitability. That is why every metric answers a specific business question.'
+      },
+      {
+        title: 'Your data, under your control',
+        text: 'The database is built in your company’s own cloud account (Google Cloud). Data and access stay in your hands.'
+      },
+      {
+        title: 'Verified consistency',
+        text: 'We automatically check accounting and bank data against each other to catch reporting errors, cash timing gaps and inventory differences.'
+      },
+      {
+        title: 'Team autonomy',
+        text: 'We document, train and hand over the code. Your team can run the solution without depending on us.'
+      }
+    ]
+  },
+
+  capabilities: {
+    eyebrow: 'Integrated capabilities',
+    title: 'Capabilities to understand the business and run it better.',
+    lead: 'We design each solution around how your business actually works. We bring together information that is scattered today, add financial judgment and automate the tasks that keep repeating.',
+    integration: {
+      eyebrow: 'Data integration',
+      title: 'One reliable source for the whole company.',
+      text: 'We connect ERP, CRM, banks and operations in a centralized, traceable architecture that is ready to grow.',
+      nodes: { erp: 'ERP', banks: 'Banks', crm: 'CRM', operations: 'Operations', hub: 'Management' }
+    },
+    finance: {
+      eyebrow: 'Financial judgment',
+      title: 'Metrics that explain the business.',
+      text: 'Profitability, cash, costs and forecasts designed for decision-making.',
+      tags: ['Profitability', 'Cash', 'Costs', 'Forecasts']
+    },
+    automation: {
+      eyebrow: 'Operational automation',
+      title: 'Processes that do not depend on manual work.',
+      text: 'Automated workflows, alerts and reconciliations that free up time without losing control.',
+      steps: ['Automated workflows', 'Alerts', 'Reconciliations']
+    }
+  },
+
+  services: {
+    eyebrow: 'Services',
+    title: 'Five practices, one financial standard.',
+    lead: 'We design and implement each solution, from the data model to the leadership dashboard, and hand it over to your team up and running.',
+    cardLink: 'View service',
+    allLink: 'View all services',
+    featuresTitle: 'What’s included',
+    backLink: 'All services',
+    othersTitle: 'Other services'
+  },
+
+  scenarios: {
+    eyebrow: 'Where we apply it',
+    title: 'Each service, applied to a concrete problem.',
+    lead: 'Five situations from different industries and how each service line would solve them. These are illustrative scenarios, not client cases.',
+    illustrativeLabel: 'Illustrative scenario',
+    solutionLabel: 'Approach',
+    serviceLabel: 'Service'
+  },
+
+  method: {
+    eyebrow: 'How we work',
+    title: 'Five stages, from assessment to autonomy.',
+    lead: 'Each stage ends with a concrete deliverable. You know what was done, what comes next and what information you will decide with.',
+    deliverableLabel: 'Deliverable:'
+  },
+
+  about: {
+    eyebrow: 'About',
+    title: 'From chaos, order.',
+    lead: 'A Business Intelligence, quantitative research and technology and digital transformation consultancy for companies that need to make better financial decisions from their data.',
+    focusTitle: 'Focus',
+    focus: 'Business Intelligence and quant analytics for the financial industry and capital markets.',
+    conceptTitle: 'The name',
+    concept:
+      'The name and the symbol refer to Edward Lorenz, one of the fathers of chaos theory, the butterfly effect and the attractor that bears his name. The mark is the LR periodic orbit of the Lorenz system, an exact path that closes on itself within chaos. That is what our work is about, finding order and certainty within complex systems.',
+    teamTitle: 'Founder',
+    photoAlt: 'Tomás Rau, founder of Lorenz, working on a laptop.',
+    person: {
+      name: 'Tomás Rau',
+      role: 'Founder of Lorenz'
+    },
+    profileTitle: 'Who is behind it',
+    experience: {
+      value: '8+',
+      label: 'years of experience in strategy, data and technology transformation'
+    },
+    languagesTitle: 'Languages',
+    languages: 'Spanish · English',
+    bio: [
+      'Tomás Rau is a strategy and Data & Analytics consultant with more than eight years of experience helping organizations make better decisions from their data. He founded Lorenz to bring that approach to companies that need to put their information in order and turn it into strategic direction.',
+      'His work starts with the business. He first identifies the decisions leadership needs to make and agrees with its owners on the objectives, metrics and targets that will measure impact; he then designs a proposed solution. Next, he turns those needs into engineered data products, dashboards and analytics models, and guides the implementation, coordinating technical teams and flagging deviations early so leadership can decide on priorities and timelines while there is still time.',
+      'He has worked on projects in banking and financial services, real estate, energy, consumer goods and digital platforms, for finance, risk, operations and HR. His experience spans quantitative research, valuations and investment project analysis, leading data teams across several countries and technology transformation in large organizations.',
+      'Lorenz brings that combination together, the strategic view of a management consultancy and the technical capability to build analytics solutions, and puts it to work for small and midsize businesses, from the initial assessment through implementation and adoption.'
+    ],
+    skillsTitle: 'Skills',
+    skills: [
+      'Strategic management',
+      'Data-driven decision making',
+      'KPIs, targets and baselines',
+      'Roadmaps and prioritization',
+      'Project and data governance',
+      'Stakeholder management',
+      'Team leadership',
+      'Investment project appraisal',
+      'Digital and technology transformation'
+    ],
+    educationTitle: 'Education',
+    thesisLabel: 'Thesis',
+    education: [
+      {
+        title: 'Master’s in Strategic and Technology Management',
+        place: 'Instituto Tecnológico de Buenos Aires (ITBA)',
+        thesis: 'Research and business plan for algorithmic trading'
+      },
+      {
+        title: 'Bachelor’s in Industrial Economics',
+        place: 'Universidad Nacional de General Sarmiento (UNGS)',
+        thesis: 'Research and development of an investment plan'
+      }
+    ],
+    certificationsTitle: 'Certifications',
+    certifications: [
+      { title: 'Capital Markets Expert', place: 'Bolsas y Mercados Argentinos (BYMA)' },
+      { title: 'Postgraduate Diploma in Business Intelligence', place: 'Universidad Tecnológica Nacional (UTN)' },
+      { title: 'Data Science: Machine Learning', place: 'HarvardX' }
+    ]
+  },
+
+  contact: {
+    eyebrow: 'Contact',
+    title: 'Tell us what you need to solve.',
+    lead: 'Fill out the form or message us on WhatsApp. We will get back to you to set up an initial meeting.',
+    details: {
+      email: { title: 'Email' },
+      whatsapp: { title: 'WhatsApp', text: 'Message us' },
+      meeting: { title: 'Meeting', text: 'On Google Meet or Zoom' }
+    },
+    form: {
+      title: 'Contact form',
+      emailSubject: 'New inquiry from lorenz.ar',
+      name: { label: 'Full name *', placeholder: 'e.g., John Smith' },
+      email: { label: 'Work email *', placeholder: 'e.g., john@company.com' },
+      company: { label: 'Company *', placeholder: 'e.g., Acme Inc.' },
+      role: { label: 'Job title', placeholder: 'e.g., CFO' },
+      service: {
+        label: 'Service of interest',
+        otherOption: { value: 'otro', label: 'Something else' }
+      },
+      message: {
+        label: 'What do you need to solve? *',
+        placeholder: 'Briefly tell us how you manage your data or finances today and what you would like to improve.'
+      },
+      consent: {
+        before: 'I agree that Lorenz may process my data to respond to this inquiry, as described in the ',
+        link: 'Privacy policy',
+        after: '.'
+      },
+      submit: 'Send inquiry',
+      sending: 'Sending...',
+      success: {
+        title: 'We received your inquiry',
+        text: 'We will email you to set up an initial meeting. Thank you.'
+      },
+      error: {
+        before: 'We couldn’t send your inquiry. Please try again or email us at ',
+        after: '.'
+      }
+    }
+  },
+
+  footer: {
+    tagline: 'Business Intelligence, quantitative research and technology transformation for better decisions from financial data.',
+    navTitle: 'Navigation',
+    servicesTitle: 'Services',
+    copyright: '© {year} Lorenz. All rights reserved.',
+    privacy: 'Privacy policy'
+  },
+
+  notFound: {
+    eyebrow: 'Error 404',
+    title: 'Page not found',
+    text: 'The page you are looking for does not exist or has moved.',
+    homeLink: 'Back to home'
+  },
+
+  ui: {
+    skipLink: 'Skip to content',
+    menu: {
+      open: 'Open menu',
+      close: 'Close menu',
+      navLabel: 'Main navigation'
+    },
+    languageSwitch: {
+      groupLabel: 'Language'
+    },
+    footer: {
+      contactTitle: 'Contact'
+    },
+    form: {
+      requiredHint: 'Fields marked with * are required.',
+      errors: {
+        required: 'Please fill out this field.',
+        email: 'Enter a valid email, for example name@company.com.',
+        consent: 'We need your consent to respond.'
+      }
+    }
+  },
+
+  privacy: {
+    logoAlt: 'Lorenz, back to home',
+    eyebrow: 'Legal information',
+    title: 'Privacy policy',
+    updated: 'Updated December 16, 2026',
+    sections: [
+      {
+        title: 'Controller and scope',
+        text: 'Lorenz uses the data submitted through this website solely to respond to inquiries and to schedule meetings related to its professional services.'
+      },
+      {
+        title: 'Data we collect',
+        text: 'The contact form may ask for your name, work email, company, job title, service of interest and a description of your inquiry. If you write to us on WhatsApp or by email, we receive the data you include in your message.'
+      },
+      {
+        title: 'Purpose and legal basis',
+        text: 'Data is processed with the consent you give when you submit the form. It is not sold or used for third-party campaigns. It is used only to handle your inquiry and for related communications.'
+      },
+      {
+        title: 'Providers and retention',
+        text: 'Form submissions are processed by FormSubmit, a third-party form provider for static websites. The information may also be kept in Lorenz’s company inbox for as long as needed to handle the inquiry and to meet applicable obligations.'
+      },
+      {
+        title: 'Your rights and contact',
+        text: 'You can request access to, correction of or deletion of your data by writing to ',
+        afterEmail: '.'
+      },
+      {
+        title: 'Changes to this policy',
+        text: 'This policy may be updated when services, providers or applicable requirements change. The date of the latest update is shown at the top of this page.'
+      }
+    ]
+  }
+};
+
+const en: Dictionary = withFallback(es, translated);
+export default en;

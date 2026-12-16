@@ -1,0 +1,56 @@
+---
+/** Política de privacidad, compartida por /privacidad/ y /en/privacy/. Texto legal vigente (D6–D9). */
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import { useI18n, routes, site } from '../i18n';
+
+const { t } = useI18n(Astro);
+const sectionId = (index: number) => `seccion-${index + 1}`;
+---
+
+<SiteLayout title={t.meta.privacy.title} description={t.meta.privacy.description} paths={routes.privacy}>
+  <PageHero eyebrow={t.privacy.eyebrow} title={t.privacy.title} lead={t.privacy.updated} size="md" titleId="privacidad-titulo" />
+
+  <div class="bg-lz-papel py-16 lg:py-24">
+    <div class="lz-container grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
+      <nav aria-labelledby="privacidad-indice" class="hidden lg:col-span-4 lg:block">
+        <div class="sticky top-32 flex flex-col gap-4">
+          <h2 id="privacidad-indice" class="text-label uppercase text-fg-2">{t.privacy.title}</h2>
+          <ol class="flex flex-col border-l border-line">
+            {
+              t.privacy.sections.map((section, index) => (
+                <li>
+                  <a href={`#${sectionId(index)}`} class="-ml-px block border-l border-transparent py-2 pl-5 text-small text-fg-2 transition-colors hover:border-lz-violeta hover:text-fg">
+                    {section.title}
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </nav>
+
+      <article class="flex flex-col rounded-panel border border-line bg-lz-blanco p-6 shadow-card md:p-12 lg:col-span-8">
+        {
+          t.privacy.sections.map((section, index) => (
+            <section id={sectionId(index)} class="flex scroll-mt-28 flex-col gap-3 border-t border-line py-8 first:border-t-0 first:pt-0 last:pb-0">
+              <h2 class="flex items-baseline gap-4 text-h3 text-fg">
+                <span class="text-small text-fg-3 tabular-nums">{String(index + 1).padStart(2, '0')}</span>
+                {section.title}
+              </h2>
+              {section.afterEmail === undefined ? (
+                <p class="text-body text-fg-2">{section.text}</p>
+              ) : (
+                <p class="text-body text-fg-2">
+                  {section.text}
+                  <a class="font-medium text-lz-violeta underline underline-offset-4" href={`mailto:${site.email}`}>{site.email}</a>
+                  {section.afterEmail}
+                </p>
+              )}
+            </section>
+          ))
+        }
+      </article>
+    </div>
+  </div>
+</SiteLayout>

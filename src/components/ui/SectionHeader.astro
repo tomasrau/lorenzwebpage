@@ -1,0 +1,44 @@
+---
+/**
+ * Encabezado de sección "como un informe" (REDESIGN §2.1 y §6 · A-09, A-10, A-58).
+ *
+ *   01 · SERVICIOS        ← etiqueta en el acento, con numeración opcional
+ *   Título en SemiBold    ← h2 por defecto (orden de encabezados válido, A-58)
+ *   Bajada                ← cuerpo grande, línea de lectura de 65 caracteres
+ *
+ * Siempre alineado a la izquierda (manual §4). Etiqueta con filete, como la versión anterior, y
+ * entrada escalonada (D8). Los colores salen de los roles semánticos, así que
+ * funciona igual sobre Papel, Blanco y Tinta.
+ */
+import Label from './Label.astro';
+
+interface Props {
+  /** Número de sección: "01". Se muestra como "01 · ETIQUETA". */
+  number?: string;
+  label?: string;
+  title: string;
+  intro?: string;
+  /** Nivel del título: 1 en el encabezado de páginas interiores, 2 en secciones, 3 dentro de una sección. */
+  level?: 1 | 2 | 3;
+  /** Id del título, para `aria-labelledby` de la sección. */
+  titleId?: string;
+  /** `display` solo para el hero; `h1` para el título de páginas interiores. */
+  size?: 'display' | 'h1' | 'h2' | 'h3';
+  class?: string;
+}
+
+const { number, label, title, intro, level = 2, titleId, size, class: className } = Astro.props;
+const Heading = `h${level}` as 'h1' | 'h2' | 'h3';
+// Escala por defecto (D10): un paso más grande que el nivel, para que los títulos de sección se
+// distingan con claridad del cuerpo. h1 → display, h2 → h1, h3 → h2.
+const defaultSize = ({ 1: 'display', 2: 'h1', 3: 'h2' } as const)[level];
+const sizeClass = { display: 'text-display', h1: 'text-h1', h2: 'text-h2', h3: 'text-h3' }[size ?? defaultSize];
+const labelText = [number, label].filter(Boolean).join(' · ');
+---
+
+<header class:list={['flex flex-col gap-5', className]}>
+  {labelText && <Label data-reveal class="flex items-center gap-3"><span aria-hidden="true" class="h-px w-8 bg-current" />{labelText}</Label>}
+  <Heading id={titleId} data-reveal style="--reveal-order:1" class:list={[sizeClass, 'text-fg max-w-4xl text-balance']}>{title}</Heading>
+  {intro && <p data-reveal style="--reveal-order:2" class="text-body-lg text-fg-2 max-w-prose">{intro}</p>}
+  <slot />
+</header>

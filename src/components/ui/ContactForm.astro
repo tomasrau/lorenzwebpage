@@ -1,0 +1,271 @@
+---
+/**
+ * Formulario de contacto, bilingüe y accesible (REDESIGN §4 · A-29, A-24, A-12 · R-12).
+ *
+ * Reutiliza la lógica de Contact.astro: envío AJAX a FormSubmit, honeypot `_honey`, asunto y
+ * plantilla de tabla, consentimiento con enlace a la política de privacidad. Los `name` de los
+ * campos no cambian, así que el email que llega es el mismo, más el campo `language`.
+ *
+ * Cambios respecto de Contact.astro:
+ * - Validación propia (`novalidate`) con mensajes en el idioma de la página: los del navegador
+ *   salen en el idioma del navegador. Cada error queda asociado a su campo (`aria-invalid`,
+ *   `aria-describedby`) con ícono y texto, y el foco va al primer campo con error.
+ * - Campo oculto `language` con el idioma de origen; el asunto ya cambia por idioma.
+ * - FormSubmit puede responder 200 con `success: "false"` (por ejemplo, si el formulario no está
+ *   activado): se trata como error, con el email alternativo.
+ * - Tiempo límite de 20 s (SUBMIT_TIMEOUT_MS): si FormSubmit no contesta, se corta el pedido y se
+ *   muestra el error con el email alternativo. Sin esto el botón quedaba en "Enviando…" (15/12/2026,
+ *   FormSubmit tardó 35 s y devolvió 500).
+ * - Bordes de campo en Pizarra (4,50:1, supuesto S3) y radio de 8 px; error con filete Coral
+ *   (3,08:1 sobre Blanco) más texto; éxito con filete Violeta. Sin verdes ni rojos fuera de paleta.
+ * Opciones del servicio: una por línea de la colección `services` (título y `formValue`), más "otro".
+ */
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+import { useI18n, localizedPath, site } from '../../i18n';
+import { getServices } from '../../i18n/content';
+
+interface Props {
+  /** Prefijo de los id del formulario (para poder usar más de uno en una página). */
+  id?: string;
+}
+
+const { id = 'diagnostico' } = Astro.props;
+const { locale, t } = useI18n(Astro);
+const { form } = t.contact;
+const { errors } = t.ui.form;
+const privacyUrl = localizedPath('privacy', locale);
+const serviceOptions = [
+  ...(await getServices(locale)).map((service) => ({ value: service.formValue, label: service.title })),
+  form.service.otherOption
+];
+
+const fieldId = (name: string) => `${id}-${name}`;
+const labelClass = 'text-small font-medium text-fg';
+const controlClass =
+  'w-full rounded-control border border-lz-pizarra bg-lz-blanco px-4 text-body text-lz-tinta placeholder:text-lz-pizarra transition-colors';
+const errorClass = 'field-error hidden items-start gap-2 text-small text-fg';
+
+const textFields = [
+  { name: 'name', type: 'text', autocomplete: 'name', required: true, copy: form.name },
+  { name: 'email', type: 'email', autocomplete: 'email', required: true, copy: form.email },
+  { name: 'company', type: 'text', autocomplete: 'organization', required: true, copy: form.company },
+  { name: 'role', type: 'text', autocomplete: 'organization-title', required: false, copy: form.role }
+] as const;
+---
+
+<div class="contact-form flex flex-col gap-6">
+  <form
+    data-contact-form
+    action={site.formEndpoint}
+    method="POST"
+    novalidate
+    class="flex flex-col gap-6"
+    data-error-required={errors.required}
+    data-error-email={errors.email}
+    data-error-consent={errors.consent}
+  >
+    <input type="hidden" name="_subject" value={form.emailSubject} />
+    <input type="hidden" name="_template" value="table" />
+    <input type="hidden" name="language" value={locale} />
+    <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <p class="text-small text-fg-2">{t.ui.form.requiredHint}</p>
+
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+      {
+        textFields.map((field) => (
+          <div class="flex flex-col gap-2">
+            <label for={fieldId(field.name)} class={labelClass}>
+              {field.copy.label}
+            </label>
+            <input
+              id={fieldId(field.name)}
+              name={field.name}
+              type={field.type}
+              autocomplete={field.autocomplete}
+              required={field.required}
+              placeholder={field.copy.placeholder}
+              class:list={[controlClass, 'h-12']}
+            />
+            <p id={`${fieldId(field.name)}-error`} class={errorClass}>
+              <Icon name="circle-alert" size={20} class="text-lz-coral" />
+              <span data-error-text />
+            </p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label for={fieldId('service')} class={labelClass}>{form.service.label}</label>
+      <div class="relative">
+        <select id={fieldId('service')} name="service" class:list={[controlClass, 'h-12 appearance-none pr-12']}>
+          {serviceOptions.map((option) => <option value={option.value}>{option.label}</option>)}
+        </select>
+        <Icon name="chevron-down" size={20} class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-lz-tinta" />
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label for={fieldId('message')} class={labelClass}>{form.message.label}</label>
+      <textarea
+        id={fieldId('message')}
+        name="message"
+        rows="5"
+        required
+        placeholder={form.message.placeholder}
+        class:list={[controlClass, 'min-h-32 resize-y py-3']}
+      />
+      <p id={`${fieldId('message')}-error`} class={errorClass}>
+        <Icon name="circle-alert" size={20} class="text-lz-coral" />
+        <span data-error-text />
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <div class="flex items-start gap-3">
+        <input
+          id={fieldId('consent')}
+          type="checkbox"
+          name="privacy-consent"
+          value="accepted"
+          required
+          class="mt-0.5 size-5 shrink-0 accent-lz-violeta"
+        />
+        <label for={fieldId('consent')} class="text-small text-fg-2">
+          {form.consent.before}<a href={privacyUrl} class="font-medium text-accent underline underline-offset-4">{form.consent.link}</a>{form.consent.after}
+        </label>
+      </div>
+      <p id={`${fieldId('consent')}-error`} class={errorClass}>
+        <Icon name="circle-alert" size={20} class="text-lz-coral" />
+        <span data-error-text />
+      </p>
+    </div>
+
+    <div>
+      <Button type="submit" variant="primary" data-submit data-idle={form.submit} data-sending={form.sending} class="w-full sm:w-auto">
+        <span data-submit-label>{form.submit}</span>
+      </Button>
+    </div>
+  </form>
+
+  <div role="status" aria-live="polite" data-form-success-region>
+    <div data-form-success hidden tabindex="-1" class="flex gap-3 rounded-control border border-lz-violeta bg-lz-blanco p-4 text-lz-tinta">
+      <Icon name="check" size={24} class="text-lz-violeta" />
+      <div class="flex flex-col gap-1">
+        <p class="text-body font-semibold">{form.success.title}</p>
+        <p class="text-small text-lz-grafito">{form.success.text}</p>
+      </div>
+    </div>
+  </div>
+
+  <div role="alert" data-form-error-region>
+    <div data-form-error hidden class="flex gap-3 rounded-control border border-lz-coral bg-lz-blanco p-4 text-small text-lz-tinta">
+      <Icon name="circle-alert" size={24} class="text-lz-coral" />
+      <p>
+        {form.error.before}<a class="font-medium underline underline-offset-4" href={`mailto:${site.email}`}>{site.email}</a>{form.error.after}
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Campo con error: filete Coral (3,08:1 sobre Blanco, cumple WCAG 1.4.11); el texto del error lo acompaña. */
+  .contact-form [aria-invalid='true'] {
+    border-color: var(--lz-color-coral);
+  }
+</style>
+
+<script>
+  type Field = HTMLInputElement | HTMLTextAreaElement;
+
+  /** Espera máxima de la respuesta de FormSubmit antes de mostrar el error con el email alternativo. */
+  const SUBMIT_TIMEOUT_MS = 20000;
+
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    const root = form.closest('.contact-form');
+    const success = root?.querySelector<HTMLElement>('[data-form-success]');
+    const failure = root?.querySelector<HTMLElement>('[data-form-error]');
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]');
+    const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]');
+    const fields = Array.from(form.querySelectorAll<Field>('input[required], textarea[required]'));
+
+    // Mensaje de error del campo, o null si es válido. Textos según el idioma (data-* del form).
+    const problem = (field: Field): string | null => {
+      if (field instanceof HTMLInputElement && field.type === 'checkbox') {
+        return field.checked ? null : (form.dataset.errorConsent ?? '');
+      }
+      if (!field.value.trim()) return form.dataset.errorRequired ?? '';
+      if (field.type === 'email' && field.validity.typeMismatch) return form.dataset.errorEmail ?? '';
+      return null;
+    };
+
+    const show = (field: Field, message: string | null) => {
+      const error = form.querySelector<HTMLElement>(`#${field.id}-error`);
+      const text = error?.querySelector<HTMLElement>('[data-error-text]');
+      if (message) {
+        field.setAttribute('aria-invalid', 'true');
+        field.setAttribute('aria-describedby', `${field.id}-error`);
+        if (text) text.textContent = message;
+        error?.classList.replace('hidden', 'flex');
+      } else {
+        field.removeAttribute('aria-invalid');
+        field.removeAttribute('aria-describedby');
+        error?.classList.replace('flex', 'hidden');
+      }
+    };
+
+    const validate = () => {
+      const invalid = fields.filter((field) => {
+        const message = problem(field);
+        show(field, message);
+        return message !== null;
+      });
+      invalid[0]?.focus();
+      return invalid.length === 0;
+    };
+
+    // Un campo marcado con error se revalida mientras se corrige.
+    fields.forEach((field) =>
+      field.addEventListener(field.type === 'checkbox' ? 'change' : 'input', () => {
+        if (field.getAttribute('aria-invalid') === 'true') show(field, problem(field));
+      })
+    );
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (success) success.hidden = true;
+      if (failure) failure.hidden = true;
+      if (!validate()) return;
+
+      if (submit) submit.disabled = true;
+      if (submitLabel) submitLabel.textContent = submit?.dataset.sending ?? '';
+
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS);
+      try {
+        const response = await fetch(form.action, {
+          method: form.method,
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+          signal: controller.signal
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || String(data.success) === 'false') throw new Error('FormSubmit rechazó el envío');
+
+        form.reset();
+        if (success) {
+          success.hidden = false;
+          success.focus();
+        }
+      } catch {
+        if (failure) failure.hidden = false;
+      } finally {
+        window.clearTimeout(timeout);
+        if (submit) submit.disabled = false;
+        if (submitLabel) submitLabel.textContent = submit?.dataset.idle ?? '';
+      }
+    });
+  });
+</script>

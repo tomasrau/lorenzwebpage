@@ -1,0 +1,7 @@
+order: 3
+service: "arquitectura-de-datos"
+tab: "Restaurants"
+segment: "Restaurant groups and franchises"
+title: "One database for every location"
+context: "A restaurant group records sales with a different system at each location and builds the monthly close by copying reports into a spreadsheet. Every new opening adds another source and another format."
+solution: "Integrate data from every location into a central cloud database, with a single definition of sales, food cost and margin, role-based access and room to add locations without rebuilding what is already there."

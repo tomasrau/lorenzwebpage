@@ -1,112 +1,78 @@
-# Lorenz — Web Institucional Premium
+# Lorenz · sitio web
 
-Sitio web institucional de alta gama para **Lorenz** (Consultoría en Tecnología, Finanzas, Business Intelligence y Automatización). Construido con enfoque en diseño premium (estética fintech/SaaS, layouts limpios y microinteracciones fluidas), accesibilidad (A11y), responsive y optimización de rendimiento (SEO).
+Sitio institucional de Lorenz (lorenz.ar), consultora de Business Intelligence, datos y Quantitative Research. Está en español (`/`) y en inglés (`/en/`) y se publica en GitHub Pages.
 
-## 🛠️ Stack Tecnológico
+El diseño sigue el Manual de marca v1.0 de Lorenz y su Design System. Cómo editar los textos y traducirlos está en [CONTENIDO.md](CONTENIDO.md).
 
-- **Framework:** [Astro v6](https://astro.build/)
-- **Estilos:** [Tailwind CSS v4](https://tailwindcss.com/)
-- **Lenguaje:** [TypeScript](https://www.typescriptlang.org/)
-- **Despliegue:** [GitHub Pages](https://pages.github.com/) (sitio estático completo)
+## Stack
 
----
+- [Astro 6](https://astro.build/), sitio estático
+- [Tailwind CSS 4](https://tailwindcss.com/), con los tokens de marca en `@theme`
+- TypeScript estricto
+- Formulario por AJAX con [FormSubmit](https://formsubmit.co/), que envía a info@lorenz.ar
+- Sin otras dependencias de ejecución. Las animaciones usan CSS y scripts propios de 1 a 2 KB
 
-## ⚙️ Configuración del Entorno Local
+## Entorno local
 
-Este proyecto utiliza **Anaconda** para la gestión del entorno de ejecución de Node.js.
-
-### 1. Activar el ambiente de Conda
-
-Antes de instalar dependencias o ejecutar scripts de desarrollo, asegúrate de activar el entorno virtual provisto:
+Node.js viene del ambiente de Conda `tommyrauwebpage` (Node 22, la misma versión que usa el despliegue).
 
 ```bash
 conda activate tommyrauwebpage
-```
-
-### 2. Instalar dependencias
-
-Una vez activado el entorno, instala los paquetes necesarios mediante npm:
-
-```bash
 npm install
 ```
 
----
-
-## 🚀 Comandos de Desarrollo
-
-Todos los comandos deben ser ejecutados en la raíz del proyecto con el entorno Conda activo:
-
 | Comando | Acción |
 | :--- | :--- |
-| `npm run dev` | Inicia el servidor de desarrollo local en `http://localhost:4321` |
-| `npm run build` | Compila el sitio y genera los archivos estáticos listos para producción en `./dist/` |
-| `npm run preview` | Permite previsualizar localmente la compilación de producción |
-| `npm run astro -- --help` | Obtiene ayuda sobre el CLI de Astro |
+| `npm run dev` | Servidor de desarrollo en `http://localhost:4321`, con recarga en vivo |
+| `npm run build` | Genera el sitio en `./dist/` (21 páginas) |
+| `npm run preview` | Sirve `./dist/` tal como quedará publicado. Después de cada cambio hay que volver a correr el build |
+
+## Sistema de marca
+
+- **Tokens.** `src/styles/lorenz-tokens.css` es copia textual del paquete de marca (colores, espaciado, tipografía, modo oscuro). `src/styles/global.css` los expone a Tailwind con el prefijo `lz-` y agrega los tokens propios de la web (radios, sombras, escala tipográfica responsive).
+- **Tipografía.** Host Grotesk 400, 500 y 600 autoalojada en `public/fonts/` (`fonts.css`). El sitio no pide nada a Google Fonts.
+- **Logos y favicons.** PNG maestros del paquete en `public/brand/logos/` y favicons en `public/`. El componente `Logo` hace fallar el build si se usa por debajo del tamaño mínimo del manual. La procedencia de cada archivo está en `src/assets/brand/ORIGEN.md`.
+- **Atractor de Lorenz.** `src/lib/attractor.ts` lo calcula en el build, ajustado a la plantilla del manual.
+- **Íconos.** Trazados de Lucide (licencia ISC) en `src/components/ui/icons.ts`, con trazo de 1,75 px.
+- **Componentes.** Están en `src/components/ui/` y no tienen texto propio, porque lo leen de `src/i18n/` y `src/content/`.
+
+No uses colores, radios ni tamaños fuera de los tokens. Si hace falta uno nuevo, se agrega como token en `global.css`, con un comentario que explique su uso.
+
+## Contenido e idiomas
+
+- Los textos de interfaz están en `src/i18n/es.ts` y `src/i18n/en.ts`, con las mismas claves.
+- El contenido estructurado está en colecciones YAML, separado por idioma: `src/content/<colección>/<es|en>/`. Las colecciones son `services`, `method`, `problems` y `scenarios`, y sus esquemas están en `src/content.config.ts`.
+- Las URL de cada página en los dos idiomas están en `routes` (`src/i18n/config.ts`). De ahí salen el canonical, el `hreflang`, el selector de idioma y el sitemap.
+
+El detalle de cada clave y las reglas de redacción están en [CONTENIDO.md](CONTENIDO.md).
+
+### Agregar un servicio
+
+1. Creá `src/content/services/es/<slug>.yaml` y su par en `src/content/services/en/` con el mismo nombre de archivo. Copiá la estructura de un servicio existente.
+2. Completá los campos:
+   - `order`: posición en las listas.
+   - `icon`: un nombre de `src/components/ui/icons.ts`. Si no está, se agrega desde Lucide.
+   - `enSlug`: la URL en inglés, `/en/services/<enSlug>/`.
+   - `title`, `summary`, `description` y `features`.
+   - `formValue`: el valor que llega en el email del formulario. Una vez publicado, no lo cambies.
+3. Si el servicio debe tener un escenario, agregalo en `src/content/scenarios/{es,en}/` con `service: <slug>`. Si el slug no existe, el build falla.
+4. Corré `npm run build`. La página, la tarjeta, el pie, el formulario y el sitemap se actualizan solos.
+
+## Verificación antes de publicar
+
+1. `npm run build` sin errores y `npx -y -p typescript@5 tsc --noEmit -p .` sin errores de tipos.
+2. `npm run preview` y revisión visual en móvil (375 px) y escritorio (1440 px), en los dos idiomas.
+3. Lighthouse (DevTools o `npx lighthouse@12 <url>`) en las páginas que cambiaron. La referencia es 99 a 100 en las cuatro categorías.
+4. Si cambiaste textos, ninguna página debe mostrar el marcador `[EN]`, que indica una traducción faltante.
+
+En la última verificación completa (diciembre de 2026), axe no encontró violaciones de WCAG 2.1 AA y Lighthouse dio entre 99 y 100 en todas las plantillas.
 
 ## Formulario de contacto
 
-El formulario utiliza el endpoint AJAX de FormSubmit para enviar las solicitudes a `info@lorenz.ar`.
+FormSubmit solo acepta envíos desde el dominio publicado. Desde `localhost` el envío falla, y eso es lo esperado. Si FormSubmit no responde en 20 segundos, el formulario muestra un error con el email alternativo.
 
-La primera solicitud enviada requiere confirmar la dirección desde el email de activación de FormSubmit. Hasta completar esa activación, los mensajes no llegarán normalmente a la bandeja de entrada.
+## Publicación
 
----
+Cada push a `main` ejecuta [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). El workflow compila con Node 22 y publica `./dist/` en GitHub Pages, con el dominio `lorenz.ar` (archivo `public/CNAME`). Si el build falla, el sitio anterior sigue publicado.
 
-## 📁 Estructura del Proyecto
-
-```text
-/
-├── public/                 # Favicons y recursos públicos
-├── src/
-│   ├── components/         # Componentes modulares de la interfaz
-│   │   ├── Navbar.astro      # Menú sticky con scroll-driven height shrink & glassmorphism
-│   │   ├── Hero.astro        # Mensajes principales y CTAs
-│   │   ├── Problem.astro     # Sección consultiva sobre problemáticas de mercado
-│   │   ├── ValueProp.astro   # Propuesta de valor y diferenciales clave
-│   │   ├── Services.astro    # Tarjetas detalladas de servicios e integraciones
-│   │   ├── UseCases.astro    # Pestañas interactivas de casos por tipo de cliente
-│   │   ├── Methodology.astro # Cronograma vertical del proceso de consultoría (1 al 5)
-│   │   ├── ConsultingValue.astro # Enfoque consultivo, necesidades y valor agregado
-│   │   ├── Trust.astro       # Pilares de confianza (seguridad, consistencia) e integraciones
-│   │   ├── Contact.astro     # Formulario de contacto y CTAs finales
-│   │   ├── WhatsAppButton.astro # Acceso flotante a WhatsApp después del hero
-│   │   └── Footer.astro      # Pie de página institucional y enlaces rápidos
-│   ├── layouts/
-│   │   └── Layout.astro      # Estructura HTML5 base con SEO (OG, canonical, descriptivo)
-│   ├── styles/
-│   │   └── global.css        # Directivas Tailwind v4, fuentes y estilos de base
-│   └── pages/
-│       └── index.astro       # Página principal que ensambla las secciones
-├── astro.config.mjs        # Configuración de Astro (incluye site/base para GH Pages)
-├── package.json            # Dependencias y scripts de Node.js
-└── tsconfig.json           # Configuración del compilador TypeScript
-```
-
----
-
-## 🌐 Publicación en GitHub Pages
-
-El sitio está preconfigurado para ser desplegado en GitHub Pages con el dominio personalizado `lorenz.ar`.
-
-### Configuración en `astro.config.mjs`
-
-El archivo de configuración define el dominio público. Al publicarse desde un dominio personalizado no necesita un subdirectorio `base`:
-
-```javascript
-export default defineConfig({
-  site: 'https://lorenz.ar',
-  // ...
-});
-```
-
-### Instrucciones de Deploy
-
-1. Sube los archivos del proyecto a tu repositorio de GitHub:
-   ```bash
-   git add .
-   git commit -m "feat: implement initial premium institutional landing page"
-   git push origin main
-   ```
-2. En GitHub, abre **Settings → Pages** y selecciona **GitHub Actions** como fuente de publicación.
-3. En **Custom domain**, configura `lorenz.ar` y habilita **Enforce HTTPS** cuando GitHub termine de emitir el certificado.
-4. Cada push a `main` ejecutará [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), compilará el sitio y publicará `./dist/`.
+El trabajo se hace en ramas y llega a `main` por pull request. Para volver atrás un despliegue, hacé `git revert` del commit de merge y push a `main`.

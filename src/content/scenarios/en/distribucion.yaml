@@ -1,0 +1,7 @@
+order: 1
+service: "business-intelligence"
+tab: "Distribution"
+segment: "Distributors and wholesalers"
+title: "Sales, inventory and collections in one dashboard"
+context: "Sales, warehouse and finance each keep their own report, and the numbers never match. Leadership spends its meetings arguing over which figure is right instead of deciding on pricing, inventory and credit."
+solution: "Agree on a single definition for each key metric, integrate the sources into a shared information model and publish a leadership dashboard that updates without manual work."

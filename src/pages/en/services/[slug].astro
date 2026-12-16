@@ -1,0 +1,18 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ServicePage from '../../../views/ServicePage.astro';
+import { getServices } from '../../../i18n/content';
+
+export const getStaticPaths = (async () => {
+  const services = await getServices('en');
+  // El slug en inglés es el último tramo de la URL en inglés (enSlug de la entrada en español).
+  return services.map((service) => ({
+    params: { slug: service.paths.en.split('/').filter(Boolean).pop() },
+    props: { slug: service.slug }
+  }));
+}) satisfies GetStaticPaths;
+
+const { slug } = Astro.props;
+---
+
+<ServicePage slug={slug} />

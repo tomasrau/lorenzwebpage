@@ -1,0 +1,9 @@
+# Escenario ilustrativo, no un caso real (decisión D2, S8). Muestra cómo una línea de servicio
+# resuelve un problema de una industria (16/12/2026). Sin cifras ni herramientas.
+order: 2
+service: "inteligencia-financiera"
+tab: "Industria"
+segment: "PyMEs manufactureras"
+title: "Costos y precios al día con la inflación"
+context: "Una fábrica actualiza su lista de precios con un costo estándar armado hace meses. Con insumos que cambian de precio todas las semanas, algunos productos se venden por debajo del costo sin que nadie lo advierta."
+solution: "Construir un modelo de costos por producto que se recalcule con cada compra de insumos, señalar los productos cuyo margen cae por debajo de un umbral y simular el efecto de cada ajuste de precios antes de aplicarlo."

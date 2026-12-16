@@ -1,28 +1,33 @@
-# build output
+# Build y tipos generados
 dist/
-# generated types
 .astro/
 
-# dependencies
+# Dependencias
 node_modules/
 
-# logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
+# Logs
+*.log
 
-
-# environment variables
+# Variables de entorno y credenciales
 .env
-.env.production
+.env.*
 
-# macOS-specific files
+# Sistema operativo
 .DS_Store
+Thumbs.db
 
-# jetbrains setting folder
+# Editores: solo se versiona la extensión recomendada de Astro
 .idea/
+.vscode/*
+!.vscode/extensions.json
 
-# brand source packages: kept locally, not versioned
-Lorenz_*.zip
-Lorenz_Manual_de_Marca_v1.pdf
+# Claude Code: configuración local de cada máquina
+.claude/settings.local.json
+
+# Material de referencia en la raíz: paquetes de marca (manual, Design System, redes) y documentos personales.
+# Se guardan en local y no se versionan: pesan ~48 MB y el sitio usa solo los archivos ya copiados a public/.
+/*.pdf
+/*.zip
+
+# Documentación interna del proyecto (auditoría, propuesta, roadmap, decisiones): no se publica.
+/interno/

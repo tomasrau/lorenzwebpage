@@ -1,113 +1,251 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Inter:wght@300;400;500;600;700&display=swap');
-
 @import "tailwindcss";
+@import "./lorenz-tokens.css";
+@import "./fonts.css";
+/* La documentación del repo (AUDIT, REDESIGN, README…) nombra clases y tokens: si Tailwind la leyera,
+   un cambio en los .md podría agregar CSS al sitio publicado. */
+@source not "../../*.md";
+
+/*
+ * Puente entre los tokens del manual (--lz-*, lorenz-tokens.css) y Tailwind 4 (REDESIGN §5.1, R-01).
+ * `inline` hace que las utilidades referencien la variable, así el modo oscuro del paquete funciona sin duplicar valores.
+ */
+@theme inline {
+  /* Tipografía: familia única (manual §4). */
+  --font-sans: 'Host Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Host Grotesk', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Primitivos de color: bg-lz-papel, text-lz-tinta, … */
+  --color-lz-tinta: var(--lz-color-tinta);
+  --color-lz-papel: var(--lz-color-papel);
+  --color-lz-blanco: var(--lz-color-blanco);
+  --color-lz-grafito: var(--lz-color-grafito);
+  --color-lz-pizarra: var(--lz-color-pizarra);
+  --color-lz-niebla: var(--lz-color-niebla);
+  --color-lz-arena: var(--lz-color-arena);
+  --color-lz-linea: var(--lz-color-linea);
+  --color-lz-violeta: var(--lz-color-violeta);
+  --color-lz-violeta-claro: var(--lz-color-violeta_oscuro);
+  --color-lz-coral: var(--lz-color-coral);
+  --color-lz-ambar: var(--lz-color-ambar);
+  --color-lz-magenta: var(--lz-color-magenta);
+  --color-lz-noche: var(--lz-color-noche);
+  --color-lz-violeta-50: var(--lz-violeta-50);
+  --color-lz-violeta-100: var(--lz-violeta-100);
+  --color-lz-violeta-200: var(--lz-violeta-200);
+  --color-lz-violeta-300: var(--lz-violeta-300);
+  --color-lz-violeta-400: var(--lz-violeta-400);
+  --color-lz-violeta-500: var(--lz-violeta-500);
+  --color-lz-violeta-600: var(--lz-violeta-600);
+  --color-lz-violeta-700: var(--lz-violeta-700);
+  --color-lz-violeta-800: var(--lz-violeta-800);
+  --color-lz-violeta-900: var(--lz-violeta-900);
+
+  /* Roles semánticos (manual §3.3): bg-bg, bg-surface, text-fg, text-fg-2, border-line, … */
+  --color-bg: var(--lz-bg);
+  --color-surface: var(--lz-surface);
+  --color-fg: var(--lz-text);
+  --color-fg-2: var(--lz-text-secondary);
+  --color-fg-3: var(--lz-text-tertiary);
+  --color-line: var(--lz-border);
+  --color-line-strong: var(--lz-border-strong);
+  --color-accent: var(--lz-accent);
+  --color-accent-subtle: var(--lz-accent-subtle);
+
+  /*
+   * Escala tipográfica (manual §4.1). Escritorio = valores del manual; móvil = supuesto S1 (REDESIGN §5.2).
+   * Interpolación lineal entre 375 px y 1440 px de ancho. Utilidades: text-display, text-h1, …
+   */
+  --text-display: clamp(2.5rem, 1.7956rem + 3.0047vw, 4.5rem);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 600;
+  --text-h1: clamp(2.125rem, 1.7289rem + 1.6901vw, 3.25rem);
+  --text-h1--line-height: 1.15;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h1--font-weight: 600;
+  --text-h2: clamp(1.75rem, 1.5739rem + 0.7512vw, 2.25rem);
+  --text-h2--line-height: 1.22;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h2--font-weight: 600;
+  --text-h3: clamp(1.375rem, 1.2870rem + 0.3756vw, 1.625rem);
+  --text-h3--line-height: 1.31;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h3--font-weight: 600;
+  --text-body-lg: clamp(1.125rem, 1.0810rem + 0.1878vw, 1.25rem);
+  --text-body-lg--line-height: 1.5;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.53;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.43;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.23;
+  --text-label--letter-spacing: 0.09em;
+  --text-label--font-weight: 500;
+  --text-figure: clamp(2.5rem, 2.1479rem + 1.5023vw, 3.5rem);
+  --text-figure--line-height: 1.07;
+  --text-figure--letter-spacing: -0.02em;
+  --text-figure--font-weight: 500;
+
+  /* Escala de portada (D6–D8): solo para el titular del hero. */
+  --text-hero: clamp(2.75rem, 1.6rem + 4.9vw, 6rem);
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.035em;
+  --text-hero--font-weight: 600;
+
+  /*
+   * Radios. Manual §5.1: 4 px en tarjetas y 8 px en controles. Decisión D6 (16/12/2026): el sitio
+   * usa radios grandes, como la versión anterior: 20 px en tarjetas, 12 px en controles, 32 px en
+   * paneles destacados.
+   */
+  --radius-card: 1.25rem;
+  --radius-control: 0.75rem;
+  --radius-panel: 2rem;
+  --radius-pill: var(--lz-radius-pill);
+
+  /* Sombras (excepción D6): sutiles, teñidas de Tinta; la de "glow" es Violeta para el CTA primario. */
+  --shadow-card: 0 1px 2px color-mix(in srgb, var(--lz-color-tinta) 5%, transparent), 0 16px 40px -20px color-mix(in srgb, var(--lz-color-tinta) 22%, transparent);
+  --shadow-float: 0 2px 6px color-mix(in srgb, var(--lz-color-tinta) 6%, transparent), 0 40px 90px -30px color-mix(in srgb, var(--lz-color-tinta) 45%, transparent);
+  --shadow-glow: 0 12px 36px -10px color-mix(in srgb, var(--lz-color-violeta) 70%, transparent);
+}
 
 @theme {
-  /* Brand Typography */
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  --font-display: 'Instrument Sans', 'Inter', sans-serif;
+  /* Ancho desde el que rigen los márgenes de 96 px del manual (§5.1, pantalla 16:9). Variante: wide: */
+  --breakpoint-wide: 90rem;
+}
 
-  /* Brand Colors */
-  --color-brand-dark: #111113;
-  --color-brand-slate: #3d3d42;
-  --color-brand-muted: #747479;
-  --color-brand-bg: #f6f6f3;
-  --color-brand-card-bg: #ffffff;
-  --color-brand-border: #ededE9;
-  --color-brand-border-dark: #d9d9d4;
-  --color-brand-accent: #5e17eb;
-  --color-brand-accent-hover: #4810b8;
-  --color-brand-accent-light: #f0edf6;
-  --color-brand-secondary: #ff5733;
-  --color-brand-secondary-light: #f2f1ee;
-  --color-brand-highlight: #b9b9b3;
-  
-  /* Extra transitions and details */
-  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+/*
+ * Utilidades propias de los componentes base (E3). Valores derivados del manual y de la plantilla
+ * "Web · Portada" (p. 50); los componentes en src/components/ui/ no usan valores arbitrarios.
+ */
+
+/* Contenedor de página (supuesto S2): máximo 1440 px; márgenes de 24 / 48 / 96 px. */
+@utility lz-container {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: var(--lz-space-24);
+  @variant md {
+    padding-inline: var(--lz-space-48);
+  }
+  @variant wide {
+    padding-inline: var(--lz-space-96);
+  }
+}
+
+/* Borde de 1,5 px del botón secundario (plantilla web, p. 50). */
+@utility border-control {
+  border-width: 1.5px;
+}
+
+/*
+ * Recursos de profundidad (decisión D6). Se usan en las bandas Tinta y en tarjetas destacadas.
+ * Los colores salen de los tokens del manual; no hay valores de color sueltos.
+ */
+
+/* Vidrio esmerilado sobre Tinta. */
+@utility lz-glass {
+  background-color: color-mix(in srgb, var(--lz-color-papel) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--lz-color-papel) 12%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Vidrio esmerilado sobre fondos claros (encabezado al hacer scroll). */
+/* Resplandor Violeta: un círculo difuso que se posiciona con top/left/size. */
+@utility lz-glow {
+  background: radial-gradient(circle at center, color-mix(in srgb, var(--lz-color-violeta) 55%, transparent) 0%, transparent 65%);
+  filter: blur(40px);
+}
+
+@utility lz-glow-soft {
+  background: radial-gradient(circle at center, color-mix(in srgb, var(--lz-color-violeta) 22%, transparent) 0%, transparent 65%);
+  filter: blur(48px);
+}
+
+/* Filete superior luminoso de las tarjetas de vidrio. */
+@utility lz-edge {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--lz-color-papel) 14%, transparent);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--color-brand-bg);
-    color: var(--color-brand-slate);
+    background-color: var(--lz-bg);
+    color: var(--lz-text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* Cifras tabulares por defecto (manual §4). */
   body {
     font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
     overflow-x: hidden;
-    background-color: var(--page-theme, var(--color-brand-bg));
-    transition: background-color 700ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
+  /* Títulos: SemiBold 600 (manual §4); el color sale del rol de texto, así funciona sobre Tinta. */
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     font-weight: 600;
-    color: var(--color-brand-dark);
-    letter-spacing: -0.02em;
+    color: var(--lz-text);
+  }
+
+  /* Foco de teclado (supuesto S3, REDESIGN §5.6): Tinta sobre fondos claros, Papel sobre fondos oscuros. */
+  :focus-visible {
+    outline: 2px solid var(--lz-color-tinta);
+    outline-offset: 2px;
+  }
+  [data-theme="dark"] :focus-visible {
+    outline-color: var(--lz-color-papel);
   }
 }
 
-[data-scroll-theme] {
-  background-color: var(--color-brand-bg);
-}
-
-[data-scroll-theme="#ffffff"] {
-  background-color: #ffffff;
-}
-
-[data-scroll-theme="#f0f0ed"] {
-  background-color: #f0f0ed;
-}
-
-[data-nav-theme="dark"] {
-  background-color: #101012;
-}
-
-.motion-ready [data-reveal] {
+/*
+ * Movimiento (decisión D8). Las entradas solo se activan si el script del layout agrega `motion`
+ * a <html>: sin JavaScript o con movimiento reducido, todo se ve desde el principio.
+ */
+html.motion [data-reveal] {
   opacity: 0;
-  transform: translateY(36px);
+  transform: translate3d(0, 28px, 0);
   transition:
-    opacity 850ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 850ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--reveal-order, 0) * 90ms);
 }
-
-.motion-ready [data-reveal].is-visible {
+html.motion [data-reveal="fade"] { transform: none; }
+html.motion [data-reveal="scale"] { transform: scale(0.96); }
+html.motion [data-reveal].is-in {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
-.motion-ready [data-reveal-delay="1"] { transition-delay: 90ms; }
-.motion-ready [data-reveal-delay="2"] { transition-delay: 180ms; }
-.motion-ready [data-reveal-delay="3"] { transition-delay: 270ms; }
+/* Marquesina de herramientas. */
+@keyframes lz-marquee {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Flujo de datos en los diagramas: guiones que avanzan por el trazo. */
+@keyframes lz-flow {
+  to { stroke-dashoffset: -40; }
+}
+
+/* Pulso de los nodos. */
+@keyframes lz-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0; transform: scale(1.9); }
+}
+
+/* Flotación lenta de los chips del hero. */
+@keyframes lz-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  body { transition: none; }
-  .motion-ready [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-}
-
-/* Scrollbar customization */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--color-brand-bg);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--color-brand-border-dark);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-brand-muted);
 }

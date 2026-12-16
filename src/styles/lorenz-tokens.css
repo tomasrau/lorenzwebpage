@@ -1,0 +1,111 @@
+/*
+ * Lorenz · tokens de diseño v1.0
+ * Copia TEXTUAL de las líneas 15–117 de Lorenz_Design_System/04_Tokens/web/lorenz.css
+ * (bloques :root y [data-theme="dark"]). No editar a mano: si cambia el paquete, se vuelve a copiar.
+ * Se omiten del original: los @font-face (rutas del paquete; ver fonts.css) y los estilos base
+ * de elementos (html font-size 17px rompería la base rem de Tailwind).
+ */
+
+:root {
+  --lz-color-tinta: #16141F;
+  --lz-color-papel: #F4F2ED;
+  --lz-color-blanco: #FFFFFF;
+  --lz-color-grafito: #2C2A34;
+  --lz-color-pizarra: #706E74;
+  --lz-color-niebla: #9E9C9E;
+  --lz-color-arena: #C2C0BF;
+  --lz-color-linea: #E4E2DD;
+  --lz-color-violeta: #5A3FE6;
+  --lz-color-violeta_oscuro: #8B78FF;
+  --lz-color-coral: #FF5B3A;
+  --lz-color-ambar: #FFB43D;
+  --lz-color-magenta: #D23FB5;
+  --lz-color-noche: #0F0E16;
+  --lz-violeta-50: #F3F4FF;
+  --lz-violeta-100: #E5E8FF;
+  --lz-violeta-200: #C8CCFF;
+  --lz-violeta-300: #A4A7FE;
+  --lz-violeta-400: #7C77FA;
+  --lz-violeta-500: #5A3FE6;
+  --lz-violeta-600: #4833BB;
+  --lz-violeta-700: #372990;
+  --lz-violeta-800: #271F67;
+  --lz-violeta-900: #181541;
+  --lz-data-serie-1: #5A3FE6;
+  --lz-data-serie-2: #2C2A34;
+  --lz-data-serie-3: #A4A7FE;
+  --lz-data-serie-4: #9E9C9E;
+  --lz-data-serie-5: #C2C0BF;
+  --lz-data-escala-1: #5A3FE6;
+  --lz-data-escala-2: #D23FB5;
+  --lz-data-escala-3: #FF5B3A;
+  --lz-data-escala-4: #FFB43D;
+  --lz-data-highlight: #FF5B3A;
+  --lz-font: 'Host Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --lz-fs-display: 72px;
+  --lz-fs-h1: 52px;
+  --lz-fs-h2: 36px;
+  --lz-fs-h3: 26px;
+  --lz-fs-body-lg: 20px;
+  --lz-fs-body: 17px;
+  --lz-fs-small: 14px;
+  --lz-fs-label: 13px;
+  --lz-fs-figure: 56px;
+  --lz-lh-display: 80px;
+  --lz-lh-h1: 60px;
+  --lz-lh-h2: 44px;
+  --lz-lh-h3: 34px;
+  --lz-lh-body-lg: 30px;
+  --lz-lh-body: 26px;
+  --lz-lh-small: 20px;
+  --lz-lh-label: 16px;
+  --lz-lh-figure: 60px;
+  --lz-ls-display: -0.03em;
+  --lz-ls-h1: -0.025em;
+  --lz-ls-h2: -0.02em;
+  --lz-ls-h3: -0.01em;
+  --lz-ls-body-lg: 0em;
+  --lz-ls-body: 0em;
+  --lz-ls-small: 0em;
+  --lz-ls-label: 0.09em;
+  --lz-ls-figure: -0.02em;
+  --lz-space-0: 0px;
+  --lz-space-4: 4px;
+  --lz-space-8: 8px;
+  --lz-space-12: 12px;
+  --lz-space-16: 16px;
+  --lz-space-24: 24px;
+  --lz-space-32: 32px;
+  --lz-space-48: 48px;
+  --lz-space-64: 64px;
+  --lz-space-96: 96px;
+  --lz-space-128: 128px;
+  --lz-radius-none: 0px;
+  --lz-radius-sm: 4px;
+  --lz-radius-md: 8px;
+  --lz-radius-pill: 999px;
+  --lz-bg: #F4F2ED;
+  --lz-surface: #FFFFFF;
+  --lz-text: #16141F;
+  --lz-text-secondary: #2C2A34;
+  --lz-text-tertiary: #706E74;
+  --lz-border: #E4E2DD;
+  --lz-border-strong: #C2C0BF;
+  --lz-accent: #5A3FE6;
+  --lz-accent-subtle: #F3F4FF;
+  --lz-focus: #FF5B3A;
+  --lz-logo: #16141F;
+}
+[data-theme="dark"], .lz-dark {
+  --lz-bg: #0F0E16;
+  --lz-surface: #2C2A34;
+  --lz-text: #F4F2ED;
+  --lz-text-secondary: #C2C0BF;
+  --lz-text-tertiary: #9E9C9E;
+  --lz-border: #2E2C38;
+  --lz-border-strong: #706E74;
+  --lz-accent: #8B78FF;
+  --lz-accent-subtle: #181541;
+  --lz-focus: #FF5B3A;
+  --lz-logo: #F4F2ED;
+}

@@ -1,0 +1,12 @@
+order: 1
+icon: "chart-column-increasing"
+title: "Business Intelligence"
+summary: "Information models, metrics and dashboards for leadership."
+description:
+  - "We design the information model, the metrics and the analytics tools that leadership needs."
+  - "The dashboard is only the visible part. Behind it are integrated sources, metrics with agreed definitions and data that updates without manual work."
+features:
+  - "Leadership dashboards with up-to-date data"
+  - "Looker Studio, Power BI or Tableau"
+  - "Operational and business metric definitions"
+formValue: "business-intelligence"

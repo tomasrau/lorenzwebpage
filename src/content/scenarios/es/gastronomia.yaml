@@ -1,0 +1,9 @@
+# Escenario ilustrativo, no un caso real (decisión D2, S8). Muestra cómo una línea de servicio
+# resuelve un problema de una industria (16/12/2026). Sin cifras ni herramientas.
+order: 3
+service: "arquitectura-de-datos"
+tab: "Gastronomía"
+segment: "Cadenas de locales y franquicias"
+title: "Una sola base de datos para todos los locales"
+context: "Una cadena gastronómica registra las ventas con un sistema distinto en cada local y arma el cierre del mes copiando reportes a una planilla. Cada apertura suma otra fuente y otro formato."
+solution: "Integrar los datos de todos los locales en una base central en la nube, con una definición única de ventas, costo de mercadería y margen, permisos por rol y espacio para sumar locales sin rehacer lo construido."

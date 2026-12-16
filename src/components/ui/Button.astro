@@ -1,0 +1,65 @@
+---
+/**
+ * Botón píldora (manual §5.1 y plantilla web p. 50 · REDESIGN §6 · A-05, A-08).
+ *
+ * Variantes:
+ * - primary: Violeta, texto Blanco (6,39:1). Un solo primario por vista (REDESIGN §2.2).
+ * - secondary: borde Tinta de 1,5 px sobre fondo claro.
+ * - ink: Tinta, texto Papel. Para el encabezado (plantilla web: "botón píldora Tinta").
+ * - on-ink / on-ink-outline: sobre las bandas Tinta.
+ * - glass: vidrio esmerilado sobre Tinta (D6), para el CTA secundario del hero.
+ * Estados hover (derivados, A-57): un paso más oscuro o inversión de relleno. El primario lleva el
+ * resplandor Violeta (excepción D6) y la flecha se desplaza.
+ * Con `href` es un enlace; sin `href`, un <button>.
+ */
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+
+type Variant = 'primary' | 'secondary' | 'ink' | 'on-ink' | 'on-ink-outline' | 'glass';
+type Size = 'md' | 'sm';
+
+interface Props {
+  variant?: Variant;
+  /** md: 48 px de alto (por defecto). sm: 40 px, para el encabezado. */
+  size?: Size;
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  /** Ícono después del texto (por ejemplo, `arrow-right`). */
+  icon?: IconName;
+  /** Ocupa todo el ancho disponible. */
+  block?: boolean;
+  class?: string;
+  [attribute: string]: unknown;
+}
+
+const { variant = 'primary', size = 'md', href, type = 'button', icon, block = false, class: className, ...rest } = Astro.props;
+
+const variants: Record<Variant, string> = {
+  primary: 'bg-lz-violeta text-lz-blanco shadow-glow hover:bg-lz-violeta-600',
+  secondary: 'border-control border-lz-tinta text-lz-tinta hover:bg-lz-tinta hover:text-lz-papel',
+  ink: 'bg-lz-tinta text-lz-papel hover:bg-lz-grafito',
+  'on-ink': 'bg-lz-papel text-lz-tinta hover:bg-lz-blanco',
+  'on-ink-outline': 'border-control border-lz-papel text-lz-papel hover:bg-lz-papel hover:text-lz-tinta',
+  glass: 'lz-glass text-lz-papel hover:bg-lz-papel hover:text-lz-tinta'
+};
+
+const sizes: Record<Size, string> = {
+  md: 'h-12 px-6 gap-2 text-body',
+  sm: 'h-10 px-5 gap-2 text-small'
+};
+
+const classes = [
+  'group/button inline-flex items-center justify-center rounded-pill font-medium whitespace-nowrap transition-[background-color,color,box-shadow,transform] duration-300 active:scale-[0.98]',
+  'disabled:opacity-60 disabled:cursor-not-allowed aria-disabled:opacity-60',
+  variants[variant],
+  sizes[size],
+  block && 'w-full',
+  className
+];
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag href={href} type={href ? undefined : type} class:list={classes} {...rest}>
+  <slot />
+  {icon && <Icon name={icon} size={size === "md" ? 20 : 16} class="transition-transform duration-300 group-hover/button:translate-x-0.5" />}
+</Tag>

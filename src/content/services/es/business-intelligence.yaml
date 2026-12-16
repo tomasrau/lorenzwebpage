@@ -1,0 +1,15 @@
+# Línea de servicio (REDESIGN §3.1). Origen: servicio "Business Intelligence" del sitio anterior.
+# Redacción E5: voseo, sin afirmaciones absolutas ("en tiempo real" pasa a "datos actualizados").
+order: 1
+icon: "chart-column-increasing"
+enSlug: "business-intelligence"
+title: "Business Intelligence"
+summary: "Modelo de información, indicadores y tableros para la dirección."
+description:
+  - "Diseñamos el modelo de información, los indicadores y las herramientas de análisis que necesita la dirección."
+  - "El tablero es solo la parte visible. Detrás hay fuentes integradas, indicadores con una definición acordada y datos que se actualizan sin carga manual."
+features:
+  - "Tableros de dirección con datos actualizados"
+  - "Looker Studio, Power BI o Tableau"
+  - "Definición de indicadores operativos y de negocio"
+formValue: "business-intelligence"

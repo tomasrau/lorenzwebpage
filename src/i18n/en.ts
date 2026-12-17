@@ -181,8 +181,12 @@ const translated: DeepPartial<Dictionary> = {
     focusTitle: 'Focus',
     focus: 'Business Intelligence and quant analytics for informed decisions in economics, finance and capital markets.',
     conceptTitle: 'The name',
-    concept:
-      'The name and the symbol refer to Edward Lorenz, one of the fathers of chaos theory, the butterfly effect and the attractor that bears his name. The mark is the LR periodic orbit of the Lorenz system, an exact path that closes on itself within chaos. That is what our work is about, finding order and certainty within complex systems.',
+    concept: [
+      'In 1961, meteorologist Edward Lorenz reran a weather simulation with one value rounded, 0.506 instead of 0.506127, and got a completely different forecast.',
+      'That tiny difference gave rise to chaos theory and to the question that made it famous, whether the flap of a butterfly’s wings in Brazil can set off a tornado in Texas. But Lorenz found something more. Even in a chaotic system, trajectories trace a recognizable shape, the attractor that now bears his name.',
+      'Something similar happens in a company. A small change in costs, the exchange rate or demand can move the whole result, and the same is true of the economy and the markets. Our work is to find the shape behind that movement and turn it into information management can act on in time.',
+      'That is why we are called Lorenz. Our symbol is the LR orbit of his system, a trajectory that closes on itself in the middle of chaos.'
+    ],
     teamTitle: 'Founder',
     photoAlt: 'Tomás Rau, founder of Lorenz, in an office.',
     person: {

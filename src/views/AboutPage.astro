@@ -118,7 +118,15 @@ const { t } = useI18n(Astro);
           <Logo variant="isotipo" width={40} class="w-10" alt="" />
           <h2 id="concepto-titulo" class="text-label uppercase text-accent">{t.about.conceptTitle}</h2>
         </div>
-        <p data-reveal style="--reveal-order:1" class="text-h2 font-normal text-balance text-fg">{t.about.concept}</p>
+        <div class="flex flex-col gap-5">
+          {
+            t.about.concept.map((paragraph, i) => (
+              <p data-reveal style={`--reveal-order:${i + 1}`} class:list={[i === 0 ? 'text-h2 font-normal text-balance text-fg' : 'text-body-lg text-fg-2']}>
+                {paragraph}
+              </p>
+            ))
+          }
+        </div>
       </div>
       <div aria-hidden="true" data-reveal="fade" style="--reveal-order:2" class="mx-auto w-full max-w-xl lg:col-span-6 lg:max-w-none">
         <AttractorOrbit tone="arena" trail="violeta" />

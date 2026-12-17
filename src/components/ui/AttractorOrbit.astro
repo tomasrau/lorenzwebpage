@@ -3,10 +3,14 @@
  * Atractor de Lorenz con la órbita en movimiento: el dibujo completo queda de fondo, en un tono
  * suave, y un punto recorre la trayectoria sin parar, dejando una estela que se desvanece.
  *
+ * Con `build`, el dibujo arranca vacío y se va formando siguiendo la trayectoria, con el punto
+ * adelante: primero despacio (la espiral interior) y después más rápido, en unos 8 segundos.
+ * Cuando termina, sigue la órbita en movimiento. Se usa en los encabezados de las páginas.
+ *
  * La trayectoria se calcula en el navegador con las mismas ecuaciones y parámetros que el dibujo
  * (src/lib/attractor.ts), así el punto va exactamente sobre el trazo. La animación corre solo
- * mientras el atractor está a la vista. Con movimiento reducido queda el dibujo completo y quieto.
- * Siempre decorativo: oculto para lectores de pantalla y sin eventos de puntero.
+ * mientras el atractor está a la vista. Con movimiento reducido o sin JavaScript queda el dibujo
+ * completo y quieto. Siempre decorativo: oculto para lectores de pantalla y sin eventos de puntero.
  */
 import { attractorPath, type AttractorTone } from '../../lib/attractor';
 
@@ -15,10 +19,12 @@ interface Props {
   tone?: AttractorTone;
   /** Color de la estela y del punto. */
   trail?: 'violeta' | 'papel';
+  /** El dibujo se forma siguiendo la órbita al cargar. */
+  build?: boolean;
   class?: string;
 }
 
-const { tone = 'arena', trail = 'violeta', class: className } = Astro.props;
+const { tone = 'arena', trail = 'violeta', build = false, class: className } = Astro.props;
 const { d, viewBox } = attractorPath();
 const toneClass = { arena: 'text-lz-arena', grafito: 'text-lz-grafito', 'violeta-400': 'text-lz-violeta-400' }[tone];
 ---
@@ -29,9 +35,11 @@ const toneClass = { arena: 'text-lz-arena', grafito: 'text-lz-grafito', 'violeta
   aria-hidden="true"
   focusable="false"
   data-orbit
+  data-build={build ? '' : undefined}
   class:list={['orbit', `orbit--${trail}`, toneClass, className]}
 >
   <path d={d} class="orbit-base" vector-effect="non-scaling-stroke" />
+  <g class="orbit-built"></g>
   <g class="orbit-trail">
     <path vector-effect="non-scaling-stroke" style="--o:0.14;--w:1" />
     <path vector-effect="non-scaling-stroke" style="--o:0.32;--w:1.25" />
@@ -40,6 +48,20 @@ const toneClass = { arena: 'text-lz-arena', grafito: 'text-lz-grafito', 'violeta
     <circle class="orbit-head" r="0" />
   </g>
 </svg>
+{
+  build && (
+    <script is:inline>
+      // Antes de la primera pintura: el dibujo empieza vacío para formarse siguiendo la órbita.
+      // Si por algo la animación no arranca, a los 12 s se muestra completo.
+      (() => {
+        const svg = document.currentScript.previousElementSibling;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        svg.classList.add('is-building');
+        setTimeout(() => svg.dataset.built === undefined && svg.classList.remove('is-building'), 12000);
+      })();
+    </script>
+  )
+}
 
 <style>
   .orbit {
@@ -50,11 +72,16 @@ const toneClass = { arena: 'text-lz-arena', grafito: 'text-lz-grafito', 'violeta
     pointer-events: none;
     user-select: none;
   }
-  .orbit-base {
+  .orbit-base,
+  .orbit-built :global(path) {
     fill: none;
     stroke: currentColor;
     stroke-width: 1;
     stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .orbit.is-building .orbit-base {
+    visibility: hidden;
   }
   .orbit--violeta { --trail: var(--lz-color-violeta); }
   .orbit--papel { --trail: var(--lz-color-papel); }
@@ -71,17 +98,20 @@ const toneClass = { arena: 'text-lz-arena', grafito: 'text-lz-grafito', 'violeta
     filter: drop-shadow(0 0 6px var(--trail));
   }
   @media (prefers-reduced-motion: reduce) {
-    .orbit-trail { display: none; }
+    .orbit-trail,
+    .orbit-built { display: none; }
   }
 </style>
 
 <script>
   import { attractorPoints } from '../../lib/attractor';
 
+  const NS = 'http://www.w3.org/2000/svg';
   const SCALE = 2; // Misma escala que el dibujo (medios píxeles de la plantilla).
-  const SPEED = 110; // Puntos de la trayectoria por segundo.
+  const SPEED = 110; // Órbita: puntos de la trayectoria por segundo.
   const TAIL = 800; // Largo de la estela, en puntos.
   const HEAD_PX = 3.5; // Radio del punto en píxeles de pantalla.
+  const BUILD_MS = 8000; // Duración de la formación del dibujo.
 
   const svgs = [...document.querySelectorAll<SVGSVGElement>('[data-orbit]')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -89,11 +119,16 @@ const toneClass = { arena: 'text-lz-arena', grafito: 'text-lz-grafito', 'violeta
   if (svgs.length && !reduced) {
     let points: number[][] | null = null;
     const getPoints = () => (points ??= attractorPoints().map(([x, y]) => [x * SCALE, y * SCALE]));
+    const xy = (p: number[]) => `${p[0].toFixed(0)} ${p[1].toFixed(0)}`;
 
     for (const svg of svgs) {
       const segments = [...svg.querySelectorAll<SVGPathElement>('.orbit-trail path')];
+      const built = svg.querySelector<SVGGElement>('.orbit-built')!;
       const head = svg.querySelector<SVGCircleElement>('.orbit-head')!;
-      let index = Math.random() * 4000; // Cada atractor arranca en otro punto de la órbita.
+      let building = svg.classList.contains('is-building');
+      let elapsed = 0; // Tiempo de formación transcurrido (solo corre a la vista).
+      let drawn = 0; // Puntos ya dibujados durante la formación.
+      let index = building ? 0 : Math.random() * 4000; // Cada órbita arranca en otro punto.
       let last = 0;
       let frame = 0;
 
@@ -102,10 +137,37 @@ const toneClass = { arena: 'text-lz-arena', grafito: 'text-lz-grafito', 'violeta
         if (width) head.setAttribute('r', ((HEAD_PX * svg.viewBox.baseVal.width) / width).toFixed(1));
       };
 
-      const render = (now: number) => {
-        const pts = getPoints();
-        const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
-        last = now;
+      const placeHead = (p: number[]) => {
+        head.setAttribute('cx', p[0].toFixed(0));
+        head.setAttribute('cy', p[1].toFixed(0));
+      };
+
+      // Formación: cada cuadro agrega el tramo nuevo de la trayectoria. Arranca despacio y acelera.
+      const renderBuild = (dt: number, pts: number[][]) => {
+        elapsed += dt * 1000;
+        const t = Math.min(1, elapsed / BUILD_MS);
+        const target = Math.floor((0.3 * t + 0.7 * t * t) * (pts.length - 1));
+        if (target > drawn) {
+          let d = `M${xy(pts[drawn])}`;
+          for (let i = drawn + 1; i <= target; i++) d += `L${xy(pts[i])}`;
+          const path = document.createElementNS(NS, 'path');
+          path.setAttribute('d', d);
+          path.setAttribute('vector-effect', 'non-scaling-stroke');
+          built.append(path);
+          drawn = target;
+        }
+        placeHead(pts[drawn]);
+        if (t >= 1) {
+          // Listo: queda el dibujo de un solo trazo y sigue la órbita desde donde terminó.
+          svg.dataset.built = '';
+          svg.classList.remove('is-building');
+          built.replaceChildren();
+          building = false;
+          index = 0;
+        }
+      };
+
+      const renderOrbit = (dt: number, pts: number[][]) => {
         index += dt * SPEED;
         if (index >= pts.length) index = 0;
         const end = Math.floor(index);
@@ -115,11 +177,18 @@ const toneClass = { arena: 'text-lz-arena', grafito: 'text-lz-grafito', 'violeta
           const a = Math.floor(start + k * step);
           const b = Math.floor(start + (k + 1) * step);
           let path = '';
-          for (let i = a; i <= b; i++) path += `${i === a ? 'M' : 'L'}${pts[i][0].toFixed(0)} ${pts[i][1].toFixed(0)}`;
+          for (let i = a; i <= b; i++) path += `${i === a ? 'M' : 'L'}${xy(pts[i])}`;
           segment.setAttribute('d', b > a ? path : '');
         });
-        head.setAttribute('cx', pts[end][0].toFixed(0));
-        head.setAttribute('cy', pts[end][1].toFixed(0));
+        placeHead(pts[end]);
+      };
+
+      const render = (now: number) => {
+        const pts = getPoints();
+        const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+        last = now;
+        if (building) renderBuild(dt, pts);
+        else renderOrbit(dt, pts);
         frame = requestAnimationFrame(render);
       };
 

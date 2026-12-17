@@ -1,14 +1,14 @@
 ---
 /**
  * Encabezado de las páginas interiores (decisiones D6, D9 y D10): banda Tinta con un resplandor
- * tenue. El atractor se dibuja al cargar (S5) en su propia columna, a la derecha y a sangre: nunca
- * detrás del título. Si la página trae su propia imagen (slot `aside`), el atractor no va.
+ * tenue. El atractor se forma al cargar siguiendo su órbita, en su propia columna, a la derecha y a
+ * sangre: nunca detrás del título. Si la página trae su propia imagen (slot `aside`), el atractor no va.
  * El encabezado del sitio va encima, transparente. Slots: por defecto (botones o enlaces bajo la
  * bajada), `top` (sobre la etiqueta, por ejemplo "volver") y `aside` (columna derecha desde 1024 px).
  */
 import Label from './Label.astro';
 import Backdrop from './Backdrop.astro';
-import Attractor from './Attractor.astro';
+import AttractorOrbit from './AttractorOrbit.astro';
 
 interface Props {
   eyebrow?: string;
@@ -31,7 +31,7 @@ const hasAside = Astro.slots.has('aside');
     !hasAside && (
       <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 hidden w-5/12 lg:block">
         <div class="absolute -right-1/4 top-12 w-[135%]">
-          <Attractor tone="grafito" animate />
+          <AttractorOrbit tone="grafito" trail="violeta" build />
         </div>
       </div>
     )

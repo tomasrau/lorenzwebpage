@@ -191,8 +191,13 @@ const es = {
     focusTitle: 'Foco',
     focus: 'Business Intelligence y quant analytics para tomar decisiones informadas en economía, finanzas y mercado de capitales.',
     conceptTitle: 'El nombre',
-    concept:
-      'El nombre y el símbolo remiten a Edward Lorenz, uno de los padres de la teoría del caos, del efecto mariposa y del atractor que lleva su nombre. El isotipo es la órbita periódica LR del sistema de Lorenz, una trayectoria exacta que se cierra sobre sí misma dentro del caos. En eso consiste nuestro trabajo, en encontrar orden y certeza dentro de sistemas complejos.',
+    /** El primer párrafo va destacado; los demás, como texto de lectura. */
+    concept: [
+      'En 1961, el meteorólogo Edward Lorenz repitió una simulación del clima con un dato redondeado, 0,506 en lugar de 0,506127, y obtuvo un pronóstico completamente distinto.',
+      'De esa diferencia mínima nació la teoría del caos y la pregunta que la volvió famosa, si el aleteo de una mariposa en Brasil puede desatar un tornado en Texas. Pero Lorenz encontró algo más. Aun en un sistema caótico, las trayectorias dibujan una forma reconocible, el atractor que hoy lleva su nombre.',
+      'Con las empresas pasa algo parecido. Un cambio chico en los costos, en el tipo de cambio o en la demanda puede mover todo el resultado, y lo mismo ocurre en la economía y en los mercados. Nuestro trabajo es encontrar la forma que hay detrás de ese movimiento y convertirla en información con la que la gerencia pueda decidir a tiempo.',
+      'Por eso nos llamamos Lorenz. Nuestro isotipo es la órbita LR de su sistema, una trayectoria que se cierra sobre sí misma en medio del caos.'
+    ],
     /** Perfil del fundador: capacidades, forma de trabajo, trayectoria, formación y certificaciones. */
     teamTitle: 'Fundador',
     photoAlt: 'Tomás Rau, fundador de Lorenz, en una oficina.',
@@ -202,7 +207,7 @@ const es = {
     },
     profileTitle: 'Quién está detrás',
     experience: {
-      value: '8+',
+      value: '10+',
       label: 'años de experiencia en estrategia, datos y transformación tecnológica'
     },
     languagesTitle: 'Idiomas',

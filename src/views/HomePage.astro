@@ -23,7 +23,7 @@ import CtaCard from '../components/ui/CtaCard.astro';
 import type { IconName } from '../components/ui/icons';
 import { useI18n, localizedPath, routes } from '../i18n';
 import { getLocalizedEntries, getServices } from '../i18n/content';
-import teamPhoto from '../media/images/hero-background-persona-laptop-1920x1080.webp';
+import profilePhoto from '../media/images/tomas-rau-perfil.jpg';
 
 const { locale, t } = useI18n(Astro);
 const [problems, services, steps, scenarios] = await Promise.all([
@@ -85,7 +85,7 @@ const cashBars = [34, 48, 41, 57, 52, 66, 61, 74];
             <h3 class="text-h2 text-fg">{t.capabilities.integration.title}</h3>
             <p class="max-w-lg text-body text-fg-2">{t.capabilities.integration.text}</p>
           </div>
-          <div class="flex flex-1 items-center px-2 py-6 md:px-6">
+          <div class="flex flex-1 items-center py-4 md:py-8">
             <IntegrationDiagram />
           </div>
         </article>
@@ -173,17 +173,17 @@ const cashBars = [34, 48, 41, 57, 52, 66, 61, 74];
     <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
       <figure data-reveal="scale" class="relative self-start overflow-hidden rounded-panel lg:sticky lg:top-28 lg:col-span-5">
         <Picture
-          src={teamPhoto}
+          src={profilePhoto}
           alt={t.about.photoAlt}
           formats={['avif', 'webp']}
           fallbackFormat="webp"
-          widths={[1280, 1920]}
-          quality={92}
-          sizes="(min-width: 64rem) 1920px, 250vw"
+          widths={[480, 720, 1050]}
+          quality={85}
+          sizes="(min-width: 80rem) 32rem, (min-width: 64rem) 40vw, 92vw"
           loading="lazy"
-          class="aspect-4/5 w-full object-cover object-[62%_center]"
+          class="aspect-4/5 w-full object-cover object-[50%_30%]"
         />
-        <div aria-hidden="true" class="absolute inset-0 bg-linear-to-t from-lz-tinta/90 via-transparent to-transparent"></div>
+        <div aria-hidden="true" class="absolute inset-0 bg-linear-to-t from-lz-tinta from-5% via-lz-tinta/70 via-30% to-transparent to-60%"></div>
         <figcaption class="absolute inset-x-6 bottom-6 flex flex-col gap-1">
           <span class="text-label uppercase text-accent">{t.about.teamTitle}</span>
           <span class="text-h3 text-fg">{t.about.person.name}</span>

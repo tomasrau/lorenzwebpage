@@ -1,14 +1,14 @@
 ---
 /**
- * Cierre con el CTA (REDESIGN §3.3 sección 6 y §4 · A-28 · decisiones D6 y D10).
- * Panel Violeta de radio grande sobre la banda clara: el único bloque de color pleno del sitio.
- * El texto va a la izquierda y el atractor en Violeta 400 (manual §5.2: tono sobre Violeta) ocupa
- * su propia columna, a sangre por la derecha: nunca queda detrás del texto.
+ * Cierre con el CTA. Panel Violeta de radio grande sobre la banda clara: el único bloque de color
+ * pleno del sitio. El texto va a la izquierda y el atractor ocupa su propia columna, completo y sin
+ * recortes: el dibujo en Violeta 400 (manual §5.2: tono sobre Violeta) y la órbita en movimiento
+ * en Papel. En pantallas angostas va debajo del texto. Nunca queda detrás del texto.
  * Usa los textos de la sección de contacto: no agrega promesas nuevas.
  */
 import Button from './Button.astro';
 import Icon from './Icon.astro';
-import Attractor from './Attractor.astro';
+import AttractorOrbit from './AttractorOrbit.astro';
 import { useI18n, localizedPath, site } from '../../i18n';
 
 interface Props {
@@ -37,10 +37,8 @@ const label = [number, t.contact.eyebrow].filter(Boolean).join(' · ');
           </Button>
         </div>
       </div>
-      <div aria-hidden="true" class="relative h-56 overflow-hidden md:h-72 lg:col-span-5 lg:h-auto">
-        <div class="absolute -right-1/4 top-4 w-[130%] md:top-0 lg:-right-1/3 lg:top-1/2 lg:w-[150%] lg:-translate-y-1/2">
-          <Attractor tone="violeta-400" />
-        </div>
+      <div aria-hidden="true" class="flex items-center justify-center px-12 pt-6 pb-14 md:px-24 md:pb-20 lg:col-span-5 lg:py-16 lg:pr-16 lg:pl-4">
+        <AttractorOrbit tone="violeta-400" trail="papel" class="max-w-sm lg:max-w-md" />
       </div>
     </div>
   </div>

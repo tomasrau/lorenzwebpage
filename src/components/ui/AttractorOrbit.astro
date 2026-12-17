@@ -1,0 +1,141 @@
+---
+/**
+ * Atractor de Lorenz con la órbita en movimiento: el dibujo completo queda de fondo, en un tono
+ * suave, y un punto recorre la trayectoria sin parar, dejando una estela que se desvanece.
+ *
+ * La trayectoria se calcula en el navegador con las mismas ecuaciones y parámetros que el dibujo
+ * (src/lib/attractor.ts), así el punto va exactamente sobre el trazo. La animación corre solo
+ * mientras el atractor está a la vista. Con movimiento reducido queda el dibujo completo y quieto.
+ * Siempre decorativo: oculto para lectores de pantalla y sin eventos de puntero.
+ */
+import { attractorPath, type AttractorTone } from '../../lib/attractor';
+
+interface Props {
+  /** Tono del dibujo de fondo (manual §5.2). */
+  tone?: AttractorTone;
+  /** Color de la estela y del punto. */
+  trail?: 'violeta' | 'papel';
+  class?: string;
+}
+
+const { tone = 'arena', trail = 'violeta', class: className } = Astro.props;
+const { d, viewBox } = attractorPath();
+const toneClass = { arena: 'text-lz-arena', grafito: 'text-lz-grafito', 'violeta-400': 'text-lz-violeta-400' }[tone];
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={viewBox}
+  aria-hidden="true"
+  focusable="false"
+  data-orbit
+  class:list={['orbit', `orbit--${trail}`, toneClass, className]}
+>
+  <path d={d} class="orbit-base" vector-effect="non-scaling-stroke" />
+  <g class="orbit-trail">
+    <path vector-effect="non-scaling-stroke" style="--o:0.14;--w:1" />
+    <path vector-effect="non-scaling-stroke" style="--o:0.32;--w:1.25" />
+    <path vector-effect="non-scaling-stroke" style="--o:0.6;--w:1.5" />
+    <path vector-effect="non-scaling-stroke" style="--o:1;--w:1.75" />
+    <circle class="orbit-head" r="0" />
+  </g>
+</svg>
+
+<style>
+  .orbit {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    pointer-events: none;
+    user-select: none;
+  }
+  .orbit-base {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+    stroke-linejoin: round;
+  }
+  .orbit--violeta { --trail: var(--lz-color-violeta); }
+  .orbit--papel { --trail: var(--lz-color-papel); }
+  .orbit-trail path {
+    fill: none;
+    stroke: var(--trail);
+    stroke-opacity: var(--o);
+    stroke-width: var(--w);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .orbit-head {
+    fill: var(--trail);
+    filter: drop-shadow(0 0 6px var(--trail));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .orbit-trail { display: none; }
+  }
+</style>
+
+<script>
+  import { attractorPoints } from '../../lib/attractor';
+
+  const SCALE = 2; // Misma escala que el dibujo (medios píxeles de la plantilla).
+  const SPEED = 110; // Puntos de la trayectoria por segundo.
+  const TAIL = 800; // Largo de la estela, en puntos.
+  const HEAD_PX = 3.5; // Radio del punto en píxeles de pantalla.
+
+  const svgs = [...document.querySelectorAll<SVGSVGElement>('[data-orbit]')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (svgs.length && !reduced) {
+    let points: number[][] | null = null;
+    const getPoints = () => (points ??= attractorPoints().map(([x, y]) => [x * SCALE, y * SCALE]));
+
+    for (const svg of svgs) {
+      const segments = [...svg.querySelectorAll<SVGPathElement>('.orbit-trail path')];
+      const head = svg.querySelector<SVGCircleElement>('.orbit-head')!;
+      let index = Math.random() * 4000; // Cada atractor arranca en otro punto de la órbita.
+      let last = 0;
+      let frame = 0;
+
+      const setHeadSize = () => {
+        const width = svg.getBoundingClientRect().width;
+        if (width) head.setAttribute('r', ((HEAD_PX * svg.viewBox.baseVal.width) / width).toFixed(1));
+      };
+
+      const render = (now: number) => {
+        const pts = getPoints();
+        const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+        last = now;
+        index += dt * SPEED;
+        if (index >= pts.length) index = 0;
+        const end = Math.floor(index);
+        const start = Math.max(0, end - TAIL);
+        const step = (end - start) / segments.length;
+        segments.forEach((segment, k) => {
+          const a = Math.floor(start + k * step);
+          const b = Math.floor(start + (k + 1) * step);
+          let path = '';
+          for (let i = a; i <= b; i++) path += `${i === a ? 'M' : 'L'}${pts[i][0].toFixed(0)} ${pts[i][1].toFixed(0)}`;
+          segment.setAttribute('d', b > a ? path : '');
+        });
+        head.setAttribute('cx', pts[end][0].toFixed(0));
+        head.setAttribute('cy', pts[end][1].toFixed(0));
+        frame = requestAnimationFrame(render);
+      };
+
+      const start = () => {
+        if (frame) return;
+        last = 0;
+        setHeadSize();
+        frame = requestAnimationFrame(render);
+      };
+      const stop = () => {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      };
+
+      new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop())).observe(svg);
+      new ResizeObserver(setHeadSize).observe(svg);
+    }
+  }
+</script>

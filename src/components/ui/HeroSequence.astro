@@ -8,21 +8,41 @@
  *   3. Pausa breve con el tablero completo.
  *   4. La cámara "entra" en el tablero (zoom) y la escena se funde en Tinta: empieza el scroll normal.
  *
+ * Fondo: una foto de trabajo con datos, oscurecida y entonada con la marca para que el titular se
+ * lea sobre ella; gana un poco de escala mientras el tablero sube y se funde en Tinta con la escena.
+ *
  * Técnica: un script chico lee el avance del scroll (0 → 1), lo suaviza (efecto *scrub*) y lo
  * escribe como variables CSS (`--intro`, `--rise`, `--zoom`, `--fade`); las transformaciones están
  * en CSS. Solo se activa con la clase `motion` de <html> (JavaScript y sin movimiento reducido):
  * si no, la portada es un bloque estático con el titular y el tablero debajo.
  */
+import { Picture } from 'astro:assets';
 import Button from './Button.astro';
 import DashboardMock from './DashboardMock.astro';
 import { useI18n, localizedPath } from '../../i18n';
+import backdrop from '../../media/images/fondo-portada.jpg';
 
 const { locale, t } = useI18n(Astro);
 ---
 
 <section id="inicio" aria-labelledby="hero-titulo" data-theme="dark" data-header-clear data-hero-seq class="hero-seq relative bg-lz-tinta text-fg">
   <div class="hero-stage" data-hero-stage>
-    <div aria-hidden="true" class="hero-light"></div>
+    <div aria-hidden="true" class="hero-bg">
+      <Picture
+        src={backdrop}
+        alt=""
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        widths={[768, 1280, 1920]}
+        sizes="100vw"
+        quality={70}
+        loading="eager"
+        fetchpriority="high"
+        class="hero-bg-img"
+      />
+      <div class="hero-bg-tint"></div>
+      <div class="hero-bg-shade"></div>
+    </div>
 
     <div class="hero-intro lz-container" data-hero-intro>
       <p class="inline-flex items-center gap-3 text-label uppercase text-fg-2">
@@ -75,17 +95,48 @@ const { locale, t } = useI18n(Astro);
   .hero-dash {
     width: min(100%, 72rem);
   }
-  .hero-light {
+  .hero-bg {
     position: absolute;
-    left: 50%;
-    bottom: -30%;
+    inset: 0;
     z-index: 0;
-    width: 120%;
-    height: 90%;
-    translate: -50% 0;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--lz-color-violeta) 42%, transparent), transparent);
-    filter: blur(30px);
+    overflow: hidden;
     pointer-events: none;
+  }
+  .hero-bg :global(.hero-bg-img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% center;
+    /* El archivo ya viene en escala de grises, oscurecido y desenfocado: sin filtros en el navegador. */
+    transform: scale(1.02);
+  }
+  /* Entonado: Tinta de arriba hacia abajo (el titular siempre sobre fondo oscuro) y Violeta como color. */
+  .hero-bg-tint {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--lz-color-tinta) 92%, transparent) 0%,
+        color-mix(in srgb, var(--lz-color-tinta) 80%, transparent) 40%,
+        color-mix(in srgb, var(--lz-color-tinta) 62%, transparent) 70%,
+        color-mix(in srgb, var(--lz-color-tinta) 88%, transparent) 100%
+      ),
+      radial-gradient(ellipse 70% 55% at 50% 85%, color-mix(in srgb, var(--lz-color-violeta) 30%, transparent), transparent);
+  }
+  .hero-bg-tint::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--lz-color-violeta);
+    mix-blend-mode: color;
+    opacity: 0.14;
+  }
+  .hero-bg-shade {
+    position: absolute;
+    inset: 0;
+    background: var(--lz-color-tinta);
+    opacity: 0;
   }
   .hero-cue,
   .hero-veil {
@@ -141,9 +192,12 @@ const { locale, t } = useI18n(Astro);
         scale(calc((0.92 + var(--rise) * 0.4) * (1 + var(--zoom) * 2.2)));
     }
   }
-  :global(html.motion) .hero-light {
-    opacity: calc(0.55 + var(--rise) * 0.45 - var(--fade));
-    transform: scale(calc(1 + var(--rise) * 0.15));
+  :global(html.motion) .hero-bg :global(.hero-bg-img) {
+    transform: scale(calc(1.02 + var(--rise) * 0.08 + var(--zoom) * 0.12));
+    will-change: transform;
+  }
+  :global(html.motion) .hero-bg-shade {
+    opacity: calc(var(--rise) * 0.35);
   }
   :global(html.motion) .hero-cue {
     position: absolute;

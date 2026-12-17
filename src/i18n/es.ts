@@ -131,8 +131,15 @@ const es = {
     integration: {
       eyebrow: 'Integración de datos',
       title: 'Una fuente confiable para toda la empresa.',
-      text: 'Conectamos los sistemas de gestión, los bancos y las operaciones en una arquitectura centralizada, trazable y preparada para crecer.',
-      nodes: { erp: 'ERP', banks: 'Bancos', crm: 'CRM', operations: 'Operaciones', hub: 'Gestión' }
+      text: 'Reunimos las ventas, los bancos, las compras y los datos de mercado en un modelo único y trazable. De ahí salen los tableros, el presupuesto, los escenarios y los informes que usa la gerencia.',
+      diagram: {
+        sourcesLabel: 'Fuentes',
+        sources: ['Ventas y facturación', 'Bancos y cobranzas', 'Compras y stock', 'Planillas', 'Datos de mercado'],
+        hub: 'Modelo de datos',
+        hubSteps: ['Integración', 'Validación', 'Modelado'],
+        outputsLabel: 'Entregables',
+        outputs: ['Tableros de gestión', 'Presupuesto y control', 'Escenarios', 'Informes de research']
+      }
     },
     finance: {
       eyebrow: 'Criterio financiero',

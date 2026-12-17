@@ -1,107 +1,298 @@
 ---
 /**
- * Diagrama de integración (sección "Capacidades" · decisiones D6 y D8). Recupera el diagrama de la
- * versión anterior: ERP, Bancos, CRM y Operaciones conectados a un núcleo de gestión. Los datos
- * "fluyen" por los trazos (guiones animados) y el núcleo late. Con movimiento reducido queda quieto.
+ * Diagrama de integración (sección "Capacidades"). Muestra cómo trabaja Lorenz: las fuentes de
+ * datos de la empresa entran a un modelo de datos único y de ahí salen los entregables de cada
+ * línea de servicio (tableros, presupuesto, escenarios e informes).
+ *
+ * Las conexiones se calculan en el navegador a partir de la posición real de cada tarjeta, así
+ * cada trazo empieza y termina en el borde de su tarjeta sea cual sea el ancho:
+ *   · Contenedor ancho: tres columnas; un trazo por fuente hacia el modelo y uno del modelo hacia
+ *     cada entregable, repartidos a lo alto del modelo.
+ *   · Contenedor angosto: los tres grupos se apilan y los une un trazo vertical entre grupo y grupo.
+ * Los datos "fluyen" por los trazos (guiones animados); con movimiento reducido quedan quietos.
  * Decorativo: el texto de la tarjeta que lo contiene ya dice lo mismo.
  */
 import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
 import { useI18n } from '../../i18n';
 
 const { t } = useI18n(Astro);
-const n = t.capabilities.integration.nodes;
-// Posiciones en % del recuadro (600 × 340). El núcleo está en el centro.
-const hub = { x: 300, y: 170 };
-const nodes = [
-  { label: n.erp, x: 90, y: 70 },
-  { label: n.crm, x: 90, y: 270 },
-  { label: n.banks, x: 510, y: 70 },
-  { label: n.operations, x: 510, y: 270 }
-];
-const curve = (from: { x: number; y: number }) => {
-  const mx = (from.x + hub.x) / 2;
-  return `M${from.x},${from.y} C${mx},${from.y} ${mx},${hub.y} ${hub.x},${hub.y}`;
-};
+const d = t.capabilities.integration.diagram;
+const outputIcons: IconName[] = ['chart-column-increasing', 'calculator', 'trending-up', 'file-check'];
 ---
 
-<div aria-hidden="true" class="diagram relative aspect-[600/340] w-full">
-  <svg viewBox="0 0 600 340" class="absolute inset-0 size-full overflow-visible">
-    {
-      nodes.map((node) => (
-        <g>
-          <path d={curve(node)} class="track" />
-          <path d={curve(node)} class="flow" />
-        </g>
-      ))
-    }
-    <circle cx={hub.x} cy={hub.y} r="58" class="ring" />
-    <circle cx={hub.x} cy={hub.y} r="40" class="pulse" />
-  </svg>
+<div aria-hidden="true" class="diagram-frame">
+  <div class="diagram" data-diagram>
+    <svg class="wires" data-wires></svg>
 
-  {
-    nodes.map((node, index) => (
-      <span class="node lz-glass" style={`left:${(node.x / 600) * 100}%;top:${(node.y / 340) * 100}%;--i:${index}`}>
-        <i></i>
-        {node.label}
-      </span>
-    ))
-  }
+    <div class="group sources" data-group="sources">
+      <p class="group-label">{d.sourcesLabel}</p>
+      <ul>
+        {
+          d.sources.map((source) => (
+            <li class="chip lz-glass" data-source>
+              <i></i>
+              {source}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
 
-  <div class="hub" style={`left:${(hub.x / 600) * 100}%;top:${(hub.y / 340) * 100}%`}>
-    <Logo variant="isotipo" tone="papel" width={32} class="w-8" alt="" />
-    <span>{n.hub}</span>
+    <div class="hub" data-hub>
+      <Logo variant="isotipo" tone="papel" width={28} class="w-7" alt="" />
+      <span class="hub-title">{d.hub}</span>
+      <ol>
+        {d.hubSteps.map((step) => <li>{step}</li>)}
+      </ol>
+    </div>
+
+    <div class="group outputs" data-group="outputs">
+      <p class="group-label">{d.outputsLabel}</p>
+      <ul>
+        {
+          d.outputs.map((output, index) => (
+            <li class="chip chip-out" data-output>
+              <Icon name={outputIcons[index] ?? 'check'} size={16} />
+              {output}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </div>
 </div>
 
 <style>
-  .track { fill: none; stroke: color-mix(in srgb, var(--lz-color-papel) 12%, transparent); stroke-width: 1.5; }
-  .flow {
-    fill: none;
-    stroke: var(--lz-color-violeta_oscuro);
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-dasharray: 6 34;
-    animation: lz-flow 1.6s linear infinite;
+  .diagram-frame {
+    container-type: inline-size;
+    width: 100%;
   }
-  .ring { fill: none; stroke: color-mix(in srgb, var(--lz-color-violeta_oscuro) 35%, transparent); stroke-dasharray: 2 6; }
-  .pulse {
-    fill: color-mix(in srgb, var(--lz-color-violeta) 50%, transparent);
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: lz-pulse 2.8s ease-out infinite;
+
+  /* ---- Angosto: grupos apilados ---- */
+  .diagram {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.75rem;
   }
-  .node {
+  .wires {
     position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .group {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .group ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .group-label {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--lz-color-papel) 62%, transparent);
+  }
+  .chip {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    transform: translate(-50%, -50%);
-    padding: 0.5rem 0.9rem;
+    padding: 0.45rem 0.8rem;
     border-radius: 999px;
     font-size: 0.8125rem;
     font-weight: 500;
+    line-height: 1.2;
     color: var(--lz-color-papel);
     white-space: nowrap;
   }
-  .node i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--lz-color-violeta_oscuro); box-shadow: 0 0 12px var(--lz-color-violeta_oscuro); }
-  .hub {
-    position: absolute;
-    display: grid;
-    place-items: center;
-    gap: 0.35rem;
-    width: 7.5rem;
-    aspect-ratio: 1;
-    transform: translate(-50%, -50%);
+  .chip i {
+    flex: none;
+    width: 0.4rem;
+    height: 0.4rem;
     border-radius: 50%;
-    background: radial-gradient(circle at 50% 35%, var(--lz-color-violeta) 0%, color-mix(in srgb, var(--lz-color-violeta) 55%, var(--lz-color-noche)) 70%);
-    box-shadow: 0 0 60px -6px color-mix(in srgb, var(--lz-color-violeta) 80%, transparent), inset 0 1px 0 color-mix(in srgb, var(--lz-color-papel) 30%, transparent);
-    color: var(--lz-color-papel);
-    font-size: 0.8125rem;
-    font-weight: 500;
-    align-content: center;
+    background: var(--lz-color-violeta_oscuro);
   }
-  @media (max-width: 40rem) {
-    .hub { width: 5.5rem; }
-    .node { font-size: 0.75rem; padding: 0.4rem 0.7rem; }
+  .chip-out {
+    border: 1px solid color-mix(in srgb, var(--lz-color-violeta_oscuro) 45%, transparent);
+    background: color-mix(in srgb, var(--lz-color-violeta) 16%, transparent);
+  }
+  .chip-out :global(svg) {
+    flex: none;
+    color: var(--lz-color-violeta_oscuro);
+  }
+  .hub {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.1rem 1.25rem;
+    border-radius: 1.25rem;
+    background: radial-gradient(circle at 50% 0%, var(--lz-color-violeta) 0%, color-mix(in srgb, var(--lz-color-violeta) 60%, var(--lz-color-noche)) 100%);
+    box-shadow:
+      0 0 60px -10px color-mix(in srgb, var(--lz-color-violeta) 75%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--lz-color-papel) 28%, transparent);
+    color: var(--lz-color-papel);
+    text-align: center;
+  }
+  .hub-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .hub ol {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem;
+  }
+  .hub li {
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--lz-color-papel) 14%, transparent);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: color-mix(in srgb, var(--lz-color-papel) 92%, transparent);
+  }
+
+  /* ---- Ancho: tres columnas ---- */
+  @container (min-width: 34rem) {
+    .diagram {
+      display: grid;
+      grid-template-columns: max-content minmax(2rem, 1fr) max-content minmax(2rem, 1fr) max-content;
+      align-items: center;
+      gap: 0;
+    }
+    .sources { grid-column: 1; }
+    .hub { grid-column: 3; }
+    .outputs { grid-column: 5; }
+    .group { align-items: stretch; }
+    .group ul {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 0.6rem;
+    }
+    .sources .group-label { text-align: left; }
+    .outputs .group-label { text-align: left; }
+    .hub {
+      padding: 1.5rem 1rem;
+      max-width: 8.5rem;
+    }
+    .hub ol { flex-direction: column; align-items: stretch; }
+  }
+
+  /* Trazos (se dibujan en el navegador). */
+  .wires :global(.track) {
+    fill: none;
+    stroke: color-mix(in srgb, var(--lz-color-papel) 16%, transparent);
+    stroke-width: 1.25;
+  }
+  .wires :global(.flow) {
+    fill: none;
+    stroke: var(--lz-color-violeta_oscuro);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-dasharray: 5 35;
+    animation: lz-flow 1.8s linear infinite;
+  }
+  .wires :global(.port) {
+    fill: var(--lz-color-violeta_oscuro);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wires :global(.flow) { animation: none; }
   }
 </style>
+
+<script>
+  const NS = 'http://www.w3.org/2000/svg';
+
+  /** Caja de un elemento relativa al diagrama, sin las transformaciones de las animaciones de entrada. */
+  const box = (el: HTMLElement, root: HTMLElement) => {
+    let x = 0;
+    let y = 0;
+    let node: HTMLElement | null = el;
+    while (node && node !== root) {
+      x += node.offsetLeft;
+      y += node.offsetTop;
+      node = node.offsetParent as HTMLElement | null;
+    }
+    return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+  };
+
+  const draw = (root: HTMLElement) => {
+    const svg = root.querySelector<SVGSVGElement>('[data-wires]');
+    const hub = root.querySelector<HTMLElement>('[data-hub]');
+    const sourcesGroup = root.querySelector<HTMLElement>('[data-group="sources"] ul');
+    // El trazo de salida llega al grupo completo, por encima de su rótulo.
+    const outputsGroup = root.querySelector<HTMLElement>('[data-group="outputs"]');
+    if (!svg || !hub || !sourcesGroup || !outputsGroup) return;
+
+    const width = root.offsetWidth;
+    const height = root.offsetHeight;
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    svg.replaceChildren();
+
+    const h = box(hub, root);
+    const wires: [number, number, number, number, 'h' | 'v'][] = [];
+    const sources = [...root.querySelectorAll<HTMLElement>('[data-source]')].map((el) => box(el, root));
+    const outputs = [...root.querySelectorAll<HTMLElement>('[data-output]')].map((el) => box(el, root));
+    const horizontal = sources.length > 0 && sources[0].x + sources[0].w < h.x;
+
+    if (horizontal) {
+      // Un trazo por tarjeta, del borde de la tarjeta al borde del modelo, repartidos a lo alto.
+      const spread = (i: number, n: number) => h.y + h.h * (0.2 + (0.6 * (i + 0.5)) / n);
+      sources.forEach((s, i) => wires.push([s.x + s.w, s.y + s.h / 2, h.x, spread(i, sources.length), 'h']));
+      outputs.forEach((o, i) => wires.push([h.x + h.w, spread(i, outputs.length), o.x, o.y + o.h / 2, 'h']));
+    } else {
+      // Apilado: un trazo vertical de grupo a grupo, por el centro.
+      const s = box(sourcesGroup, root);
+      const o = box(outputsGroup, root);
+      const cx = h.x + h.w / 2;
+      wires.push([cx, s.y + s.h, cx, h.y, 'v'], [cx, h.y + h.h, cx, o.y, 'v']);
+    }
+
+    for (const [x1, y1, x2, y2, axis] of wires) {
+      const c =
+        axis === 'h'
+          ? `C${(x1 + x2) / 2},${y1} ${(x1 + x2) / 2},${y2}`
+          : `C${x1},${(y1 + y2) / 2} ${x2},${(y1 + y2) / 2}`;
+      const d = `M${x1},${y1} ${c} ${x2},${y2}`;
+      for (const cls of ['track', 'flow']) {
+        const path = document.createElementNS(NS, 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('class', cls);
+        svg.append(path);
+      }
+      for (const [cx, cy] of [[x1, y1], [x2, y2]]) {
+        const port = document.createElementNS(NS, 'circle');
+        port.setAttribute('cx', String(cx));
+        port.setAttribute('cy', String(cy));
+        port.setAttribute('r', '2.5');
+        port.setAttribute('class', 'port');
+        svg.append(port);
+      }
+    }
+  };
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-diagram]')) {
+    const redraw = () => draw(root);
+    new ResizeObserver(redraw).observe(root);
+    document.fonts?.ready.then(redraw);
+    redraw();
+  }
+</script>

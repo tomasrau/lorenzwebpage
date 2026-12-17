@@ -12,10 +12,10 @@ import PageHero from '../components/ui/PageHero.astro';
 import Icon from '../components/ui/Icon.astro';
 import Logo from '../components/ui/Logo.astro';
 import Label from '../components/ui/Label.astro';
-import Attractor from '../components/ui/Attractor.astro';
+import AttractorOrbit from '../components/ui/AttractorOrbit.astro';
 import CtaCard from '../components/ui/CtaCard.astro';
 import { useI18n, routes } from '../i18n';
-import teamPhoto from '../media/images/hero-background-persona-laptop-1920x1080.webp';
+import profilePhoto from '../media/images/tomas-rau-perfil.jpg';
 
 const { t } = useI18n(Astro);
 ---
@@ -36,18 +36,18 @@ const { t } = useI18n(Astro);
   <Section tone="ink" labelledby="nosotros-perfil">
     <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
       <div class="flex flex-col gap-8 self-start lg:sticky lg:top-28 lg:col-span-5">
-        <!-- Apaisada y casi sin recorte: el archivo es de 1920 × 1080 y el foco está en las manos. -->
+        <!-- Vertical (archivo de 1050 × 1400): se recorta apenas arriba y abajo para el 4:5. -->
         <figure data-reveal="scale" class="overflow-hidden rounded-panel shadow-float">
           <Picture
-            src={teamPhoto}
+            src={profilePhoto}
             alt={t.about.photoAlt}
             formats={['avif', 'webp']}
             fallbackFormat="webp"
-            widths={[1280, 1920]}
-            quality={92}
-            sizes="(min-width: 64rem) 1920px, 200vw"
+            widths={[480, 720, 1050]}
+            quality={85}
+            sizes="(min-width: 80rem) 32rem, (min-width: 64rem) 40vw, 92vw"
             loading="lazy"
-            class="aspect-3/2 w-full object-cover object-[70%_center]"
+            class="aspect-4/5 w-full object-cover object-[50%_30%]"
           />
         </figure>
         <dl class="flex flex-col border-b border-line">
@@ -120,8 +120,8 @@ const { t } = useI18n(Astro);
         </div>
         <p data-reveal style="--reveal-order:1" class="text-h2 font-normal text-balance text-fg">{t.about.concept}</p>
       </div>
-      <div aria-hidden="true" data-reveal="fade" style="--reveal-order:2" class="lg:col-span-6 lg:-mr-24">
-        <Attractor tone="arena" />
+      <div aria-hidden="true" data-reveal="fade" style="--reveal-order:2" class="mx-auto w-full max-w-xl lg:col-span-6 lg:max-w-none">
+        <AttractorOrbit tone="arena" trail="violeta" />
       </div>
     </div>
   </section>

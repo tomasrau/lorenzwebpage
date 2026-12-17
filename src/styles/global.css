@@ -219,11 +219,6 @@ html.motion [data-reveal].is-in {
   transform: none;
 }
 
-/* Marquesina de herramientas. */
-@keyframes lz-marquee {
-  to { transform: translate3d(-50%, 0, 0); }
-}
-
 /* Flujo de datos en los diagramas: guiones que avanzan por el trazo. */
 @keyframes lz-flow {
   to { stroke-dashoffset: -40; }

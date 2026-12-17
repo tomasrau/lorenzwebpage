@@ -123,8 +123,15 @@ const translated: DeepPartial<Dictionary> = {
     integration: {
       eyebrow: 'Data integration',
       title: 'One reliable source for the whole company.',
-      text: 'We connect management systems, banks and operations in a centralized, traceable architecture that is ready to grow.',
-      nodes: { erp: 'ERP', banks: 'Banks', crm: 'CRM', operations: 'Operations', hub: 'Management' }
+      text: 'We bring sales, banks, purchasing and market data together in a single, traceable model. It feeds the dashboards, budgets, scenarios and reports that management relies on.',
+      diagram: {
+        sourcesLabel: 'Sources',
+        sources: ['Sales and invoicing', 'Banks and collections', 'Purchasing and stock', 'Spreadsheets', 'Market data'],
+        hub: 'Data model',
+        hubSteps: ['Integration', 'Validation', 'Modeling'],
+        outputsLabel: 'Deliverables',
+        outputs: ['Management dashboards', 'Budget and control', 'Scenarios', 'Research reports']
+      }
     },
     finance: {
       eyebrow: 'Financial judgment',

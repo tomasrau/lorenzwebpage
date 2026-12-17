@@ -344,7 +344,7 @@ const es = {
     logoAlt: 'Lorenz, volver al inicio',
     eyebrow: 'Información legal',
     title: 'Política de privacidad',
-    updated: 'Actualizada el 16 de diciembre de 2026',
+    updated: 'Actualizada el 17 de diciembre de 2026',
     sections: [
       {
         title: 'Responsable y alcance',
@@ -360,7 +360,7 @@ const es = {
       },
       {
         title: 'Proveedores y conservación',
-        text: 'El envío del formulario se procesa mediante FormSubmit, un proveedor externo de formularios para sitios estáticos. La información también puede conservarse en la casilla corporativa de Lorenz durante el tiempo necesario para atender la consulta y cumplir obligaciones aplicables.'
+        text: 'El envío del formulario se procesa mediante Formspree, un proveedor externo de formularios para sitios estáticos que conserva una copia de cada envío en su plataforma. La información también puede conservarse en la casilla corporativa de Lorenz durante el tiempo necesario para atender la consulta y cumplir obligaciones aplicables.'
       },
       {
         title: 'Derechos y contacto',

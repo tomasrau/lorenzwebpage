@@ -2,20 +2,19 @@
 /**
  * Formulario de contacto, bilingüe y accesible (REDESIGN §4 · A-29, A-24, A-12 · R-12).
  *
- * Reutiliza la lógica de Contact.astro: envío AJAX a FormSubmit, honeypot `_honey`, asunto y
- * plantilla de tabla, consentimiento con enlace a la política de privacidad. Los `name` de los
- * campos no cambian, así que el email que llega es el mismo, más el campo `language`.
+ * Envío AJAX a Formspree (`site.formEndpoint`) con honeypot `_gotcha`, asunto `_subject` y
+ * consentimiento con enlace a la política de privacidad. El campo `email` queda como dirección de
+ * respuesta del aviso que llega a la casilla; `language` indica el idioma de origen.
  *
  * Cambios respecto de Contact.astro:
  * - Validación propia (`novalidate`) con mensajes en el idioma de la página: los del navegador
  *   salen en el idioma del navegador. Cada error queda asociado a su campo (`aria-invalid`,
  *   `aria-describedby`) con ícono y texto, y el foco va al primer campo con error.
  * - Campo oculto `language` con el idioma de origen; el asunto ya cambia por idioma.
- * - FormSubmit puede responder 200 con `success: "false"` (por ejemplo, si el formulario no está
- *   activado): se trata como error, con el email alternativo.
- * - Tiempo límite de 20 s (SUBMIT_TIMEOUT_MS): si FormSubmit no contesta, se corta el pedido y se
- *   muestra el error con el email alternativo. Sin esto el botón quedaba en "Enviando…" (15/12/2026,
- *   FormSubmit tardó 35 s y devolvió 500).
+ * - Formspree responde `{ ok: true }` si acepta el envío y `{ errors: [...] }` con un código 4xx si
+ *   no (por ejemplo, 429 por exceso de envíos): ambos casos de rechazo muestran el email alternativo.
+ * - Tiempo límite de 20 s (SUBMIT_TIMEOUT_MS): si el proveedor no contesta, se corta el pedido y se
+ *   muestra el error con el email alternativo, para que el botón no quede en "Enviando…".
  * - Bordes de campo en Pizarra (4,50:1, supuesto S3) y radio de 8 px; error con filete Coral
  *   (3,08:1 sobre Blanco) más texto; éxito con filete Violeta. Sin verdes ni rojos fuera de paleta.
  * Opciones del servicio: una por línea de la colección `services` (título y `formValue`), más "otro".
@@ -66,9 +65,8 @@ const textFields = [
     data-error-consent={errors.consent}
   >
     <input type="hidden" name="_subject" value={form.emailSubject} />
-    <input type="hidden" name="_template" value="table" />
     <input type="hidden" name="language" value={locale} />
-    <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
     <p class="text-small text-fg-2">{t.ui.form.requiredHint}</p>
 
@@ -180,7 +178,7 @@ const textFields = [
 <script>
   type Field = HTMLInputElement | HTMLTextAreaElement;
 
-  /** Espera máxima de la respuesta de FormSubmit antes de mostrar el error con el email alternativo. */
+  /** Espera máxima de la respuesta del proveedor antes de mostrar el error con el email alternativo. */
   const SUBMIT_TIMEOUT_MS = 20000;
 
   document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
@@ -252,7 +250,7 @@ const textFields = [
           signal: controller.signal
         });
         const data = await response.json().catch(() => ({}));
-        if (!response.ok || String(data.success) === 'false') throw new Error('FormSubmit rechazó el envío');
+        if (!response.ok || data.ok === false || Array.isArray(data.errors)) throw new Error('Envío rechazado');
 
         form.reset();
         if (success) {

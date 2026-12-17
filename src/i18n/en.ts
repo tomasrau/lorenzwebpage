@@ -332,7 +332,7 @@ const translated: DeepPartial<Dictionary> = {
     logoAlt: 'Lorenz, back to home',
     eyebrow: 'Legal information',
     title: 'Privacy policy',
-    updated: 'Updated December 16, 2026',
+    updated: 'Updated December 17, 2026',
     sections: [
       {
         title: 'Controller and scope',
@@ -348,7 +348,7 @@ const translated: DeepPartial<Dictionary> = {
       },
       {
         title: 'Providers and retention',
-        text: 'Form submissions are processed by FormSubmit, a third-party form provider for static websites. The information may also be kept in Lorenz’s company inbox for as long as needed to handle the inquiry and to meet applicable obligations.'
+        text: 'Form submissions are processed by Formspree, a third-party form provider for static websites that keeps a copy of each submission on its platform. The information may also be kept in Lorenz’s company inbox for as long as needed to handle the inquiry and to meet applicable obligations.'
       },
       {
         title: 'Your rights and contact',

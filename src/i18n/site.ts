@@ -8,5 +8,5 @@ export const site = {
     instagram: { url: 'https://www.instagram.com/lorenz.qa/', handle: '@lorenz.qa' },
     linkedin: { url: 'https://www.linkedin.com/company/lorenz-ia/', handle: 'Lorenz' }
   },
-  formEndpoint: 'https://formsubmit.co/ajax/info@lorenz.ar'
+  formEndpoint: 'https://formspree.io/f/mpprjqeq'
 } as const;

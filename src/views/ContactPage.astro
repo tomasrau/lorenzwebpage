@@ -2,17 +2,19 @@
 /**
  * Contacto, compartida por /contacto/ y /en/contact/ (REDESIGN §4 · A-28, A-29 · D6–D9).
  * Banda Tinta con el titular; el formulario y los canales suben sobre ella en tarjetas blancas.
- * Canales (P5): formulario, WhatsApp y email; sin promesas de duración ni gratuidad.
+ * Canales (P5): formulario, WhatsApp y email; sin promesas de duración ni gratuidad. Debajo, las
+ * redes de la empresa con su llamado a seguirlas.
  */
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHero from '../components/ui/PageHero.astro';
 import Icon from '../components/ui/Icon.astro';
+import Button from '../components/ui/Button.astro';
 import ContactForm from '../components/ui/ContactForm.astro';
 import { useI18n, routes, site } from '../i18n';
 import type { IconName } from '../components/ui/icons';
 
 const { t } = useI18n(Astro);
-const { details, form } = t.contact;
+const { details, form, social } = t.contact;
 const channels: { icon: IconName; title: string; text: string; href?: string }[] = [
   { icon: 'message-circle', title: details.whatsapp.title, text: details.whatsapp.text, href: site.whatsappUrl },
   { icon: 'mail', title: details.email.title, text: site.email, href: `mailto:${site.email}` },
@@ -49,6 +51,22 @@ const channels: { icon: IconName; title: string; text: string; href?: string }[]
               </li>
             ))
           }
+          <li data-reveal style="--reveal-order:4" class="flex flex-col gap-5 rounded-card bg-lz-tinta p-6 text-fg shadow-card" data-theme="dark">
+            <div class="flex flex-col gap-2">
+              <h2 class="text-h3 text-fg">{social.title}</h2>
+              <p class="text-body text-fg-2">{social.text}</p>
+            </div>
+            <div class="flex gap-3">
+              <Button href={site.social.instagram.url} variant="on-ink" target="_blank" rel="noopener" aria-label={social.instagram} class="flex-1">
+                <Icon name="instagram" size={20} />
+                Instagram
+              </Button>
+              <Button href={site.social.linkedin.url} variant="on-ink-outline" target="_blank" rel="noopener" aria-label={social.linkedin} class="flex-1">
+                <Icon name="linkedin" size={20} />
+                LinkedIn
+              </Button>
+            </div>
+          </li>
         </ul>
       </div>
     </div>

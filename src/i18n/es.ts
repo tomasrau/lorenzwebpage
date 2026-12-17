@@ -262,6 +262,12 @@ const es = {
       whatsapp: { title: 'WhatsApp', text: 'Escribinos' },
       meeting: { title: 'Reunión', text: 'Por videollamada' }
     },
+    social: {
+      title: 'Seguinos en redes',
+      text: 'Novedades y contenido de Lorenz sobre datos, economía y mercados.',
+      instagram: 'Seguinos en Instagram',
+      linkedin: 'Seguinos en LinkedIn'
+    },
     form: {
       title: 'Formulario de contacto',
       emailSubject: 'Nueva consulta desde lorenz.ar',
@@ -320,6 +326,7 @@ const es = {
     languageSwitch: {
       groupLabel: 'Idioma'
     },
+    whatsappFab: 'Escribinos por WhatsApp',
     footer: {
       contactTitle: 'Contacto'
     },

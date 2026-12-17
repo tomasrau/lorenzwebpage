@@ -5,8 +5,11 @@
  * Licencia ISC; los íconos derivados de Feather, MIT. Texto completo en ./LUCIDE-LICENSE.txt.
  * Solo están los que usa el sitio: para sumar uno, copiar el contenido de su <svg> desde el paquete.
  * El trazo, el color y el tamaño los define Icon.astro.
+ * `instagram` y `linkedin` vienen de Lucide 0.x (misma licencia): la versión 1 ya no trae marcas.
  */
 export const icons = {
+  'instagram': '<rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />',
+  'linkedin': '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" />',
   'arrow-right': '<path d="M5 12h14" /><path d="m12 5 7 7-7 7" />',
   'arrow-up-right': '<path d="M7 7h10v10" /><path d="M7 17 17 7" />',
   'mail': '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" />',

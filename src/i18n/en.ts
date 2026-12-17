@@ -196,7 +196,7 @@ const translated: DeepPartial<Dictionary> = {
     },
     profileTitle: 'Who is behind it',
     experience: {
-      value: '8+',
+      value: '10+',
       label: 'years of experience in strategy, data and technology transformation'
     },
     languagesTitle: 'Languages',
@@ -249,6 +249,12 @@ const translated: DeepPartial<Dictionary> = {
       email: { title: 'Email' },
       whatsapp: { title: 'WhatsApp', text: 'Message us' },
       meeting: { title: 'Meeting', text: 'By video call' }
+    },
+    social: {
+      title: 'Follow us',
+      text: 'News and content from Lorenz on data, the economy and markets.',
+      instagram: 'Follow us on Instagram',
+      linkedin: 'Follow us on LinkedIn'
     },
     form: {
       title: 'Contact form',
@@ -308,6 +314,7 @@ const translated: DeepPartial<Dictionary> = {
     languageSwitch: {
       groupLabel: 'Language'
     },
+    whatsappFab: 'Message us on WhatsApp',
     footer: {
       contactTitle: 'Contact'
     },

@@ -32,8 +32,8 @@ const alternates = paths
     ]
   : [];
 
-// Datos estructurados (R-07 · A-42): solo datos documentados (nombre, URL, email, logo,
-// descripción vigente del sitio). Sin dirección, teléfono, redes ni reseñas: no están documentados.
+// Datos estructurados (R-07 · A-42): solo datos documentados (nombre, URL, email, logo, redes y
+// descripción vigente del sitio). Sin dirección, teléfono ni reseñas.
 const siteRoot = absolute(localizedPath('home', defaultLocale));
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -46,7 +46,8 @@ const jsonLd = {
       email: site.email,
       logo: absolute(`${baseUrl}brand/logos/lorenz_horizontal_sin-slogan_tinta_600px.png`),
       image: ogImage,
-      description: t.meta.home.description
+      description: t.meta.home.description,
+      sameAs: [site.social.instagram.url, site.social.linkedin.url]
     },
     {
       '@type': 'WebSite',

@@ -72,6 +72,14 @@ const linkClass = 'text-body text-fg underline-offset-4 transition-colors hover:
           <Icon name="message-circle" size={20} class="text-fg-2" />
           {t.contact.details.whatsapp.title}
         </a>
+        <a href={site.social.instagram.url} target="_blank" rel="noopener" class:list={[linkClass, 'inline-flex items-center gap-3 self-start']}>
+          <Icon name="instagram" size={20} class="text-fg-2" />
+          Instagram
+        </a>
+        <a href={site.social.linkedin.url} target="_blank" rel="noopener" class:list={[linkClass, 'inline-flex items-center gap-3 self-start']}>
+          <Icon name="linkedin" size={20} class="text-fg-2" />
+          LinkedIn
+        </a>
         <LanguageSwitch paths={paths} class="-ml-2" />
       </div>
     </div>

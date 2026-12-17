@@ -125,12 +125,12 @@ const translated: DeepPartial<Dictionary> = {
       title: 'One reliable source for the whole company.',
       text: 'We bring sales, banks, purchasing and market data together in a single, traceable model. It feeds the dashboards, budgets, scenarios and reports that management relies on.',
       diagram: {
-        sourcesLabel: 'Sources',
+        stages: ['Sources', 'Integration', 'Model', 'Deliverables', 'Decision'],
         sources: ['Sales and invoicing', 'Banks and collections', 'Purchasing and stock', 'Spreadsheets', 'Market data'],
-        hub: 'Data model',
-        hubSteps: ['Integration', 'Validation', 'Modeling'],
-        outputsLabel: 'Deliverables',
-        outputs: ['Management dashboards', 'Budget and control', 'Scenarios', 'Research reports']
+        integration: { title: 'Integration', items: ['Automated loading', 'Validation'] },
+        hub: { title: 'Data model', items: ['Metrics', 'Models'] },
+        outputs: ['Management dashboards', 'Budget and control', 'Scenarios', 'Research reports'],
+        decision: 'Management decisions'
       }
     },
     finance: {
@@ -182,10 +182,11 @@ const translated: DeepPartial<Dictionary> = {
     focus: 'Business Intelligence and quant analytics for informed decisions in economics, finance and capital markets.',
     conceptTitle: 'The name',
     concept: [
-      'In 1961, meteorologist Edward Lorenz reran a weather simulation with one value rounded, 0.506 instead of 0.506127, and got a completely different forecast.',
-      'That tiny difference gave rise to chaos theory and to the question that made it famous, whether the flap of a butterfly’s wings in Brazil can set off a tornado in Texas. But Lorenz found something more. Even in a chaotic system, trajectories trace a recognizable shape, the attractor that now bears his name.',
-      'Something similar happens in a company. A small change in costs, the exchange rate or demand can move the whole result, and the same is true of the economy and the markets. Our work is to find the shape behind that movement and turn it into information management can act on in time.',
-      'That is why we are called Lorenz. Our symbol is the LR orbit of his system, a trajectory that closes on itself in the middle of chaos.'
+      'No company makes decisions in a predictable world.',
+      'The economy and markets behave like chaotic systems, where a small change in a price or a regulation ends up moving the whole result. Edward Lorenz, the scientist behind chaos theory, showed that in these systems the exact future cannot be anticipated. He also showed that chaos has a shape. Trajectories never repeat, yet they move within a pattern that can be studied, the attractor that bears his name.',
+      'That is everyday life for management. Prices get set, cash gets committed and the call to invest or wait gets made with incomplete information, in a context that changes faster than the reports.',
+      'That is where our work begins. We organize the data of the company and its context and build models that show which variables drive the result. On that basis we build scenarios with their assumptions in plain view, so management knows what may happen and what to do in each case, and can correct course in time when reality shifts.',
+      'That is why we are called Lorenz. Our symbol is an orbit of the Lorenz system that closes on itself in the middle of chaos, the image of what we seek for every client, an order that makes it possible to decide.'
     ],
     teamTitle: 'Founder',
     photoAlt: 'Tomás Rau, founder of Lorenz, in an office.',

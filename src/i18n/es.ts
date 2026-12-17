@@ -133,12 +133,12 @@ const es = {
       title: 'Una fuente confiable para toda la empresa.',
       text: 'Reunimos las ventas, los bancos, las compras y los datos de mercado en un modelo único y trazable. De ahí salen los tableros, el presupuesto, los escenarios y los informes que usa la gerencia.',
       diagram: {
-        sourcesLabel: 'Fuentes',
+        stages: ['Fuentes', 'Integración', 'Modelo', 'Entregables', 'Decisión'],
         sources: ['Ventas y facturación', 'Bancos y cobranzas', 'Compras y stock', 'Planillas', 'Datos de mercado'],
-        hub: 'Modelo de datos',
-        hubSteps: ['Integración', 'Validación', 'Modelado'],
-        outputsLabel: 'Entregables',
-        outputs: ['Tableros de gestión', 'Presupuesto y control', 'Escenarios', 'Informes de research']
+        integration: { title: 'Integración', items: ['Carga automática', 'Validación'] },
+        hub: { title: 'Modelo de datos', items: ['Métricas', 'Modelos'] },
+        outputs: ['Tableros de gestión', 'Presupuesto y control', 'Escenarios', 'Informes de research'],
+        decision: 'Decisiones de la gerencia'
       }
     },
     finance: {
@@ -193,10 +193,11 @@ const es = {
     conceptTitle: 'El nombre',
     /** El primer párrafo va destacado; los demás, como texto de lectura. */
     concept: [
-      'En 1961, el meteorólogo Edward Lorenz repitió una simulación del clima con un dato redondeado, 0,506 en lugar de 0,506127, y obtuvo un pronóstico completamente distinto.',
-      'De esa diferencia mínima nació la teoría del caos y la pregunta que la volvió famosa, si el aleteo de una mariposa en Brasil puede desatar un tornado en Texas. Pero Lorenz encontró algo más. Aun en un sistema caótico, las trayectorias dibujan una forma reconocible, el atractor que hoy lleva su nombre.',
-      'Con las empresas pasa algo parecido. Un cambio chico en los costos, en el tipo de cambio o en la demanda puede mover todo el resultado, y lo mismo ocurre en la economía y en los mercados. Nuestro trabajo es encontrar la forma que hay detrás de ese movimiento y convertirla en información con la que la gerencia pueda decidir a tiempo.',
-      'Por eso nos llamamos Lorenz. Nuestro isotipo es la órbita LR de su sistema, una trayectoria que se cierra sobre sí misma en medio del caos.'
+      'Ninguna empresa decide en un mundo predecible.',
+      'La economía y los mercados se comportan como sistemas caóticos, en los que un cambio chico en un precio o en una regulación termina moviendo todo el resultado. Edward Lorenz, el científico que dio origen a la teoría del caos, mostró que en estos sistemas el futuro exacto no se puede anticipar. También mostró que el caos tiene forma. Las trayectorias nunca se repiten, pero se mueven dentro de un patrón que se puede estudiar, el atractor que lleva su nombre.',
+      'Así es el día a día de la gerencia. Se fijan precios, se compromete caja y se decide si invertir o esperar con información incompleta, en un contexto que cambia más rápido que los reportes.',
+      'Ahí empieza nuestro trabajo. Ordenamos los datos de la empresa y de su contexto y construimos modelos que muestran qué variables mueven el resultado. Sobre esa base armamos escenarios con los supuestos a la vista, para que la gerencia sepa qué puede pasar y qué hacer en cada caso, y corrija el rumbo a tiempo cuando la realidad cambia.',
+      'Por eso nos llamamos Lorenz. Nuestro isotipo es una órbita del sistema de Lorenz que se cierra sobre sí misma en medio del caos, la imagen de lo que buscamos para cada cliente, un orden que permita decidir.'
     ],
     /** Perfil del fundador: capacidades, forma de trabajo, trayectoria, formación y certificaciones. */
     teamTitle: 'Fundador',

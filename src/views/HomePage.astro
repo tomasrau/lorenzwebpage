@@ -79,24 +79,26 @@ const cashBars = [34, 48, 41, 57, 52, 66, 61, 74];
       </div>
 
       <div class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-6">
-        <article data-reveal class="lz-glass lz-edge flex flex-col gap-8 overflow-hidden rounded-panel p-6 md:p-10 lg:col-span-7 lg:row-span-2">
-          <div class="flex flex-col gap-4">
-            <p class="text-label uppercase text-accent">{t.capabilities.integration.eyebrow}</p>
-            <h3 class="text-h2 text-fg">{t.capabilities.integration.title}</h3>
-            <p class="max-w-lg text-body text-fg-2">{t.capabilities.integration.text}</p>
+        <article data-reveal class="lz-glass lz-edge flex flex-col gap-10 overflow-hidden rounded-panel p-6 md:p-10 lg:col-span-12 lg:gap-12">
+          <div class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end lg:gap-8">
+            <div class="flex flex-col gap-4 lg:col-span-6">
+              <p class="text-label uppercase text-accent">{t.capabilities.integration.eyebrow}</p>
+              <h3 class="text-h2 text-fg">{t.capabilities.integration.title}</h3>
+            </div>
+            <p class="max-w-xl text-body text-fg-2 lg:col-span-6">{t.capabilities.integration.text}</p>
           </div>
-          <div class="flex flex-1 items-center py-4 md:py-8">
+          <div class="border-t border-line pt-8 md:pt-10">
             <IntegrationDiagram />
           </div>
         </article>
 
-        <article data-reveal style="--reveal-order:1" class="lz-glass lz-edge flex flex-col gap-6 overflow-hidden rounded-panel p-6 md:p-8 lg:col-span-5">
+        <article data-reveal style="--reveal-order:1" class="lz-glass lz-edge flex flex-col gap-6 overflow-hidden rounded-panel p-6 md:p-8 lg:col-span-6">
           <div class="flex flex-col gap-3">
             <p class="text-label uppercase text-accent">{t.capabilities.finance.eyebrow}</p>
             <h3 class="text-h3 text-fg">{t.capabilities.finance.title}</h3>
             <p class="text-body text-fg-2">{t.capabilities.finance.text}</p>
           </div>
-          <div aria-hidden="true" class="flex h-24 items-end gap-2">
+          <div aria-hidden="true" class="flex min-h-24 flex-1 items-end gap-2">
             {cashBars.map((h, index) => <span class:list={['flex-1 rounded-t-md', index === cashBars.length - 1 ? 'bg-lz-violeta-claro' : 'bg-lz-papel/15']} style={`height:${h}%`} />)}
           </div>
           <ul class="flex flex-wrap gap-2">
@@ -104,7 +106,7 @@ const cashBars = [34, 48, 41, 57, 52, 66, 61, 74];
           </ul>
         </article>
 
-        <article data-reveal style="--reveal-order:2" class="lz-glass lz-edge flex flex-col gap-6 overflow-hidden rounded-panel p-6 md:p-8 lg:col-span-5">
+        <article data-reveal style="--reveal-order:2" class="lz-glass lz-edge flex flex-col gap-6 overflow-hidden rounded-panel p-6 md:p-8 lg:col-span-6">
           <div class="flex flex-col gap-3">
             <p class="text-label uppercase text-accent">{t.capabilities.research.eyebrow}</p>
             <h3 class="text-h3 text-fg">{t.capabilities.research.title}</h3>

@@ -183,10 +183,10 @@ const translated: DeepPartial<Dictionary> = {
     conceptTitle: 'The name',
     concept: [
       'No company makes decisions in a predictable world.',
-      'The economy and markets behave like chaotic systems, where a small change in a price or a regulation ends up moving the whole result. Edward Lorenz, the scientist behind chaos theory, showed that in these systems the exact future cannot be anticipated. He also showed that chaos has a shape. Trajectories never repeat, yet they move within a pattern that can be studied, the attractor that bears his name.',
-      'That is everyday life for management. Prices get set, cash gets committed and the call to invest or wait gets made with incomplete information, in a context that changes faster than the reports.',
-      'That is where our work begins. We organize the data of the company and its context and build models that show which variables drive the result. On that basis we build scenarios with their assumptions in plain view, so management knows what may happen and what to do in each case, and can correct course in time when reality shifts.',
-      'That is why we are called Lorenz. Our symbol is an orbit of the Lorenz system that closes on itself in the middle of chaos, the image of what we seek for every client, an order that makes it possible to decide.'
+      'The economy and markets behave like chaotic systems, where a small change in a result or a regulation ends up moving an entire interdependent system. Edward Lorenz, the scientist behind chaos theory and the famous "butterfly effect", showed that in these systems the exact future cannot be anticipated or predicted. He also showed that chaos has a shape. Trajectories never repeat, yet they move within a pattern that can be studied, and that is how the attractor that bears his name was born.',
+      'This reflects the challenge management faces in organizations. Pricing decisions are made, demand is estimated and the call to invest or wait is taken with incomplete information, in a context that changes faster than the ability to predict it.',
+      'This is where our work begins. We organize the data of organizations and their context, and build intelligent models that show which variables can move results. On that basis we build possible scenarios with realistic assumptions, so management knows what may happen and what to do in each case, and can adjust strategy and direction in time when reality shifts.',
+      'Hence the name Lorenz, in recognition of his contribution. Our logo represents an orbit of the Lorenz system that closes on itself in the middle of chaos. The value we bring to every client is an order that makes better decisions possible.'
     ],
     teamTitle: 'Founder',
     photoAlt: 'Tomás Rau, founder of Lorenz, in an office.',

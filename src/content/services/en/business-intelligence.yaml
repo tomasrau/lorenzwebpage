@@ -1,12 +1,14 @@
+# English version of the service line. Same structure as the Spanish file.
 order: 1
 icon: "chart-column-increasing"
 title: "Business Intelligence"
-summary: "Information models, metrics and dashboards for leadership."
+summary: "Information model and management dashboards."
 description:
-  - "We design the information model, the metrics and the analytics tools that leadership needs."
-  - "The dashboard is only the visible part. Behind it are integrated sources, metrics with agreed definitions and data that updates without manual work."
+  - "We design the information model and the analysis tools management needs to track the business and anticipate deviations."
+  - "Dashboards are built on the reporting platform your company already uses, or as a custom web application when the need calls for one. Behind them are integrated sources, metrics with an agreed definition and data that updates without manual work."
 features:
-  - "Leadership dashboards with up-to-date data"
-  - "Looker Studio, Power BI or Tableau"
-  - "Operational and business metric definitions"
+  - "Management dashboards with up-to-date data"
+  - "Reporting platforms or custom web development"
+  - "Business metrics with an agreed definition"
+  - "A shared information model for the whole company"
 formValue: "business-intelligence"

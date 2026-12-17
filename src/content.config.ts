@@ -30,7 +30,17 @@ const services = defineCollection({
     description: z.array(z.string()),
     features: z.array(z.string()),
     /** Valor que llega por email en el formulario; no se traduce. */
-    formValue: z.string()
+    formValue: z.string(),
+    /**
+     * Etapas propias del servicio. Si no las tiene, la página muestra el método general
+     * (colección `method`). Las usan las líneas de research, que siguen un proceso de investigación.
+     */
+    process: z
+      .object({
+        title: z.string(),
+        steps: z.array(z.object({ title: z.string(), description: z.string(), deliverable: z.string() })).min(3)
+      })
+      .optional()
   })
 });
 

@@ -1,4 +1,4 @@
 order: 3
-title: "Diseño de indicadores y arquitectura"
-description: "Definimos los indicadores clave de tu negocio (LTV, CAC, EBITDA, consumo de caja, márgenes) y la arquitectura del almacén de datos que va a guardar la historia de forma ordenada."
-deliverable: "Matriz de indicadores y modelo relacional"
+title: "Diseño de la solución"
+description: "Definimos qué va a medir la gerencia, con una definición acordada para cada métrica, y diseñamos la arquitectura que va a guardar la historia de forma ordenada."
+deliverable: "Diseño funcional y arquitectura de datos"

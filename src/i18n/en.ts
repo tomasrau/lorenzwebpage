@@ -13,16 +13,16 @@ const translated: DeepPartial<Dictionary> = {
     home: {
       title: 'Lorenz | Business Intelligence and data for financial decisions',
       description:
-        'Business Intelligence, quantitative research and technology transformation for companies that need to make better decisions from their financial data.'
+        'Business Intelligence, quantitative and economic research, and technology transformation for companies that need to make better decisions from their financial data.'
     },
     services: {
       title: 'Services | Lorenz',
       description:
-        'Business Intelligence, financial intelligence, data architecture, automation and quantitative research. Five service lines held to the same financial standard.'
+        'Business Intelligence, financial intelligence, data architecture, Quant Research and economic research. Five service lines held to the same quantitative standard.'
     },
     about: {
       title: 'About | Lorenz',
-      description: 'Business Intelligence, quantitative research and technology and digital transformation consultancy focused on the financial industry and capital markets.'
+      description: 'A Business Intelligence and quant analytics consultancy for informed decisions in economics, finance and capital markets.'
     },
     contact: {
       title: 'Contact | Lorenz',
@@ -55,18 +55,15 @@ const translated: DeepPartial<Dictionary> = {
   hero: {
     eyebrow: 'Data-driven financial management',
     title: 'Clarity to steer the future.',
-    lead: 'We bring finance, data and technology together to turn information into strategic direction.',
+    lead: 'We bring finance, data and quantitative research together to turn information into management decisions.',
     primaryCta: 'Book a meeting',
-    secondaryCta: 'See our approach',
-    toolsLabel: 'Technologies we integrate'
+    secondaryCta: 'See our approach'
   },
-
-  tools: ['Google Cloud', 'BigQuery', 'Looker Studio', 'Power BI', 'Tableau', 'Make', 'Zapier', 'n8n', 'AppSheet', 'Python', 'SQL', 'Excel / Sheets'],
 
   dashboard: {
     label: 'Sample dashboard',
     nav: ['Overview', 'Revenue', 'Profitability', 'Cash flow', 'Budgets'],
-    eyebrow: 'Finance leadership',
+    eyebrow: 'Finance management',
     title: 'Executive summary',
     period: 'Q2 2026',
     comparison: 'vs Q1 2026',
@@ -91,30 +88,30 @@ const translated: DeepPartial<Dictionary> = {
   problem: {
     eyebrow: 'The problem',
     title: 'Scattered information turns every decision into a bet.',
-    lead: 'When banks, spreadsheets, accounting systems and teams don’t speak the same language, leadership spends its time rebuilding the past instead of planning what comes next.'
+    lead: 'When banks, spreadsheets, accounting systems and teams don’t speak the same language, management spends its time rebuilding the past instead of planning what comes next.'
   },
 
   approach: {
     eyebrow: 'Our approach',
-    title: 'We use technology so leadership can make better decisions.',
-    lead: 'We handle the technology and data behind your financial information, so leadership can understand the business, anticipate deviations and act with judgment.',
-    note: 'Each solution is designed around the company’s tools, team and level of maturity, without tying it to a closed platform.',
+    title: 'We use technology so management can make better decisions.',
+    lead: 'We handle the data, models and technology behind your financial information, so management can understand the business, anticipate deviations and act with judgment.',
+    note: 'Each solution is designed around the company’s team, infrastructure and level of maturity, without tying it to a closed platform.',
     differentiators: [
       {
         title: 'Financial judgment',
-        text: 'We work with EBITDA, cash flow, tax structure and product profitability. That is why every metric answers a specific business question.'
+        text: 'We work with the profitability, cash, costs and tax structure of each business. That is why every metric answers a specific management question.'
       },
       {
-        title: 'Your data, under your control',
-        text: 'The database is built in your company’s own cloud account (Google Cloud). Data and access stay in your hands.'
+        title: 'Quantitative rigor',
+        text: 'Every model is tested against historical data and delivered with its assumptions in writing, so your team can review and challenge it.'
       },
       {
-        title: 'Verified consistency',
-        text: 'We automatically check accounting and bank data against each other to catch reporting errors, cash timing gaps and inventory differences.'
+        title: 'Infrastructure that fits',
+        text: 'The solution can live in your company’s own cloud account or in an environment managed by Lorenz. Either way, access and documentation are clear from day one.'
       },
       {
-        title: 'Team autonomy',
-        text: 'We document, train and hand over the code. Your team can run the solution without depending on us.'
+        title: 'Ongoing support',
+        text: 'We document the solution and train your team to run it. If you prefer to hand it off, Lorenz takes care of maintenance.'
       }
     ]
   },
@@ -122,11 +119,11 @@ const translated: DeepPartial<Dictionary> = {
   capabilities: {
     eyebrow: 'Integrated capabilities',
     title: 'Capabilities to understand the business and run it better.',
-    lead: 'We design each solution around how your business actually works. We bring together information that is scattered today, add financial judgment and automate the tasks that keep repeating.',
+    lead: 'We design each solution around how your business actually works. We bring together information that is scattered today, add financial judgment and turn it into models and analysis for decision-making.',
     integration: {
       eyebrow: 'Data integration',
       title: 'One reliable source for the whole company.',
-      text: 'We connect ERP, CRM, banks and operations in a centralized, traceable architecture that is ready to grow.',
+      text: 'We connect management systems, banks and operations in a centralized, traceable architecture that is ready to grow.',
       nodes: { erp: 'ERP', banks: 'Banks', crm: 'CRM', operations: 'Operations', hub: 'Management' }
     },
     finance: {
@@ -135,18 +132,18 @@ const translated: DeepPartial<Dictionary> = {
       text: 'Profitability, cash, costs and forecasts designed for decision-making.',
       tags: ['Profitability', 'Cash', 'Costs', 'Forecasts']
     },
-    automation: {
-      eyebrow: 'Operational automation',
-      title: 'Processes that do not depend on manual work.',
-      text: 'Automated workflows, alerts and reconciliations that free up time without losing control.',
-      steps: ['Automated workflows', 'Alerts', 'Reconciliations']
+    research: {
+      eyebrow: 'Quantitative research',
+      title: 'Models to read the economy and the markets.',
+      text: 'Models, scenarios and reports that put every financial decision in context.',
+      steps: ['Models', 'Scenarios', 'Reports']
     }
   },
 
   services: {
     eyebrow: 'Services',
-    title: 'Five practices, one financial standard.',
-    lead: 'We design and implement each solution, from the data model to the leadership dashboard, and hand it over to your team up and running.',
+    title: 'Five practices, one quantitative standard.',
+    lead: 'We design each solution from the data model to the analysis management relies on, and leave it running in your infrastructure or ours.',
     cardLink: 'View service',
     allLink: 'View all services',
     featuresTitle: 'What’s included',
@@ -165,7 +162,7 @@ const translated: DeepPartial<Dictionary> = {
 
   method: {
     eyebrow: 'How we work',
-    title: 'Five stages, from assessment to autonomy.',
+    title: 'Five stages, from assessment to implementation.',
     lead: 'Each stage ends with a concrete deliverable. You know what was done, what comes next and what information you will decide with.',
     deliverableLabel: 'Deliverable:'
   },
@@ -173,14 +170,14 @@ const translated: DeepPartial<Dictionary> = {
   about: {
     eyebrow: 'About',
     title: 'From chaos, order.',
-    lead: 'A Business Intelligence, quantitative research and technology and digital transformation consultancy for companies that need to make better financial decisions from their data.',
+    lead: 'A Business Intelligence, quantitative and economic research, and technology transformation consultancy for companies that need to make better financial decisions from their data.',
     focusTitle: 'Focus',
-    focus: 'Business Intelligence and quant analytics for the financial industry and capital markets.',
+    focus: 'Business Intelligence and quant analytics for informed decisions in economics, finance and capital markets.',
     conceptTitle: 'The name',
     concept:
       'The name and the symbol refer to Edward Lorenz, one of the fathers of chaos theory, the butterfly effect and the attractor that bears his name. The mark is the LR periodic orbit of the Lorenz system, an exact path that closes on itself within chaos. That is what our work is about, finding order and certainty within complex systems.',
     teamTitle: 'Founder',
-    photoAlt: 'Tomás Rau, founder of Lorenz, working on a laptop.',
+    photoAlt: 'Tomás Rau, founder of Lorenz, in an office.',
     person: {
       name: 'Tomás Rau',
       role: 'Founder of Lorenz'
@@ -194,7 +191,7 @@ const translated: DeepPartial<Dictionary> = {
     languages: 'Spanish · English',
     bio: [
       'Tomás Rau is a strategy and Data & Analytics consultant with more than eight years of experience helping organizations make better decisions from their data. He founded Lorenz to bring that approach to companies that need to put their information in order and turn it into strategic direction.',
-      'His work starts with the business. He first identifies the decisions leadership needs to make and agrees with its owners on the objectives, metrics and targets that will measure impact; he then designs a proposed solution. Next, he turns those needs into engineered data products, dashboards and analytics models, and guides the implementation, coordinating technical teams and flagging deviations early so leadership can decide on priorities and timelines while there is still time.',
+      'His work starts with the business. He first identifies the decisions management needs to make and agrees with its owners on the objectives, metrics and targets that will measure impact; he then designs a proposed solution. Next, he turns those needs into engineered data products, dashboards and analytics models, and guides the implementation, coordinating technical teams and flagging deviations early so management can decide on priorities and timelines while there is still time.',
       'He has worked on projects in banking and financial services, real estate, energy, consumer goods and digital platforms, for finance, risk, operations and HR. His experience spans quantitative research, valuations and investment project analysis, leading data teams across several countries and technology transformation in large organizations.',
       'Lorenz brings that combination together, the strategic view of a management consultancy and the technical capability to build analytics solutions, and puts it to work for small and midsize businesses, from the initial assessment through implementation and adoption.'
     ],
@@ -239,7 +236,7 @@ const translated: DeepPartial<Dictionary> = {
     details: {
       email: { title: 'Email' },
       whatsapp: { title: 'WhatsApp', text: 'Message us' },
-      meeting: { title: 'Meeting', text: 'On Google Meet or Zoom' }
+      meeting: { title: 'Meeting', text: 'By video call' }
     },
     form: {
       title: 'Contact form',
@@ -247,7 +244,7 @@ const translated: DeepPartial<Dictionary> = {
       name: { label: 'Full name *', placeholder: 'e.g., John Smith' },
       email: { label: 'Work email *', placeholder: 'e.g., john@company.com' },
       company: { label: 'Company *', placeholder: 'e.g., Acme Inc.' },
-      role: { label: 'Job title', placeholder: 'e.g., CFO' },
+      role: { label: 'Job title', placeholder: 'e.g., Finance manager' },
       service: {
         label: 'Service of interest',
         otherOption: { value: 'otro', label: 'Something else' }
@@ -275,7 +272,7 @@ const translated: DeepPartial<Dictionary> = {
   },
 
   footer: {
-    tagline: 'Business Intelligence, quantitative research and technology transformation for better decisions from financial data.',
+    tagline: 'Business Intelligence, quantitative and economic research, and technology transformation for better decisions from financial data.',
     navTitle: 'Navigation',
     servicesTitle: 'Services',
     copyright: '© {year} Lorenz. All rights reserved.',

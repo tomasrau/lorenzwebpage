@@ -1,7 +1,0 @@
-order: 4
-service: "automatizacion-de-procesos"
-tab: "Logistics"
-segment: "Freight and trucking"
-title: "Trip settlements without manual entry"
-context: "A trucking company settles trips, fuel and tolls every week by matching route sheets, delivery notes and receipts by hand. The close takes days, and errors surface when a customer complains."
-solution: "Automate the capture of route sheets and receipts, validate every record against control rules and generate the settlement and its reports automatically, so the team only reviews exceptions."

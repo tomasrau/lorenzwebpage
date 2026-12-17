@@ -1,4 +1,4 @@
 order: 2
-title: "Mapping data, processes and sources"
-description: "We identify where your information lives (banks, spreadsheets, CRM, accounting systems) and how it moves through the organization. We review the APIs and secure extraction options of each system."
-deliverable: "Integration and flow map"
+title: "Data and source mapping"
+description: "We identify where the company’s information lives, how it flows between areas and how reliable each source is."
+deliverable: "Map of sources and information flows"

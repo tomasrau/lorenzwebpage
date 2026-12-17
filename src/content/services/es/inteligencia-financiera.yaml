@@ -1,5 +1,4 @@
-# Línea de servicio (REDESIGN §3.1). Origen: servicios "Inteligencia Financiera" y "Analytics Estratégico".
-# Redacción E5: sin "base científica" ni "maximizar"; las capacidades son las del sitio anterior.
+# Línea de servicio. Origen: servicios "Inteligencia Financiera" y "Analytics Estratégico" del sitio anterior.
 order: 2
 icon: "wallet"
 enSlug: "financial-intelligence"
@@ -11,7 +10,7 @@ description:
 features:
   - "Control de gestión y presupuesto"
   - "Rentabilidad por unidad de negocio"
-  - "Proyecciones de flujo de caja"
+  - "Proyecciones financieras"
   - "Modelos de precios"
   - "Análisis de elasticidad y demanda"
   - "Detección de ineficiencias de costos"

@@ -1,0 +1,8 @@
+# English version of the illustrative scenario. Same structure as the Spanish file.
+order: 5
+service: "research-economico"
+tab: "Real estate"
+segment: "Real estate developers"
+title: "Launches planned with scenarios"
+context: "A developer decides when to launch a project and at what price based on expectations for construction costs, the exchange rate and demand pieced together from press coverage and scattered opinions."
+solution: "Produce a report on construction costs, credit and local demand, project scenarios with explicit assumptions and update it every quarter to review pricing and launch timing."

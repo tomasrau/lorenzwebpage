@@ -1,6 +1,6 @@
 # Escenario ilustrativo, no un caso real (decisión D2, S8). Muestra cómo una línea de servicio
 # resuelve un problema de una industria (16/12/2026). Sin cifras ni herramientas.
-order: 5
+order: 4
 service: "quantitative-research"
 tab: "Agronegocios"
 segment: "Tesorerías de empresas agroexportadoras"

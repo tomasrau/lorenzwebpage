@@ -1,0 +1,35 @@
+# English version of the service line. Same structure as the Spanish file.
+order: 5
+icon: "trending-up"
+title: "Economic and market research"
+summary: "Macroeconomic, market and industry reports for decisions made in context."
+description:
+  - "We produce reports on the macroeconomic outlook, financial markets and specific industries, with verifiable data, scenarios and a reading of what each variable means for your company’s decisions."
+  - "Reports are published on a regular schedule and can also be commissioned, when a company needs to understand a market, an industry or a variable before investing, raising financing or setting prices."
+  - "Every report states its sources and assumptions. Lorenz does not provide investment recommendations."
+features:
+  - "Macroeconomic outlook reports"
+  - "Financial market analysis"
+  - "Industry and market studies"
+  - "Scenarios with explicit assumptions"
+  - "Commissioned reports"
+  - "Regular updates by subscription"
+formValue: "research-economico"
+process:
+  title: "Five stages, from the question to the report."
+  steps:
+    - title: "Question and scope"
+      description: "We define which decision the work has to inform, which variables matter and over what horizon."
+      deliverable: "Report scope"
+    - title: "Data and sources"
+      description: "We gather official statistics, market data and industry sources, and check every series before using it."
+      deliverable: "Dataset with documented sources"
+    - title: "Analysis"
+      description: "We measure how each variable has moved, identify the mechanisms behind it and estimate the models needed."
+      deliverable: "Reading of each variable and its drivers"
+    - title: "Scenarios"
+      description: "We project scenarios with explicit assumptions and flag the risks and events that would change the reading."
+      deliverable: "Scenarios with assumptions and risks"
+    - title: "Report and updates"
+      description: "We deliver the report with a clear reading for management and, if agreed, update it with each new data release."
+      deliverable: "Report and regular updates"

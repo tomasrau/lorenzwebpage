@@ -1,0 +1,37 @@
+# Línea de servicio: informes de research económico, de mercados y sectoriales, periódicos o a medida.
+# Se venden también como producto (marketplace de informes, en desarrollo). Sin recomendaciones de inversión.
+order: 5
+icon: "trending-up"
+enSlug: "economic-research"
+title: "Research económico y de mercado"
+summary: "Informes macroeconómicos, de mercados y sectoriales para decidir con contexto."
+description:
+  - "Elaboramos informes de coyuntura macroeconómica, de mercados financieros y de sectores, con datos verificables, escenarios y una lectura de lo que cada variable implica para las decisiones de tu empresa."
+  - "Los informes se publican de forma periódica y también se encargan a medida, cuando una empresa necesita entender un mercado, un sector o una variable antes de invertir, financiarse o fijar precios."
+  - "Cada informe declara sus fuentes y sus supuestos. Lorenz no da recomendaciones de inversión."
+features:
+  - "Informes de coyuntura macroeconómica"
+  - "Análisis de mercados financieros"
+  - "Estudios sectoriales y de mercado"
+  - "Escenarios con supuestos explícitos"
+  - "Informes a medida"
+  - "Actualizaciones periódicas por suscripción"
+formValue: "research-economico"
+process:
+  title: "Cinco etapas, de la pregunta al informe."
+  steps:
+    - title: "Pregunta y alcance"
+      description: "Definimos qué decisión tiene que informar el trabajo, qué variables importan y con qué horizonte."
+      deliverable: "Alcance del informe"
+    - title: "Datos y fuentes"
+      description: "Relevamos estadísticas oficiales, datos de mercado y fuentes sectoriales, y verificamos cada serie antes de usarla."
+      deliverable: "Base de datos con fuentes documentadas"
+    - title: "Análisis"
+      description: "Medimos la evolución de cada variable, identificamos los mecanismos que la explican y estimamos los modelos que hagan falta."
+      deliverable: "Lectura de cada variable y sus causas"
+    - title: "Escenarios"
+      description: "Proyectamos escenarios con supuestos explícitos y señalamos los riesgos y los hechos que harían cambiar la lectura."
+      deliverable: "Escenarios con supuestos y riesgos"
+    - title: "Informe y actualización"
+      description: "Entregamos el informe con una lectura clara para la gerencia y, si se acuerda, lo actualizamos con cada dato nuevo."
+      deliverable: "Informe y actualizaciones periódicas"

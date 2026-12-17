@@ -13,17 +13,17 @@ const es = {
     home: {
       title: 'Lorenz | Business Intelligence y datos para decisiones financieras',
       description:
-        'Business Intelligence, research cuantitativo y transformación tecnológica para empresas que necesitan decidir mejor a partir de sus datos financieros.'
+        'Business Intelligence, research cuantitativo y económico, y transformación tecnológica para empresas que necesitan decidir mejor a partir de sus datos financieros.'
     },
     services: {
       title: 'Servicios | Lorenz',
       description:
-        'Business Intelligence, inteligencia financiera, arquitectura de datos, automatización y research cuantitativo. Cinco líneas de servicio con un mismo criterio financiero.'
+        'Business Intelligence, inteligencia financiera, arquitectura de datos, Quant Research y research económico. Cinco líneas de servicio con un mismo criterio cuantitativo.'
     },
     about: {
       title: 'Nosotros | Lorenz',
       description:
-        'Consultora de Business Intelligence, research cuantitativo y transformación tecnológica y digital, con foco en la industria financiera y el mercado de capitales.'
+        'Consultora de Business Intelligence y quant analytics para tomar decisiones informadas en economía, finanzas y mercado de capitales.'
     },
     contact: {
       title: 'Contacto | Lorenz',
@@ -36,7 +36,7 @@ const es = {
     },
     notFound: {
       title: 'Página no encontrada | Lorenz',
-      description: 'La página que buscás no existe o cambió de dirección.'
+      description: 'La página que buscás no existe o se movió.'
     }
   },
 
@@ -57,17 +57,10 @@ const es = {
   hero: {
     eyebrow: 'Gestión financiera basada en datos',
     title: 'Claridad para dirigir el futuro.',
-    lead: 'Integramos finanzas, datos y tecnología para transformar información en dirección estratégica.',
+    lead: 'Integramos finanzas, datos y research cuantitativo para convertir la información en decisiones de gestión.',
     primaryCta: 'Coordinar una reunión',
-    secondaryCta: 'Conocer el enfoque',
-    toolsLabel: 'Tecnologías que integramos'
+    secondaryCta: 'Conocer el enfoque'
   },
-
-  /**
-   * Herramientas que se nombran en los servicios y en la antigua sección de confianza. Son prueba,
-   * no titular (REDESIGN §3.4): van en la marquesina del hero.
-   */
-  tools: ['Google Cloud', 'BigQuery', 'Looker Studio', 'Power BI', 'Tableau', 'Make', 'Zapier', 'n8n', 'AppSheet', 'Python', 'SQL', 'Excel / Sheets'],
 
   /**
    * Tablero ilustrativo del hero (decisión D7): rótulos y cifras de la versión anterior. Es una
@@ -76,7 +69,7 @@ const es = {
   dashboard: {
     label: 'Tablero ilustrativo',
     nav: ['Resumen', 'Ingresos', 'Rentabilidad', 'Flujo de caja', 'Presupuestos'],
-    eyebrow: 'Dirección financiera',
+    eyebrow: 'Gerencia financiera',
     title: 'Resumen ejecutivo',
     period: 'T2 2026',
     comparison: 'vs T1 2026',
@@ -101,31 +94,31 @@ const es = {
   problem: {
     eyebrow: 'El problema de mercado',
     title: 'La información dispersa convierte cada decisión en una apuesta.',
-    lead: 'Cuando bancos, planillas, sistemas contables y equipos no hablan el mismo idioma, la dirección dedica su tiempo a reconstruir el pasado en lugar de planificar lo que viene.'
+    lead: 'Cuando bancos, planillas, sistemas contables y equipos no hablan el mismo idioma, la gerencia dedica su tiempo a reconstruir el pasado en lugar de planificar lo que viene.'
   },
 
   /** Enfoque: tesis existente y cuatro diferenciales tomados de la sección de confianza (REDESIGN §3.3). */
   approach: {
     eyebrow: 'Nuestro enfoque',
-    title: 'Usamos la tecnología para que la dirección decida mejor.',
-    lead: 'Nos ocupamos de la tecnología y los datos detrás de la información financiera. Así la dirección puede entender el negocio, anticipar desvíos y actuar con criterio.',
-    note: 'Cada solución se diseña según las herramientas, el equipo y el nivel de madurez de la empresa, sin atarla a una plataforma cerrada.',
+    title: 'Usamos la tecnología para que la gerencia decida mejor.',
+    lead: 'Nos ocupamos de los datos, los modelos y la tecnología detrás de la información financiera. Así la gerencia puede entender el negocio, anticipar desvíos y actuar con criterio.',
+    note: 'Cada solución se diseña según el equipo, la infraestructura y el nivel de madurez de la empresa, sin atarla a una plataforma cerrada.',
     differentiators: [
       {
         title: 'Criterio financiero',
-        text: 'Trabajamos con EBITDA, flujo de caja, estructura impositiva y rentabilidad por producto. Por eso cada indicador responde a una pregunta concreta del negocio.'
+        text: 'Trabajamos con la rentabilidad, la caja, los costos y la estructura impositiva de cada negocio. Por eso cada métrica responde a una pregunta concreta de la gerencia.'
       },
       {
-        title: 'Datos bajo tu control',
-        text: 'La base de datos se arma en la cuenta de nube de tu empresa (Google Cloud). Los datos y los accesos quedan en tus manos.'
+        title: 'Rigor cuantitativo',
+        text: 'Cada modelo se prueba con datos históricos y se entrega con sus supuestos por escrito, para que tu equipo pueda revisarlo y cuestionarlo.'
       },
       {
-        title: 'Consistencia verificada',
-        text: 'Controlamos de forma automática la consistencia entre datos contables y bancarios para detectar errores de reporte, desfasajes de caja y diferencias de stock.'
+        title: 'Infraestructura a tu medida',
+        text: 'La solución puede quedar en la cuenta de nube de tu empresa o en un entorno administrado por Lorenz. En los dos casos, los accesos y la documentación quedan claros desde el primer día.'
       },
       {
-        title: 'Autonomía del equipo',
-        text: 'Documentamos, capacitamos y entregamos el código. Tu equipo puede operar la solución sin depender de nosotros.'
+        title: 'Acompañamiento',
+        text: 'Documentamos y capacitamos a tu equipo para que opere la solución. Si preferís delegarla, Lorenz se ocupa del mantenimiento.'
       }
     ]
   },
@@ -134,11 +127,11 @@ const es = {
   capabilities: {
     eyebrow: 'Capacidades integradas',
     title: 'Capacidades para entender el negocio y operarlo mejor.',
-    lead: 'Diseñamos cada solución a partir de cómo funciona tu negocio. Reunimos la información que hoy está dispersa, le sumamos criterio financiero y automatizamos las tareas que se repiten.',
+    lead: 'Diseñamos cada solución a partir de cómo funciona tu negocio. Reunimos la información que hoy está dispersa, le sumamos criterio financiero y la convertimos en modelos y análisis para decidir.',
     integration: {
       eyebrow: 'Integración de datos',
       title: 'Una fuente confiable para toda la empresa.',
-      text: 'Conectamos ERP, CRM, bancos y operaciones en una arquitectura centralizada, trazable y preparada para crecer.',
+      text: 'Conectamos los sistemas de gestión, los bancos y las operaciones en una arquitectura centralizada, trazable y preparada para crecer.',
       nodes: { erp: 'ERP', banks: 'Bancos', crm: 'CRM', operations: 'Operaciones', hub: 'Gestión' }
     },
     finance: {
@@ -147,18 +140,18 @@ const es = {
       text: 'Rentabilidad, caja, costos y proyecciones pensados para decidir.',
       tags: ['Rentabilidad', 'Caja', 'Costos', 'Proyecciones']
     },
-    automation: {
-      eyebrow: 'Automatización operativa',
-      title: 'Procesos que no dependen de la carga manual.',
-      text: 'Flujos automáticos, alertas y conciliaciones que liberan tiempo sin perder control.',
-      steps: ['Flujos automáticos', 'Alertas', 'Conciliaciones']
+    research: {
+      eyebrow: 'Research cuantitativo',
+      title: 'Modelos para leer la economía y los mercados.',
+      text: 'Modelos, escenarios e informes que ponen en contexto cada decisión financiera.',
+      steps: ['Modelos', 'Escenarios', 'Informes']
     }
   },
 
   services: {
     eyebrow: 'Servicios',
-    title: 'Cinco líneas de trabajo, un mismo criterio financiero.',
-    lead: 'Diseñamos e implementamos cada solución, desde el modelo de datos hasta el tablero de dirección, y la dejamos funcionando en manos de tu equipo.',
+    title: 'Cinco líneas de trabajo, un mismo criterio cuantitativo.',
+    lead: 'Diseñamos cada solución desde el modelo de datos hasta el análisis que usa la gerencia, y la dejamos funcionando en tu infraestructura o en la nuestra.',
     cardLink: 'Ver servicio',
     allLink: 'Ver todos los servicios',
     featuresTitle: 'Qué incluye',
@@ -178,7 +171,7 @@ const es = {
 
   method: {
     eyebrow: 'Cómo trabajamos',
-    title: 'Cinco etapas, del diagnóstico a la autonomía.',
+    title: 'Cinco etapas, del diagnóstico a la implementación.',
     lead: 'Cada etapa cierra con un entregable concreto. Sabés qué se hizo, qué sigue y con qué información vas a decidir.',
     deliverableLabel: 'Entregable:'
   },
@@ -187,15 +180,15 @@ const es = {
   about: {
     eyebrow: 'Nosotros',
     title: 'Del caos, un orden.',
-    lead: 'Consultora de Business Intelligence, research cuantitativo y transformación tecnológica y digital para empresas que necesitan tomar mejores decisiones financieras a partir de sus datos.',
+    lead: 'Consultora de Business Intelligence, research cuantitativo y económico, y transformación tecnológica para empresas que necesitan tomar mejores decisiones financieras a partir de sus datos.',
     focusTitle: 'Foco',
-    focus: 'Business Intelligence y quant analytics para la industria financiera y el mercado de capitales.',
+    focus: 'Business Intelligence y quant analytics para tomar decisiones informadas en economía, finanzas y mercado de capitales.',
     conceptTitle: 'El nombre',
     concept:
       'El nombre y el símbolo remiten a Edward Lorenz, uno de los padres de la teoría del caos, del efecto mariposa y del atractor que lleva su nombre. El isotipo es la órbita periódica LR del sistema de Lorenz, una trayectoria exacta que se cierra sobre sí misma dentro del caos. En eso consiste nuestro trabajo, en encontrar orden y certeza dentro de sistemas complejos.',
     /** Perfil del fundador: capacidades, forma de trabajo, trayectoria, formación y certificaciones. */
     teamTitle: 'Fundador',
-    photoAlt: 'Tomás Rau, fundador de Lorenz, trabajando con una laptop.',
+    photoAlt: 'Tomás Rau, fundador de Lorenz, en una oficina.',
     person: {
       name: 'Tomás Rau',
       role: 'Fundador de Lorenz'
@@ -209,7 +202,7 @@ const es = {
     languages: 'Español · Inglés',
     bio: [
       'Tomás Rau es consultor en estrategia y Data & Analytics, con más de ocho años de experiencia ayudando a organizaciones a tomar mejores decisiones a partir de sus datos. Fundó Lorenz para llevar ese criterio a empresas que necesitan ordenar su información y convertirla en dirección estratégica.',
-      'Su trabajo empieza por el negocio. Primero identifica qué decisiones necesita tomar la dirección y define con sus responsables los objetivos, los indicadores y las metas con que se va a medir el impacto; después, diseña una propuesta de solución. Luego, convierte esas necesidades en ingeniería de productos de datos, tableros y modelos de inteligencia analítica, y acompaña la implementación coordinando a los equipos técnicos y anticipando desvíos, de modo que la dirección pueda decidir a tiempo sobre prioridades y plazos.',
+      'Su trabajo empieza por el negocio. Primero identifica qué decisiones necesita tomar la gerencia y define con sus responsables los objetivos, los indicadores y las metas con que se va a medir el impacto; después, diseña una propuesta de solución. Luego, convierte esas necesidades en ingeniería de productos de datos, tableros y modelos de inteligencia analítica, y acompaña la implementación coordinando a los equipos técnicos y anticipando desvíos, de modo que la gerencia pueda decidir a tiempo sobre prioridades y plazos.',
       'Trabajó en proyectos de banca y servicios financieros, real estate, energía, consumo y plataformas digitales, para áreas de finanzas, riesgos, operaciones y RRHH. Su experiencia abarca investigación cuantitativa, valuaciones y análisis de proyectos de inversión, dirección de equipos de datos en varios países y transformación tecnológica en grandes organizaciones.',
       'Lorenz reúne esa combinación, la mirada estratégica de una consultora de gestión y la capacidad técnica para construir soluciones analíticas, y la pone al servicio de PyMEs, desde el diagnóstico hasta la implementación y adopción.'
     ],
@@ -254,7 +247,7 @@ const es = {
     details: {
       email: { title: 'Email' },
       whatsapp: { title: 'WhatsApp', text: 'Escribinos' },
-      meeting: { title: 'Reunión', text: 'Por Google Meet o Zoom' }
+      meeting: { title: 'Reunión', text: 'Por videollamada' }
     },
     form: {
       title: 'Formulario de contacto',
@@ -262,7 +255,7 @@ const es = {
       name: { label: 'Nombre y apellido *', placeholder: 'Por ejemplo, Juan Pérez' },
       email: { label: 'Email laboral *', placeholder: 'Por ejemplo, juan@empresa.com' },
       company: { label: 'Empresa *', placeholder: 'Por ejemplo, Servicorp S.A.' },
-      role: { label: 'Cargo', placeholder: 'Por ejemplo, director de finanzas' },
+      role: { label: 'Cargo', placeholder: 'Por ejemplo, gerente de finanzas' },
       service: {
         label: 'Servicio de interés',
         otherOption: { value: 'otro', label: 'Otro tema' }
@@ -290,7 +283,7 @@ const es = {
   },
 
   footer: {
-    tagline: 'Business Intelligence, research cuantitativo y transformación tecnológica para decidir mejor a partir de los datos financieros.',
+    tagline: 'Business Intelligence, research cuantitativo y económico, y transformación tecnológica para decidir mejor a partir de los datos financieros.',
     navTitle: 'Navegación',
     servicesTitle: 'Servicios',
     copyright: '© {year} Lorenz. Todos los derechos reservados.',
@@ -300,7 +293,7 @@ const es = {
   notFound: {
     eyebrow: 'Error 404',
     title: 'Página no encontrada',
-    text: 'La página que buscás no existe o cambió de dirección.',
+    text: 'La página que buscás no existe o se movió.',
     homeLink: 'Volver al inicio'
   },
 

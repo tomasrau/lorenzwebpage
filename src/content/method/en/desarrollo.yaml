@@ -1,4 +1,4 @@
 order: 4
-title: "Building dashboards, automations and models"
-description: "We set up cloud integrations, structure the databases (BigQuery) and build interactive dashboards. We put automated syncing and alerts in place."
-deliverable: "Working dashboards, internal apps and automations"
+title: "Development"
+description: "We build the database, integrations, dashboards and models, and test them with real data before handing them over."
+deliverable: "Working solution"

@@ -31,6 +31,9 @@ if (!service) throw new Error(`Servicio inexistente: ${slug}`);
 const others = services.filter((entry) => entry.slug !== slug);
 const description = service.summary ?? service.description[0] ?? t.meta.services.description;
 const number = String(index + 1).padStart(2, '0');
+/** Etapas propias del servicio (research) o, si no tiene, el método general. */
+const processTitle = service.process?.title ?? t.method.title;
+const processSteps = service.process?.steps ?? steps;
 ---
 
 <SiteLayout title={`${service.title} | Lorenz`} description={description} paths={service.paths} current="services">
@@ -80,9 +83,9 @@ const number = String(index + 1).padStart(2, '0');
         <div data-reveal class="flex flex-col gap-6 rounded-panel border border-line bg-lz-blanco p-6 shadow-card md:p-8 lg:sticky lg:top-32">
           <div class="flex flex-col gap-2">
             <Label>{t.method.eyebrow}</Label>
-            <h2 id="servicio-metodo" class="text-h3 text-fg">{t.method.title}</h2>
+            <h2 id="servicio-metodo" class="text-h3 text-fg">{processTitle}</h2>
           </div>
-          <MethodTimeline steps={steps} compact />
+          <MethodTimeline steps={processSteps} compact />
         </div>
       </aside>
     </div>

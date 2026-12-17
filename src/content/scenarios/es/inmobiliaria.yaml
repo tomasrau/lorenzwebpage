@@ -1,0 +1,9 @@
+# Escenario ilustrativo, no un caso real. Muestra cómo una línea de servicio resuelve un problema de
+# una industria. Sin cifras ni herramientas.
+order: 5
+service: "research-economico"
+tab: "Real estate"
+segment: "Desarrolladoras inmobiliarias"
+title: "Lanzamientos planificados con escenarios"
+context: "Una desarrolladora decide cuándo lanzar un proyecto y a qué precio con expectativas de costos de construcción, tipo de cambio y demanda que arma a partir de notas de prensa y opiniones sueltas."
+solution: "Elaborar un informe sobre la evolución de los costos de construcción, el crédito y la demanda de la zona, proyectar escenarios con supuestos explícitos y actualizarlo cada trimestre para revisar precios y plazos de lanzamiento."

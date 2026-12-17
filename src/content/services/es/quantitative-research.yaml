@@ -1,13 +1,13 @@
-# Línea de servicio de la decisión D1. Alcance definido con P1 (16/12/2026): público (fondos, mesas,
-# tesorerías corporativas, family offices) y entregables (modelos, backtests, informes, señales,
-# herramientas). Sin métodos por ahora. Lorenz no gestiona carteras ni da recomendaciones de inversión.
-order: 5
+# Línea de servicio. Público: fondos, mesas, tesorerías corporativas y family offices. Sin métodos.
+# Lorenz no gestiona carteras ni da recomendaciones de inversión. Etapas propias de un proceso de
+# investigación cuantitativa.
+order: 4
 icon: "sigma"
 enSlug: "quantitative-research"
-title: "Quantitative Research"
-summary: "Modelos, backtests e informes para fondos, mesas y tesorerías."
+title: "Quant Research"
+summary: "Modelos, backtests y research a medida para fondos, mesas y tesorerías."
 description:
-  - "Desarrollamos modelos, backtests, informes, señales y herramientas a medida para fondos, mesas de trading, tesorerías corporativas y family offices."
+  - "Desarrollamos modelos, backtests, señales y herramientas a medida para fondos, mesas de trading, tesorerías corporativas y family offices."
   - "Cada trabajo se entrega con los supuestos documentados, para que tu equipo pueda revisarlo, cuestionarlo e incorporarlo a su propio proceso de decisión."
   - "Lorenz no gestiona carteras ni da recomendaciones de inversión. Nuestro trabajo es el research cuantitativo, y las decisiones de inversión quedan siempre en manos de tu equipo."
 features:
@@ -17,3 +17,21 @@ features:
   - "Señales para el proceso de decisión"
   - "Herramientas de análisis para el equipo"
 formValue: "quantitative-research"
+process:
+  title: "Cinco etapas, de la pregunta al modelo validado."
+  steps:
+    - title: "Pregunta de investigación"
+      description: "Definimos con tu equipo qué tiene que responder el trabajo, sobre qué activos o variables y con qué horizonte, y cómo se va a evaluar el resultado."
+      deliverable: "Alcance con hipótesis y criterios de evaluación"
+    - title: "Datos y fuentes"
+      description: "Reunimos las series de mercado, las variables económicas y los datos propios que hacen falta, revisamos su calidad y documentamos cada transformación."
+      deliverable: "Base de datos depurada y documentada"
+    - title: "Modelado"
+      description: "Formalizamos las hipótesis en modelos cuantitativos y los estimamos sobre la muestra de trabajo, con cada supuesto por escrito."
+      deliverable: "Modelo especificado y primeros resultados"
+    - title: "Validación y robustez"
+      description: "Evaluamos el modelo fuera de la muestra, con backtests y pruebas de sensibilidad a costos, períodos y parámetros, para saber cuánto del resultado se sostiene en otros contextos."
+      deliverable: "Informe de validación con sus limitaciones"
+    - title: "Entrega y seguimiento"
+      description: "Entregamos el informe, el código y la herramienta para que tu equipo los use, y acordamos cómo y cada cuánto se actualizan."
+      deliverable: "Informe final, código y herramienta de seguimiento"

@@ -1,12 +1,15 @@
+# English version of the service line. Same structure as the Spanish file.
 order: 3
 icon: "database"
 title: "Data architecture and engineering"
-summary: "Secure cloud data warehouses, built to grow with your business."
+summary: "Secure cloud databases, built to grow with your business."
 description:
-  - "We set up and structure data lakes and data warehouses in the cloud, ready to grow without losing performance."
-  - "Everything is built in your company’s own cloud account (Google Cloud), so data and access stay in your hands."
+  - "We design and build cloud data warehouses, with integration processes that bring together information from every area and get it ready for analysis."
+  - "The infrastructure can live in your company’s own cloud account, with data and access in your hands, or in an environment managed by Lorenz, which takes care of hosting, security and maintenance."
 features:
-  - "Google Cloud Platform and BigQuery"
-  - "Relational modeling and ETL processes"
-  - "Access security and auditing"
+  - "Cloud data warehouses"
+  - "Data modeling and integration processes"
+  - "Your own infrastructure or managed by Lorenz"
+  - "Security and access auditing"
+  - "Maintenance and monitoring"
 formValue: "arquitectura-datos"

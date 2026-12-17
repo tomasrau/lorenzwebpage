@@ -24,10 +24,15 @@ Thumbs.db
 # Claude Code: configuración local de cada máquina
 .claude/settings.local.json
 
-# Material de referencia en la raíz: paquetes de marca (manual, Design System, redes) y documentos personales.
+# Material de referencia en la raíz: paquetes de marca (manual, Design System, redes), documentos personales e
+# imágenes originales. Las imágenes que usa el sitio van optimizadas en src/media/.
 # Se guardan en local y no se versionan: pesan ~48 MB y el sitio usa solo los archivos ya copiados a public/.
 /*.pdf
 /*.zip
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
 
 # Documentación interna del proyecto (auditoría, propuesta, roadmap, decisiones): no se publica.
 /interno/

@@ -1,4 +1,4 @@
 order: 2
-title: "Mapeo de datos, procesos y fuentes"
-description: "Identificamos dónde está tu información (bancos, planillas, CRM, sistemas contables) y cómo circula por la organización. Revisamos las API y las opciones de extracción segura de cada sistema."
-deliverable: "Mapa de integraciones y flujos"
+title: "Mapeo de datos y fuentes"
+description: "Identificamos dónde está la información de la empresa, cómo circula entre las áreas y qué calidad tiene cada fuente."
+deliverable: "Mapa de fuentes y flujos de información"

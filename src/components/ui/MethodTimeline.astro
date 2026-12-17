@@ -6,11 +6,11 @@
  * queda llena). Cada etapa entra con el sistema de revelado del layout.
  */
 import Icon from './Icon.astro';
-import type { LocalizedEntry } from '../../i18n/content';
 import { useI18n } from '../../i18n';
 
 interface Props {
-  steps: LocalizedEntry<'method'>[];
+  /** Etapas del método general (colección `method`) o las propias de un servicio. */
+  steps: { title: string; description: string; deliverable: string }[];
   /** Versión compacta (sin descripción), para las páginas de servicio. */
   compact?: boolean;
 }

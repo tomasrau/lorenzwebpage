@@ -1,9 +1,0 @@
-# Escenario ilustrativo, no un caso real (decisión D2, S8). Muestra cómo una línea de servicio
-# resuelve un problema de una industria (16/12/2026). Sin cifras ni herramientas.
-order: 4
-service: "automatizacion-de-procesos"
-tab: "Logística"
-segment: "Transporte de cargas"
-title: "Liquidación de viajes sin carga manual"
-context: "Una empresa de transporte liquida cada semana viajes, combustible y peajes cruzando a mano hojas de ruta, remitos y comprobantes. El cierre demora días y los errores aparecen cuando reclama el cliente."
-solution: "Automatizar la captura de hojas de ruta y comprobantes, validar cada dato con reglas de control y generar la liquidación y sus reportes de forma automática, para que el equipo revise solo las excepciones."

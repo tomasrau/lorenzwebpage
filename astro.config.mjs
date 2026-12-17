@@ -13,6 +13,12 @@ export default defineConfig({
     locales: ['es', 'en'],
     routing: { prefixDefaultLocale: false }
   },
+  // Automatización de procesos dejó de ser una línea de servicio (17/12/2026): sus URL publicadas
+  // llevan al índice de servicios en lugar de dar 404.
+  redirects: {
+    '/servicios/automatizacion-de-procesos': '/servicios/',
+    '/en/services/process-automation': '/en/services/'
+  },
   vite: {
     plugins: [tailwindcss()]
   }

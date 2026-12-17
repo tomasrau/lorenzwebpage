@@ -1,10 +1,10 @@
-# Scope defined with P1 (December 16, 2026). Same structure as the Spanish version.
-order: 5
+# English version of the service line. Same structure as the Spanish file.
+order: 4
 icon: "sigma"
-title: "Quantitative Research"
-summary: "Models, backtests and reports for funds, trading desks and treasuries."
+title: "Quant Research"
+summary: "Custom models, backtests and research for funds, trading desks and treasuries."
 description:
-  - "We build custom models, backtests, reports, signals and tools for funds, trading desks, corporate treasuries and family offices."
+  - "We build custom models, backtests, signals and tools for funds, trading desks, corporate treasuries and family offices."
   - "Every piece of work comes with its assumptions documented, so your team can review it, challenge it and bring it into its own decision process."
   - "Lorenz does not manage portfolios or provide investment advice or recommendations. Our work is quantitative research, and investment decisions always stay with your team."
 features:
@@ -14,3 +14,21 @@ features:
   - "Signals for the decision process"
   - "Analysis tools for the team"
 formValue: "quantitative-research"
+process:
+  title: "Five stages, from the question to a validated model."
+  steps:
+    - title: "Research question"
+      description: "We define with your team what the work has to answer, for which assets or variables and over what horizon, and how the result will be evaluated."
+      deliverable: "Scope with hypotheses and evaluation criteria"
+    - title: "Data and sources"
+      description: "We gather the market series, economic variables and in-house data needed, check their quality and document every transformation."
+      deliverable: "Clean, documented dataset"
+    - title: "Modeling"
+      description: "We formalize the hypotheses as quantitative models and estimate them on the working sample, with every assumption in writing."
+      deliverable: "Specified model and first results"
+    - title: "Validation and robustness"
+      description: "We evaluate the model out of sample, with backtests and sensitivity tests to costs, periods and parameters, to learn how much of the result holds in other conditions."
+      deliverable: "Validation report with its limitations"
+    - title: "Delivery and follow-up"
+      description: "We deliver the report, the code and the tool for your team to use, and agree on how and how often they are updated."
+      deliverable: "Final report, code and tracking tool"
